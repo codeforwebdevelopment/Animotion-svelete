@@ -1,9 +1,10 @@
 <script lang="ts">
 import { Presentation, Slide, Code, Transition, Action } from '@animotion/core'
+	import { snippets } from '$lib/mockdata/snippet'
 
 let codeRefs = []
 
-const snippets = [...]; // paste snippets here
+
 </script>
 
 <Presentation
@@ -47,8 +48,8 @@ Every Developer Should Know
 </Transition>
 
 
-<Transition entry="slide-up" delay={0.2} class="mt-12">
-
+      <Transition entry="slide-up" delay={0.2} class="w-full">
+        <div style="width: 500px; overflow-x: scroll;">
 <Code
 bind:this={codeRefs[i]}
 lang="ts"
@@ -59,7 +60,7 @@ duration:700,
 stagger:0.3,
 }}
 />
-
+</div>
 </Transition>
 
 
