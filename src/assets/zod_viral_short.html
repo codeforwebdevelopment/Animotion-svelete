@@ -1,0 +1,298 @@
+
+<style>
+@import url('https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;700&display=swap');
+*{box-sizing:border-box;margin:0;padding:0}
+:root{--bg:#0f172a;--cyan:#22d3ee;--lcyan:#a5f3fc;--white:#fff;--surface:#1e293b;--border:#334155;--pink:#e879f9;--amber:#fb923c;--green:#34d399;--red:#f87171}
+#app{background:var(--bg);border-radius:16px;width:100%;max-width:400px;margin:0 auto;aspect-ratio:9/16;position:relative;overflow:hidden;font-family:'JetBrains Mono',monospace;cursor:pointer;user-select:none}
+.slide{position:absolute;inset:0;display:flex;flex-direction:column;justify-content:center;align-items:center;padding:26px 22px 60px;opacity:0;transform:scale(1.08) translateY(10px);transition:opacity 0s,transform 0s;text-align:center;pointer-events:none}
+.slide.active{opacity:1;transform:scale(1) translateY(0);transition:opacity .2s ease,transform .28s cubic-bezier(.22,1,.36,1);pointer-events:all}
+.slide.exit{opacity:0;transform:scale(.91) translateY(-8px);transition:opacity .16s ease,transform .16s ease}
+.glow-bar{position:absolute;top:0;left:0;right:0;height:2px;background:linear-gradient(90deg,transparent,var(--cyan),transparent);opacity:.6}
+.slide-num{position:absolute;top:12px;right:14px;font-size:9px;color:#475569;letter-spacing:1px}
+.dots{position:absolute;bottom:38px;left:50%;transform:translateX(-50%);display:flex;gap:5px;z-index:10}
+.dot{width:5px;height:5px;border-radius:50%;background:#334155;transition:all .25s;cursor:pointer}
+.dot.on{background:var(--cyan);box-shadow:0 0 7px var(--cyan)}
+.nav{position:absolute;bottom:10px;left:0;right:0;display:flex;justify-content:space-between;padding:0 18px;z-index:10}
+.nav-btn{background:#1e293b;border:1px solid #334155;color:var(--cyan);font-family:'JetBrains Mono',monospace;font-size:11px;border-radius:7px;padding:7px 14px;cursor:pointer;transition:background .15s}
+.nav-btn:active{background:#334155}
+.nav-btn:disabled{opacity:.25;cursor:default}
+
+.hook-icon{font-size:42px;margin-bottom:8px}
+.hook-tag{font-size:9px;color:var(--cyan);letter-spacing:3px;text-transform:uppercase;opacity:.7;margin-bottom:8px}
+.hook-h{font-size:32px;font-weight:700;color:var(--white);line-height:1.08;margin-bottom:12px}
+.hook-h span{color:var(--cyan)}
+.hook-sub{font-size:11px;color:var(--lcyan);line-height:1.6}
+.hook-pkg{display:inline-block;background:#164e63;color:var(--cyan);border:1px solid #22d3ee44;border-radius:6px;font-size:10px;padding:4px 10px;margin-bottom:12px}
+
+.stitle{font-size:14px;font-weight:700;color:var(--white);align-self:flex-start;margin-bottom:3px}
+.ssub{font-size:10px;color:var(--lcyan);align-self:flex-start;margin-bottom:10px;line-height:1.5}
+.clabel{font-size:8px;letter-spacing:2px;color:var(--cyan);text-transform:uppercase;align-self:flex-start;margin-bottom:5px}
+
+.cblock{background:var(--surface);border:1px solid var(--border);border-radius:10px;padding:12px 14px;width:100%;text-align:left}
+.cblock pre{font-family:'JetBrains Mono',monospace;font-size:10px;line-height:1.75;color:#e2e8f0;white-space:pre-wrap;word-break:break-word}
+
+.hl {background:#22d3ee18;color:var(--cyan);border-radius:3px;padding:1px 4px;box-shadow:0 0 10px #22d3ee55}
+.hlg{background:#34d39918;color:var(--green);border-radius:3px;padding:1px 4px;box-shadow:0 0 8px #34d39944}
+.hlr{background:#f8717118;color:var(--red);border-radius:3px;padding:1px 4px;box-shadow:0 0 8px #f8717144}
+.hlp{background:#e879f918;color:var(--pink);border-radius:3px;padding:1px 4px;box-shadow:0 0 8px #e879f944}
+.hla{background:#fb923c18;color:var(--amber);border-radius:3px;padding:1px 4px;box-shadow:0 0 8px #fb923c44}
+
+.kw{color:#f472b6}.fn{color:#22d3ee}.str{color:#a5f3fc}.cm{color:#64748b}.num{color:#fb923c}.cls{color:#34d399}.dec{color:#e879f9}
+
+.compare{display:flex;gap:8px;width:100%}
+.ccard{flex:1;background:var(--surface);border:1px solid var(--border);border-radius:10px;padding:10px;text-align:left}
+.ccard.bad{border-color:#f8717133}
+.ccard.good{border-color:#22d3ee44;box-shadow:0 0 10px #22d3ee10}
+.ccard-icon{font-size:18px;margin-bottom:5px}
+.ccard-lbl{font-size:8px;letter-spacing:1.5px;text-transform:uppercase;margin-bottom:6px;opacity:.6;color:var(--white)}
+.ccard-item{font-size:9px;color:var(--lcyan);margin-bottom:4px;line-height:1.4}
+
+.diagram{background:var(--surface);border:1px solid var(--border);border-radius:10px;padding:12px;width:100%}
+.flow-row{display:flex;align-items:center;justify-content:center;gap:5px;margin-bottom:6px;flex-wrap:wrap}
+.flow-row:last-child{margin-bottom:0}
+.fbox{background:var(--bg);border:1px solid var(--border);border-radius:7px;padding:5px 9px;font-size:9px;color:var(--white);white-space:nowrap}
+.fbox.hi{background:#164e63;border-color:var(--cyan);color:var(--cyan);box-shadow:0 0 8px #22d3ee20}
+.fbox.gn{background:#0d2b1e;border-color:var(--green);color:var(--green)}
+.fbox.rd{background:#2b0d0d;border-color:var(--red);color:var(--red)}
+.arr{color:var(--cyan);font-size:12px;opacity:.7}
+
+.sum-title{font-size:18px;font-weight:700;color:var(--cyan);margin-bottom:12px}
+.sum-row{display:flex;align-items:flex-start;gap:8px;margin-bottom:8px;text-align:left;width:100%}
+.sum-dot{width:6px;height:6px;background:var(--cyan);border-radius:50%;margin-top:4px;flex-shrink:0;box-shadow:0 0 7px var(--cyan)}
+.sum-text{font-size:11px;color:var(--white);line-height:1.5}
+.sum-text span{color:var(--cyan)}
+.sum-text em{color:var(--green);font-style:normal}
+
+.cta-h{font-size:22px;font-weight:700;color:var(--white);line-height:1.15;margin-bottom:10px}
+.cta-h span{color:var(--cyan)}
+.cta-sub{font-size:11px;color:var(--lcyan);margin-bottom:18px;line-height:1.6}
+.cta-btn{background:var(--cyan);color:var(--bg);font-family:'JetBrains Mono',monospace;font-size:11px;font-weight:700;border:none;border-radius:8px;padding:10px 22px;cursor:pointer}
+</style>
+
+<div id="app">
+  <div class="glow-bar"></div>
+  <div class="slide-num" id="snum">01 / 11</div>
+
+  <!-- S0: Hook -->
+  <div class="slide active" id="s0">
+    <div class="hook-icon">🛡️</div>
+    <div class="hook-tag">60-second dev short</div>
+    <div class="hook-pkg">zod</div>
+    <div class="hook-h">Stop<br><span>trusting</span><br>your types</div>
+    <div class="hook-sub">Runtime validation that<br>actually catches bugs.</div>
+  </div>
+
+  <!-- S1: Problem -->
+  <div class="slide" id="s1">
+    <div class="stitle">The Problem</div>
+    <div class="ssub">TypeScript types vanish at runtime</div>
+    <div class="compare">
+      <div class="ccard bad">
+        <div class="ccard-icon">💀</div>
+        <div class="ccard-lbl">TypeScript only</div>
+        <div class="ccard-item">Types erased at build</div>
+        <div class="ccard-item">API returns garbage</div>
+        <div class="ccard-item">Crashes in prod</div>
+        <div class="ccard-item">No error messages</div>
+      </div>
+      <div class="ccard good">
+        <div class="ccard-icon">🛡️</div>
+        <div class="ccard-lbl">TypeScript + Zod</div>
+        <div class="ccard-item" style="color:var(--cyan)">Validates at runtime</div>
+        <div class="ccard-item" style="color:var(--cyan)">Catches bad API data</div>
+        <div class="ccard-item" style="color:var(--cyan)">Fails fast + clearly</div>
+        <div class="ccard-item" style="color:var(--cyan)">Infers TS types free</div>
+      </div>
+    </div>
+  </div>
+
+  <!-- S2: Install -->
+  <div class="slide" id="s2">
+    <div class="stitle">Step 1 — Install</div>
+    <div class="ssub">Zero dependencies, tiny bundle</div>
+    <div class="clabel">terminal</div>
+    <div class="cblock"><pre>npm install <span class="hl">zod</span>
+
+<span class="cm"># that's literally it.</span>
+<span class="cm"># works in Node, Bun, Deno,</span>
+<span class="cm"># browsers, edge runtimes.</span>
+
+<span class="kw">import</span> { z } <span class="kw">from</span> <span class="str">'zod'</span>;
+<span class="cm">// ↑ one import, endless power</span></pre></div>
+  </div>
+
+  <!-- S3: Basic Schema -->
+  <div class="slide" id="s3">
+    <div class="stitle">Step 2 — First Schema</div>
+    <div class="ssub">Define shape once, get type for free</div>
+    <div class="clabel">schema.ts</div>
+    <div class="cblock"><pre><span class="kw">import</span> { z } <span class="kw">from</span> <span class="str">'zod'</span>;
+
+<span class="kw">const</span> UserSchema = z.<span class="fn">object</span>({
+  id:    z.<span class="fn">number</span>(),
+  name:  z.<span class="fn">string</span>().<span class="fn">min</span>(<span class="num">1</span>),
+  email: z.<span class="fn">string</span>().<span class="fn">email</span>(),
+  age:   z.<span class="fn">number</span>().<span class="fn">min</span>(<span class="num">18</span>).<span class="fn">optional</span>(),
+});
+
+<span class="cm">// TS type inferred automatically:</span>
+<span class="kw">type</span> <span class="cls">User</span> = <span class="hl">z.infer&lt;typeof UserSchema&gt;</span>;</pre></div>
+  </div>
+
+  <!-- S4: Parse vs SafeParse -->
+  <div class="slide" id="s4">
+    <div class="stitle">Step 3 — Parse Data</div>
+    <div class="ssub">Two modes: throw or return result</div>
+    <div class="clabel">parsing.ts</div>
+    <div class="cblock"><pre><span class="cm">// throws on invalid input</span>
+<span class="kw">const</span> user = <span class="hlr">UserSchema.parse(rawData)</span>;
+
+<span class="cm">// safe — never throws ✅</span>
+<span class="kw">const</span> result =
+  <span class="hl">UserSchema.safeParse(rawData)</span>;
+
+<span class="kw">if</span> (result.success) {
+  <span class="fn">console</span>.<span class="fn">log</span>(result.data.name);
+} <span class="kw">else</span> {
+  <span class="fn">console</span>.<span class="fn">error</span>(result.error.<span class="fn">format</span>());
+}</pre></div>
+  </div>
+
+  <!-- S5: API Validation -->
+  <div class="slide" id="s5">
+    <div class="stitle">Step 4 — Validate APIs</div>
+    <div class="ssub">Never trust external data blindly</div>
+    <div class="clabel">api.service.ts</div>
+    <div class="cblock"><pre><span class="kw">const</span> PostSchema = z.<span class="fn">object</span>({
+  id:    z.<span class="fn">number</span>(),
+  title: z.<span class="fn">string</span>(),
+  body:  z.<span class="fn">string</span>(),
+});
+
+<span class="kw">async function</span> <span class="fn">getPost</span>(id: <span class="cls">number</span>) {
+  <span class="kw">const</span> res = <span class="kw">await</span> <span class="fn">fetch</span>(<span class="str">`/posts/${id}`</span>);
+  <span class="kw">const</span> raw = <span class="kw">await</span> res.<span class="fn">json</span>();
+  <span class="kw">return</span> <span class="hl">PostSchema.parse(raw)</span>;
+  <span class="cm">// ↑ safe typed Post guaranteed</span>
+}</pre></div>
+  </div>
+
+  <!-- S6: Advanced Schemas -->
+  <div class="slide" id="s6">
+    <div class="stitle">Step 5 — Advanced Types</div>
+    <div class="ssub">Unions, enums, transforms & more</div>
+    <div class="clabel">advanced.ts</div>
+    <div class="cblock"><pre><span class="cm">// union types</span>
+<span class="kw">const</span> Role = z.<span class="fn">enum</span>([<span class="str">'admin'</span>, <span class="str">'user'</span>]);
+
+<span class="cm">// transform on parse</span>
+<span class="kw">const</span> DateStr = z.<span class="fn">string</span>()
+  .<span class="fn">transform</span>(s => <span class="kw">new</span> <span class="cls">Date</span>(s));
+
+<span class="cm">// discriminated union</span>
+<span class="kw">const</span> Resp = z.<span class="fn">discriminatedUnion</span>(
+  <span class="str">'status'</span>, [
+    z.<span class="fn">object</span>({ status: z.<span class="fn">literal</span>(<span class="str">'ok'</span>),
+      <span class="hlg">data: z.string()</span> }),
+    z.<span class="fn">object</span>({ status: z.<span class="fn">literal</span>(<span class="str">'err'</span>),
+      <span class="hlr">error: z.string()</span> }),
+  ]);</pre></div>
+  </div>
+
+  <!-- S7: Zod + React Hook Form / Angular -->
+  <div class="slide" id="s7">
+    <div class="stitle">Step 6 — Forms + Zod</div>
+    <div class="ssub">Schema-driven form validation</div>
+    <div class="clabel">angular reactive form</div>
+    <div class="cblock"><pre><span class="kw">const</span> LoginSchema = z.<span class="fn">object</span>({
+  email: z.<span class="fn">string</span>().<span class="fn">email</span>(),
+  password: z.<span class="fn">string</span>().<span class="fn">min</span>(<span class="num">8</span>),
+});
+
+<span class="cm">// validate on submit</span>
+<span class="fn">onSubmit</span>() {
+  <span class="kw">const</span> result =
+    <span class="hl">LoginSchema.safeParse(this.form.value)</span>;
+  <span class="kw">if</span> (!result.success) {
+    <span class="kw">this</span>.errors = result.error.<span class="fn">format</span>();
+    <span class="kw">return</span>;
+  }
+  <span class="cm">// result.data is fully typed ✅</span>
+}</pre></div>
+  </div>
+
+  <!-- S8: Zod Flow Diagram -->
+  <div class="slide" id="s8">
+    <div class="stitle">How Zod Works</div>
+    <div class="ssub">Schema → parse → typed data or error</div>
+    <div class="diagram">
+      <div class="flow-row"><div class="fbox hi">z.object({ ... }) — define schema</div></div>
+      <div class="flow-row"><div class="arr">↓</div></div>
+      <div class="flow-row"><div class="fbox">.safeParse(unknownData)</div></div>
+      <div class="flow-row">
+        <div class="arr" style="transform:rotate(30deg);margin-right:30px">↙</div>
+        <div class="arr" style="transform:rotate(-30deg);margin-left:30px">↘</div>
+      </div>
+      <div class="flow-row" style="gap:12px">
+        <div class="fbox gn">✅ success<br><span style="font-size:8px">result.data</span></div>
+        <div class="fbox rd">❌ error<br><span style="font-size:8px">result.error</span></div>
+      </div>
+      <div class="flow-row"><div class="arr">↓</div></div>
+      <div class="flow-row"><div class="fbox hi">TypeScript type inferred automatically</div></div>
+    </div>
+  </div>
+
+  <!-- S9: Flash Summary -->
+  <div class="slide" id="s9">
+    <div class="sum-title">🛡️ Zod Cheatsheet</div>
+    <div class="sum-row"><div class="sum-dot"></div><div class="sum-text"><span>z.infer&lt;&gt;</span> — free TS types from schema</div></div>
+    <div class="sum-row"><div class="sum-dot"></div><div class="sum-text"><span>.parse()</span> — throws on bad data</div></div>
+    <div class="sum-row"><div class="sum-dot"></div><div class="sum-text"><span>.safeParse()</span> — returns success/error</div></div>
+    <div class="sum-row"><div class="sum-dot"></div><div class="sum-text"><span>.email() .min() .url()</span> — built-in rules</div></div>
+    <div class="sum-row"><div class="sum-dot"></div><div class="sum-text"><span>.transform()</span> — parse + convert in one</div></div>
+    <div class="sum-row"><div class="sum-dot"></div><div class="sum-text"><em>Use everywhere</em> — APIs, forms, envs</div></div>
+  </div>
+
+  <!-- S10: CTA -->
+  <div class="slide" id="s10">
+    <div class="hook-icon">⚡</div>
+    <div class="cta-h">Validate<br>everything.<br><span>Trust nothing.</span></div>
+    <div class="cta-sub">Full Zod cheatsheet + examples in bio.<br>Follow for TypeScript dev shorts.</div>
+    <button class="cta-btn" onclick="event.stopPropagation();restart()">↺  Watch Again</button>
+  </div>
+
+  <div class="dots" id="dotrow"></div>
+  <div class="nav">
+    <button class="nav-btn" id="prevBtn" onclick="event.stopPropagation();go(cur-1)" disabled>← Prev</button>
+    <button class="nav-btn" id="nextBtn" onclick="event.stopPropagation();go(cur+1)">Next →</button>
+  </div>
+</div>
+
+<script>
+const TOTAL = 11;
+let cur = 0;
+const dotrow = document.getElementById('dotrow');
+const snum = document.getElementById('snum');
+const prevBtn = document.getElementById('prevBtn');
+const nextBtn = document.getElementById('nextBtn');
+for (let i = 0; i < TOTAL; i++) {
+  const d = document.createElement('div');
+  d.className = 'dot' + (i === 0 ? ' on' : '');
+  d.onclick = e => { e.stopPropagation(); go(i); };
+  dotrow.appendChild(d);
+}
+function go(n) {
+  if (n < 0 || n >= TOTAL) return;
+  const prev = document.getElementById('s' + cur);
+  if (prev) { prev.classList.remove('active'); prev.classList.add('exit'); setTimeout(() => prev && prev.classList.remove('exit'), 200); }
+  cur = n;
+  const next = document.getElementById('s' + cur);
+  if (next) next.classList.add('active');
+  [...dotrow.children].forEach((d, i) => d.classList.toggle('on', i === cur));
+  snum.textContent = String(cur + 1).padStart(2, '0') + ' / ' + String(TOTAL).padStart(2, '0');
+  prevBtn.disabled = cur === 0;
+  nextBtn.disabled = cur === TOTAL - 1;
+}
+document.getElementById('app').addEventListener('click', () => { if (cur < TOTAL - 1) go(cur + 1); });
+function restart() { go(0); }
+</script>

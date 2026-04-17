@@ -1,0 +1,230 @@
+
+<style>
+@import url('https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;700&display=swap');
+*{box-sizing:border-box;margin:0;padding:0}
+:root{--bg:#0f172a;--cyan:#22d3ee;--lcyan:#a5f3fc;--white:#fff;--surface:#1e293b;--border:#334155}
+#app{background:var(--bg);border-radius:16px;width:100%;max-width:400px;margin:0 auto;aspect-ratio:9/16;position:relative;overflow:hidden;font-family:'JetBrains Mono',monospace;cursor:pointer;user-select:none}
+.slide{position:absolute;inset:0;display:flex;flex-direction:column;justify-content:center;align-items:center;padding:26px 22px 60px;opacity:0;transform:scale(1.08) translateY(10px);transition:opacity 0s,transform 0s;text-align:center;pointer-events:none}
+.slide.active{opacity:1;transform:scale(1) translateY(0);transition:opacity .2s ease,transform .28s cubic-bezier(.22,1,.36,1);pointer-events:all}
+.slide.exit{opacity:0;transform:scale(.91) translateY(-8px);transition:opacity .16s ease,transform .16s ease}
+.glow-bar{position:absolute;top:0;left:0;right:0;height:2px;background:linear-gradient(90deg,transparent,var(--cyan),transparent);opacity:.6}
+.slide-num{position:absolute;top:12px;right:14px;font-size:9px;color:#475569;letter-spacing:1px}
+.dots{position:absolute;bottom:38px;left:50%;transform:translateX(-50%);display:flex;gap:5px;z-index:10}
+.dot{width:5px;height:5px;border-radius:50%;background:#334155;transition:all .25s;cursor:pointer}
+.dot.on{background:var(--cyan);box-shadow:0 0 7px var(--cyan)}
+.nav{position:absolute;bottom:10px;left:0;right:0;display:flex;justify-content:space-between;padding:0 18px;z-index:10}
+.nav-btn{background:#1e293b;border:1px solid #334155;color:var(--cyan);font-family:'JetBrains Mono',monospace;font-size:11px;border-radius:7px;padding:7px 14px;cursor:pointer;transition:background .15s}
+.nav-btn:active{background:#334155}
+.nav-btn:disabled{opacity:.25;cursor:default}
+
+.hook-icon{font-size:40px;margin-bottom:8px}
+.hook-tag{font-size:9px;color:var(--cyan);letter-spacing:3px;text-transform:uppercase;opacity:.7;margin-bottom:8px}
+.hook-h{font-size:30px;font-weight:700;color:var(--white);line-height:1.08;margin-bottom:12px}
+.hook-h span{color:var(--cyan)}
+.hook-sub{font-size:11px;color:var(--lcyan);line-height:1.6}
+
+.stitle{font-size:14px;font-weight:700;color:var(--white);align-self:flex-start;margin-bottom:3px}
+.ssub{font-size:10px;color:var(--lcyan);align-self:flex-start;margin-bottom:10px;line-height:1.5}
+.clabel{font-size:8px;letter-spacing:2px;color:var(--cyan);text-transform:uppercase;align-self:flex-start;margin-bottom:5px}
+.cblock{background:var(--surface);border:1px solid var(--border);border-radius:10px;padding:12px 14px;width:100%;text-align:left}
+.cblock pre{font-family:'JetBrains Mono',monospace;font-size:10px;line-height:1.75;color:#e2e8f0;white-space:pre-wrap;word-break:break-word}
+.hl{background:#22d3ee18;color:var(--cyan);border-radius:3px;padding:1px 4px;box-shadow:0 0 10px #22d3ee55}
+.kw{color:#f472b6}.fn{color:#22d3ee}.str{color:#a5f3fc}.cm{color:#64748b}.num{color:#fb923c}.cls{color:#34d399}.dec{color:#e879f9}
+
+.diagram{background:var(--surface);border:1px solid var(--border);border-radius:10px;padding:12px;width:100%}
+.flow-row{display:flex;align-items:center;justify-content:center;gap:5px;margin-bottom:6px;flex-wrap:wrap}
+.flow-row:last-child{margin-bottom:0}
+.fbox{background:var(--bg);border:1px solid var(--border);border-radius:7px;padding:5px 9px;font-size:9.5px;color:var(--white);white-space:nowrap}
+.fbox.hi{background:#164e63;border-color:var(--cyan);color:var(--cyan);box-shadow:0 0 8px #22d3ee20}
+.fbox.ang{background:#1a1232;border-color:#e879f9;color:#e879f9;box-shadow:0 0 8px #e879f920}
+.arr{color:var(--cyan);font-size:12px;opacity:.7}
+
+.sum-title{font-size:18px;font-weight:700;color:var(--cyan);margin-bottom:12px}
+.sum-row{display:flex;align-items:flex-start;gap:8px;margin-bottom:8px;text-align:left;width:100%}
+.sum-dot{width:6px;height:6px;background:var(--cyan);border-radius:50%;margin-top:4px;flex-shrink:0;box-shadow:0 0 7px var(--cyan)}
+.sum-text{font-size:11px;color:var(--white);line-height:1.5}
+.sum-text span{color:var(--cyan)}
+
+.cta-h{font-size:22px;font-weight:700;color:var(--white);line-height:1.15;margin-bottom:10px}
+.cta-h span{color:var(--cyan)}
+.cta-sub{font-size:11px;color:var(--lcyan);margin-bottom:18px;line-height:1.6}
+.cta-btn{background:var(--cyan);color:var(--bg);font-family:'JetBrains Mono',monospace;font-size:11px;font-weight:700;border:none;border-radius:8px;padding:10px 22px;cursor:pointer}
+</style>
+
+<div id="app">
+  <div class="glow-bar"></div>
+  <div class="slide-num" id="snum">01 / 09</div>
+
+  <!-- S0: Hook -->
+  <div class="slide active" id="s0">
+    <div class="hook-icon">🅰️</div>
+    <div class="hook-tag">Angular + Vertex AI</div>
+    <div class="hook-h">Add <span>AI</span> to<br>your Angular<br>app today</div>
+    <div class="hook-sub">Google Vertex AI + Angular —<br>the enterprise AI stack.</div>
+  </div>
+
+  <!-- S1: Architecture Diagram -->
+  <div class="slide" id="s1">
+    <div class="stitle">The Architecture</div>
+    <div class="ssub">Angular talks to Vertex via your backend</div>
+    <div class="diagram">
+      <div class="flow-row"><div class="fbox ang">Angular Component</div></div>
+      <div class="flow-row"><div class="arr">↓ http call ↓</div></div>
+      <div class="flow-row"><div class="fbox ang">Angular Service (AiService)</div></div>
+      <div class="flow-row"><div class="arr">↓ POST /api/ai ↓</div></div>
+      <div class="flow-row"><div class="fbox">Node / FastAPI Backend</div></div>
+      <div class="flow-row"><div class="arr">↓ SDK call ↓</div></div>
+      <div class="flow-row"><div class="fbox hi">Vertex AI (Gemini)</div></div>
+      <div class="flow-row"><div class="arr">↓ streamed response ↓</div></div>
+      <div class="flow-row"><div class="fbox ang">Angular Signal → UI update</div></div>
+    </div>
+  </div>
+
+  <!-- S2: Install + Setup -->
+  <div class="slide" id="s2">
+    <div class="stitle">Step 1 — Setup</div>
+    <div class="ssub">Install deps + configure environment</div>
+    <div class="clabel">terminal</div>
+    <div class="cblock"><pre><span class="cm"># Angular project</span>
+ng new my-ai-app --standalone
+
+<span class="cm"># Node backend (separate)</span>
+npm install @google-cloud/vertexai
+
+<span class="cm"># environment.ts</span>
+<span class="kw">export const</span> environment = {
+  <span class="hl">aiApi: '/api/ai'</span>
+};</pre></div>
+  </div>
+
+  <!-- S3: Angular AI Service -->
+  <div class="slide" id="s3">
+    <div class="stitle">Step 2 — AiService</div>
+    <div class="ssub">Clean injectable service for Vertex calls</div>
+    <div class="clabel">ai.service.ts</div>
+    <div class="cblock"><pre><span class="dec">@Injectable</span>({ providedIn: <span class="str">'root'</span> })
+<span class="kw">export class</span> <span class="cls">AiService</span> {
+  <span class="kw">private</span> http = <span class="fn">inject</span>(<span class="cls">HttpClient</span>);
+
+  <span class="fn">ask</span>(prompt: <span class="cls">string</span>) {
+    <span class="kw">return</span> <span class="fn">this</span>.http.<span class="fn">post</span>&lt;<span class="cls">AiResp</span>&gt;(
+      environment.aiApi, { prompt }
+    ).<span class="fn">pipe</span>(<span class="hl"><span class="fn">map</span>(r => r.text)</span>);
+  }
+}</pre></div>
+  </div>
+
+  <!-- S4: Signal-based Component -->
+  <div class="slide" id="s4">
+    <div class="stitle">Step 3 — Signal State</div>
+    <div class="ssub">Reactive AI output with Angular Signals</div>
+    <div class="clabel">chat.component.ts</div>
+    <div class="cblock"><pre><span class="kw">export class</span> <span class="cls">ChatComponent</span> {
+  ai = <span class="fn">inject</span>(<span class="cls">AiService</span>);
+  reply  = <span class="fn">signal</span>(<span class="str">''</span>);
+  loading = <span class="fn">signal</span>(<span class="kw">false</span>);
+
+  <span class="fn">send</span>(prompt: <span class="cls">string</span>) {
+    <span class="fn">this</span>.loading.<span class="fn">set</span>(<span class="kw">true</span>);
+    <span class="fn">this</span>.ai.<span class="fn">ask</span>(prompt).<span class="fn">subscribe</span>(text => {
+      <span class="hl">this.reply.set(text);</span>
+      <span class="fn">this</span>.loading.<span class="fn">set</span>(<span class="kw">false</span>);
+    });
+  }
+}</pre></div>
+  </div>
+
+  <!-- S5: Streaming SSE -->
+  <div class="slide" id="s5">
+    <div class="stitle">Step 4 — Streaming UI</div>
+    <div class="ssub">Token-by-token output via SSE</div>
+    <div class="clabel">ai.service.ts (streaming)</div>
+    <div class="cblock"><pre><span class="fn">stream</span>(prompt: <span class="cls">string</span>) {
+  <span class="kw">return new</span> <span class="cls">Observable</span>(obs => {
+    <span class="kw">const</span> es = <span class="kw">new</span> <span class="cls">EventSource</span>(
+      <span class="str">`/api/ai/stream?q=</span><span class="kw">${</span>prompt<span class="kw">}</span><span class="str">`</span>
+    );
+    es.onmessage = e =>
+      <span class="hl">obs.next(e.data);</span>
+    es.onerror = () => {
+      es.<span class="fn">close</span>(); obs.<span class="fn">complete</span>();
+    };
+  });
+}</pre></div>
+  </div>
+
+  <!-- S6: Template -->
+  <div class="slide" id="s6">
+    <div class="stitle">Step 5 — Template</div>
+    <div class="ssub">Wire signals directly into the view</div>
+    <div class="clabel">chat.component.html</div>
+    <div class="cblock"><pre><span class="cm">&lt;!-- input --&gt;</span>
+&lt;<span class="fn">input</span> #q placeholder=<span class="str">"Ask anything..."</span> /&gt;
+&lt;<span class="fn">button</span> (click)=<span class="str">"send(q.value)"</span>&gt;
+  Send
+&lt;/<span class="fn">button</span>&gt;
+
+<span class="cm">&lt;!-- loading state --&gt;</span>
+<span class="hl">@if (loading()) { &lt;span&gt;Thinking...&lt;/span&gt; }</span>
+
+<span class="cm">&lt;!-- AI output --&gt;</span>
+&lt;<span class="fn">p</span> class=<span class="str">"reply"</span>&gt;{{ reply() }}&lt;/<span class="fn">p</span>&gt;</pre></div>
+  </div>
+
+  <!-- S7: Flash Summary -->
+  <div class="slide" id="s7">
+    <div class="sum-title">🅰️ + 🧠 Stack</div>
+    <div class="sum-row"><div class="sum-dot"></div><div class="sum-text"><span>AiService</span> — injectable, clean DI</div></div>
+    <div class="sum-row"><div class="sum-dot"></div><div class="sum-text"><span>signal()</span> — reactive AI state</div></div>
+    <div class="sum-row"><div class="sum-dot"></div><div class="sum-text"><span>EventSource</span> — streaming tokens to UI</div></div>
+    <div class="sum-row"><div class="sum-dot"></div><div class="sum-text"><span>@if (loading())</span> — built-in UX polish</div></div>
+    <div class="sum-row"><div class="sum-dot"></div><div class="sum-text">Backend handles <span>Vertex SDK</span> securely</div></div>
+    <div class="sum-row"><div class="sum-dot"></div><div class="sum-text">Same Angular patterns — <span>AI superpowers</span></div></div>
+  </div>
+
+  <!-- S8: CTA -->
+  <div class="slide" id="s8">
+    <div class="hook-icon">⚡</div>
+    <div class="cta-h">Ship <span>Angular</span><br>+ Vertex AI<br>to prod →</div>
+    <div class="cta-sub">Full repo + backend code in bio.<br>Follow for Angular AI shorts.</div>
+    <button class="cta-btn" onclick="event.stopPropagation();restart()">↺  Watch Again</button>
+  </div>
+
+  <div class="dots" id="dotrow"></div>
+  <div class="nav">
+    <button class="nav-btn" id="prevBtn" onclick="event.stopPropagation();go(cur-1)" disabled>← Prev</button>
+    <button class="nav-btn" id="nextBtn" onclick="event.stopPropagation();go(cur+1)">Next →</button>
+  </div>
+</div>
+
+<script>
+const TOTAL = 9;
+let cur = 0;
+const dotrow = document.getElementById('dotrow');
+const snum = document.getElementById('snum');
+const prevBtn = document.getElementById('prevBtn');
+const nextBtn = document.getElementById('nextBtn');
+
+for (let i = 0; i < TOTAL; i++) {
+  const d = document.createElement('div');
+  d.className = 'dot' + (i === 0 ? ' on' : '');
+  d.onclick = e => { e.stopPropagation(); go(i); };
+  dotrow.appendChild(d);
+}
+
+function go(n) {
+  if (n < 0 || n >= TOTAL) return;
+  const prev = document.getElementById('s' + cur);
+  if (prev) { prev.classList.remove('active'); prev.classList.add('exit'); setTimeout(() => prev && prev.classList.remove('exit'), 200); }
+  cur = n;
+  const next = document.getElementById('s' + cur);
+  if (next) next.classList.add('active');
+  [...dotrow.children].forEach((d, i) => d.classList.toggle('on', i === cur));
+  snum.textContent = String(cur + 1).padStart(2, '0') + ' / ' + String(TOTAL).padStart(2, '0');
+  prevBtn.disabled = cur === 0;
+  nextBtn.disabled = cur === TOTAL - 1;
+}
+
+document.getElementById('app').addEventListener('click', () => { if (cur < TOTAL - 1) go(cur + 1); });
+function restart() { go(0); }
+</script>

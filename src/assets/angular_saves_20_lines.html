@@ -1,0 +1,364 @@
+
+<style>
+@import url('https://fonts.googleapis.com/css2?family=JetBrains+Mono:ital,wght@0,400;0,700;1,400&family=Bebas+Neue&display=swap');
+*{box-sizing:border-box;margin:0;padding:0}
+.stage{display:flex;justify-content:center;padding:16px 0 28px}
+.phone{width:340px;height:650px;background:#0f172a;border-radius:30px;overflow:hidden;position:relative;border:2px solid #1e293b;font-family:'JetBrains Mono',monospace;}
+.slide{position:absolute;inset:0;display:flex;flex-direction:column;justify-content:center;align-items:center;padding:28px 22px 56px;opacity:0;pointer-events:none;}
+.slide.visible{opacity:1;pointer-events:all;}
+@keyframes eIn{0%{opacity:0;transform:scale(.83) translateY(33px);}62%{transform:scale(1.04);}100%{opacity:1;transform:scale(1) translateY(0);}}
+@keyframes eOut{0%{opacity:1;transform:scale(1);}100%{opacity:0;transform:scale(1.1) translateY(-20px);}}
+.slide.ein{animation:eIn .47s cubic-bezier(.22,1,.36,1) forwards;}
+.slide.eout{animation:eOut .25s ease forwards;}
+@keyframes zp{0%{opacity:0;transform:scale(.45);}52%{transform:scale(1.13);}80%{transform:scale(.96);}100%{opacity:1;transform:scale(1);}}
+.zoom{animation:zp .76s cubic-bezier(.22,1,.36,1) both;}
+
+/* counter animation */
+@keyframes countUp{from{transform:translateY(20px);opacity:0;}to{transform:translateY(0);opacity:1;}}
+.count-anim{animation:countUp .5s cubic-bezier(.22,1,.36,1) both;}
+
+/* strikethrough animation */
+@keyframes strike{from{text-decoration-color:transparent;}to{text-decoration-color:#f87171;}}
+
+/* line-by-line fade */
+@keyframes fadeUp{from{opacity:0;transform:translateY(10px);}to{opacity:1;transform:translateY(0);}}
+.fu{opacity:0;animation:fadeUp .35s ease forwards;}
+.d1{animation-delay:.05s}.d2{animation-delay:.12s}.d3{animation-delay:.19s}.d4{animation-delay:.26s}.d5{animation-delay:.33s}.d6{animation-delay:.4s}.d7{animation-delay:.47s}.d8{animation-delay:.54s}
+
+/* savings ticker */
+@keyframes tickUp{0%{content:'0';}100%{}}
+
+.tag{font-size:9px;letter-spacing:.25em;text-transform:uppercase;color:#22d3ee;margin-bottom:9px;align-self:flex-start;}
+.hero{font-family:'Bebas Neue',sans-serif;font-size:3rem;line-height:1;letter-spacing:.03em;color:#f8fafc;text-align:center;margin-bottom:8px;}
+.r{color:#f87171;}.c{color:#22d3ee;}.g{color:#34d399;}.y{color:#fbbf24;}.p{color:#a78bfa;}.o{color:#fb923c;}
+.sub{font-size:10px;color:#a5f3fc;text-align:center;line-height:1.65;}
+
+/* big savings number */
+.savings-wrap{display:flex;align-items:baseline;gap:6px;margin:12px 0 6px;}
+.savings-num{font-family:'Bebas Neue',sans-serif;font-size:5.5rem;line-height:1;letter-spacing:-.02em;}
+.savings-label{font-family:'Bebas Neue',sans-serif;font-size:1.6rem;color:#64748b;letter-spacing:.04em;}
+
+/* line counter badge */
+.line-badge{display:inline-flex;align-items:center;gap:5px;padding:4px 10px;border-radius:5px;font-size:8.5px;letter-spacing:.12em;font-family:'JetBrains Mono',monospace;align-self:flex-start;margin-bottom:8px;}
+.line-badge.bad{background:#450a0a;border:1px solid #991b1b;color:#f87171;}
+.line-badge.ok{background:#022c22;border:1px solid #065f46;color:#34d399;}
+
+/* code block */
+.cb{width:100%;background:#070e1c;border:1px solid #1e3a5f;border-radius:11px;padding:11px 14px;font-size:9px;line-height:1.82;color:#64748b;position:relative;text-align:left;}
+.fi{position:absolute;top:8px;right:11px;font-size:7px;letter-spacing:.12em;color:#334155;}
+.ln{display:block;}
+.fl{color:#1e3a5f;margin-right:7px;user-select:none;}
+.kw{color:#a78bfa;}.cl{color:#38bdf8;}.fn{color:#fbbf24;}.str{color:#34d399;}.cm{color:#475569;font-style:italic;}
+.hr{display:block;margin:0 -14px;padding:0 12px;border-left:2px solid #f87171;background:#f8717112;color:#fca5a5;}
+.hc{display:block;margin:0 -14px;padding:0 12px;border-left:2px solid #22d3ee;background:#22d3ee12;color:#22d3ee;animation:nc 1.3s ease-in-out infinite alternate;}
+.hg{display:block;margin:0 -14px;padding:0 12px;border-left:2px solid #34d399;background:#34d39912;color:#6ee7b7;animation:nglow 1.3s ease-in-out infinite alternate;}
+.hp{display:block;margin:0 -14px;padding:0 12px;border-left:2px solid #a78bfa;background:#a78bfa12;color:#c4b5fd;animation:np 1.3s ease-in-out infinite alternate;}
+.hy{display:block;margin:0 -14px;padding:0 12px;border-left:2px solid #fbbf24;background:#fbbf2412;color:#fde68a;animation:ny 1.3s ease-in-out infinite alternate;}
+@keyframes nc{from{background:#22d3ee0a;color:#a5f3fc;}to{background:#22d3ee2c;color:#fff;}}
+@keyframes nglow{from{background:#34d3990a;color:#6ee7b7;}to{background:#34d39926;color:#fff;}}
+@keyframes np{from{background:#a78bfa0a;color:#c4b5fd;}to{background:#a78bfa26;color:#fff;}}
+@keyframes ny{from{background:#fbbf240a;color:#fde68a;}to{background:#fbbf2426;color:#fff;}}
+
+.nx{width:100%;border-radius:7px;padding:7px 11px;font-size:8.8px;line-height:1.5;margin-top:7px;}
+.nx.bad{background:#450a0a;border:1px solid #991b1b;color:#f87171;}
+.nx.ok{background:#022c22;border:1px solid #065f46;color:#34d399;}
+.nx.tip{background:#1a0e38;border:1px solid #4c1d95;color:#c4b5fd;}
+.nx.warn{background:#1c1000;border:1px solid #92400e;color:#fbbf24;}
+
+/* before/after split */
+.split{width:100%;display:grid;grid-template-columns:1fr 1fr;gap:6px;margin-top:7px;}
+.scard{border-radius:8px;padding:9px 11px;font-family:'JetBrains Mono',monospace;font-size:8.3px;line-height:1.65;}
+.scard.bad{background:#1a0505;border:1px solid #7f1d1d;color:#fca5a5;}
+.scard.ok{background:#021a12;border:1px solid #064e3b;color:#6ee7b7;}
+.sh{font-size:7.5px;font-weight:700;letter-spacing:.14em;margin-bottom:5px;}
+
+/* stat grid */
+.sg{display:grid;grid-template-columns:1fr 1fr;gap:7px;width:100%;margin-top:8px;}
+.sc{background:#070e1c;border:1px solid #1e3a5f;border-radius:8px;padding:9px;text-align:center;}
+.sn{font-family:'Bebas Neue',sans-serif;font-size:2rem;letter-spacing:.04em;display:block;}
+.sl{font-size:7px;letter-spacing:.08em;color:#475569;display:block;margin-top:2px;line-height:1.3;}
+
+/* animated line counter */
+.line-counter{width:100%;margin-top:10px;}
+.lc-row{display:flex;align-items:center;gap:8px;margin-bottom:6px;}
+.lc-label{font-size:8.5px;color:#475569;width:48px;flex-shrink:0;}
+.lc-bar{flex:1;height:6px;background:#1e293b;border-radius:3px;overflow:hidden;}
+.lc-fill{height:100%;border-radius:3px;transition:width 1.2s cubic-bezier(.22,1,.36,1);}
+.lc-count{font-family:'Bebas Neue',sans-serif;font-size:1rem;width:26px;text-align:right;flex-shrink:0;}
+
+/* flow */
+.flow{width:100%;display:flex;flex-direction:column;gap:5px;margin-top:6px;}
+.fs{display:flex;align-items:flex-start;gap:8px;}
+.fd{width:7px;height:7px;border-radius:50%;flex-shrink:0;margin-top:3px;}
+.ft{font-size:9.2px;color:#a5f3fc;line-height:1.4;}
+
+/* cta */
+.ctab{margin-top:14px;background:#22d3ee;border:none;border-radius:7px;padding:11px 24px;font-family:'Bebas Neue',sans-serif;font-size:1rem;letter-spacing:.1em;color:#0f172a;cursor:pointer;transition:transform .15s;}
+.ctab:active{transform:scale(.95);}
+.ctab:hover{transform:scale(1.03);}
+
+/* chrome */
+.pbar{position:absolute;top:0;left:0;height:2px;background:linear-gradient(90deg,#22d3ee,#34d399);z-index:30;transition:width .35s ease;}
+.dots{position:absolute;right:10px;top:50%;transform:translateY(-50%);display:flex;flex-direction:column;gap:5px;z-index:30;}
+.dot{width:3px;height:3px;border-radius:2px;background:#1e293b;cursor:pointer;transition:height .3s,background .3s;}
+.dot.on{height:17px;background:#22d3ee;}
+.nav{position:absolute;bottom:13px;left:50%;transform:translateX(-50%);display:flex;gap:8px;z-index:30;}
+.nb{width:30px;height:30px;border-radius:50%;border:1px solid #1e3a5f;background:#070e1c;color:#475569;font-size:13px;cursor:pointer;display:flex;align-items:center;justify-content:center;transition:border-color .2s,color .2s;}
+.nb:hover{border-color:#22d3ee;color:#22d3ee;}
+.tf-wrap{position:absolute;bottom:0;left:0;width:100%;height:2px;background:#1e293b;z-index:30;}
+.tf{height:100%;background:linear-gradient(90deg,#22d3ee,#34d399);}
+#s0{background:radial-gradient(ellipse 80% 55% at 50% 35%,#032010 0%,#0f172a 70%);}
+#s8{background:radial-gradient(ellipse 80% 55% at 50% 35%,#032010 0%,#0f172a 70%);}
+</style>
+
+<div class="stage">
+<div class="phone" id="ph">
+<div class="pbar" id="pb"></div>
+
+<!-- S0: HOOK -->
+<div class="slide visible" id="s0">
+  <div class="tag">Angular · code savings</div>
+  <div class="savings-wrap">
+    <div class="savings-num zoom" style="color:#34d399" id="hookNum">20</div>
+    <div class="savings-label">lines<br>saved</div>
+  </div>
+  <div class="hero" style="font-size:2.8rem;margin-bottom:10px;">one trick.<br><span class="c">one line.</span></div>
+  <div class="sub">the Angular pattern that<br>deletes 20 lines every time</div>
+  <div style="font-size:9px;color:#334155;margin-top:12px;">// swipe to see the trick ↑</div>
+</div>
+
+<!-- S1: THE BLOATED BEFORE (subscribe + state flags) -->
+<div class="slide" id="s1">
+  <div class="line-badge bad">❌ 24 lines · the old way</div>
+  <div class="hero" style="font-size:1.95rem;text-align:left;align-self:flex-start;margin-bottom:6px;">before<br><span class="r">the pain</span></div>
+  <div class="cb">
+    <span class="fi">user.component.ts</span>
+    <span class="hr ln"><span class="fl">1</span><span class="kw">export class</span> <span class="cl">UserComponent</span> <span class="kw">implements</span> <span class="cl">OnInit</span>, <span class="cl">OnDestroy</span> {</span>
+    <span class="hr ln"><span class="fl">2</span>  <span class="kw">private</span> destroy$ = <span class="kw">new</span> <span class="cl">Subject</span>&lt;<span class="cl">void</span>&gt;()</span>
+    <span class="hr ln"><span class="fl">3</span>  users: <span class="cl">User</span>[] = []</span>
+    <span class="hr ln"><span class="fl">4</span>  loading = <span class="kw">false</span></span>
+    <span class="hr ln"><span class="fl">5</span>  error: <span class="kw">string</span> | <span class="kw">null</span> = <span class="kw">null</span></span>
+    <span class="hr ln"><span class="fl">6</span>  <span class="fn">ngOnInit</span>() {</span>
+    <span class="hr ln"><span class="fl">7</span>    <span class="kw">this</span>.loading = <span class="kw">true</span></span>
+    <span class="hr ln"><span class="fl">8</span>    <span class="kw">this</span>.http.<span class="fn">get</span>&lt;<span class="cl">User</span>[]&gt;(<span class="str">'/api/users'</span>)</span>
+    <span class="hr ln"><span class="fl">9</span>      .<span class="fn">pipe</span>(<span class="fn">takeUntil</span>(<span class="kw">this</span>.destroy$))</span>
+    <span class="hr ln"><span class="fl">10</span>      .<span class="fn">subscribe</span>({</span>
+    <span class="hr ln"><span class="fl">11</span>        next:  u =&gt; (this.users = u, this.loading = <span class="kw">false</span>),</span>
+    <span class="hr ln"><span class="fl">12</span>        error: e =&gt; (this.error = e.message, this.loading = <span class="kw">false</span>)</span>
+    <span class="hr ln"><span class="fl">13</span>      })</span>
+    <span class="hr ln"><span class="fl">14</span>  }</span>
+    <span class="hr ln"><span class="fl">15</span>  <span class="fn">ngOnDestroy</span>() { <span class="kw">this</span>.destroy$.<span class="fn">next</span>() }</span>
+    <span class="hr ln"><span class="fl">16</span>}</span>
+  </div>
+  <div class="nx bad">16 lines · 3 state flags · Subject teardown · memory leak risk</div>
+</div>
+
+<!-- S2: ANIMATED LINE COUNT -->
+<div class="slide" id="s2">
+  <div class="tag">the cost</div>
+  <div class="hero" style="font-size:2.5rem;margin-bottom:10px;"><span class="r">16 lines</span><br>for one<br>HTTP call</div>
+  <div class="line-counter" id="lc">
+    <div class="lc-row">
+      <div class="lc-label" style="color:#f87171">subscribe</div>
+      <div class="lc-bar"><div class="lc-fill" id="b1" style="width:0%;background:#f87171"></div></div>
+      <div class="lc-count" style="color:#f87171" id="n1">6</div>
+    </div>
+    <div class="lc-row">
+      <div class="lc-label" style="color:#fbbf24">teardown</div>
+      <div class="lc-bar"><div class="lc-fill" id="b2" style="width:0%;background:#fbbf24"></div></div>
+      <div class="lc-count" style="color:#fbbf24" id="n2">4</div>
+    </div>
+    <div class="lc-row">
+      <div class="lc-label" style="color:#f87171">state flags</div>
+      <div class="lc-bar"><div class="lc-fill" id="b3" style="width:0%;background:#f87171"></div></div>
+      <div class="lc-count" style="color:#f87171" id="n3">3</div>
+    </div>
+    <div class="lc-row">
+      <div class="lc-label" style="color:#64748b">ceremony</div>
+      <div class="lc-bar"><div class="lc-fill" id="b4" style="width:0%;background:#475569"></div></div>
+      <div class="lc-count" style="color:#64748b" id="n4">3</div>
+    </div>
+  </div>
+  <div class="nx bad" style="margin-top:10px">none of this is business logic. it's all boilerplate.</div>
+</div>
+
+<!-- S3: THE ONE TRICK — httpResource -->
+<div class="slide" id="s3">
+  <div class="line-badge ok">✓ 4 lines · the fix</div>
+  <div class="hero" style="font-size:1.95rem;text-align:left;align-self:flex-start;margin-bottom:6px;">after<br><span class="g">the trick</span></div>
+  <div class="cb">
+    <span class="fi">user.component.ts</span>
+    <span class="hg ln"><span class="fl">1</span><span class="kw">export class</span> <span class="cl">UserComponent</span> {</span>
+    <span class="hg ln"><span class="fl">2</span>  <span class="kw">readonly</span> usersRes = <span class="fn">httpResource</span>&lt;<span class="cl">User</span>[]&gt;(</span>
+    <span class="hg ln"><span class="fl">3</span>    <span class="str">'/api/users'</span></span>
+    <span class="hg ln"><span class="fl">4</span>  )</span>
+    <span class="hg ln"><span class="fl">5</span>}</span>
+    <span class="ln"><span class="fl">6</span></span>
+    <span class="hc ln"><span class="fl">7</span><span class="cm">// built-in signals — free:</span></span>
+    <span class="hc ln"><span class="fl">8</span>usersRes.value()     <span class="cm">// User[] | undefined</span></span>
+    <span class="hc ln"><span class="fl">9</span>usersRes.isLoading() <span class="cm">// boolean</span></span>
+    <span class="hc ln"><span class="fl">10</span>usersRes.error()     <span class="cm">// unknown</span></span>
+    <span class="hc ln"><span class="fl">11</span>usersRes.status()    <span class="cm">// ResourceStatus</span></span>
+    <span class="hc ln"><span class="fl">12</span>usersRes.<span class="fn">reload</span>()   <span class="cm">// refetch</span></span>
+  </div>
+  <div class="nx ok">4 lines replaces 16 · all states · no teardown · OnPush ready</div>
+</div>
+
+<!-- S4: TEMPLATE — what it unlocks -->
+<div class="slide" id="s4">
+  <div class="tag">the template</div>
+  <div class="hero" style="font-size:1.9rem;text-align:left;align-self:flex-start;margin-bottom:7px;">template<br><span class="c">also shrinks</span></div>
+  <div class="cb">
+    <span class="fi">user.component.html</span>
+    <span class="hr ln"><span class="fl">1</span><span class="cm">&lt;!-- ❌ before: 3 *ngIf chains --&gt;</span></span>
+    <span class="hr ln"><span class="fl">2</span>&lt;<span class="cl">spinner</span> *<span class="fn">ngIf</span>=<span class="str">"loading"</span>/&gt;</span>
+    <span class="hr ln"><span class="fl">3</span>&lt;<span class="cl">p</span> *<span class="fn">ngIf</span>=<span class="str">"error"</span>&gt;{{ '{{' }} error }}&lt;/<span class="cl">p</span>&gt;</span>
+    <span class="hr ln"><span class="fl">4</span>&lt;<span class="cl">li</span> *<span class="fn">ngFor</span>=<span class="str">"let u of users"</span>&gt;{{ '{{' }} u.name }}&lt;/<span class="cl">li</span>&gt;</span>
+    <span class="ln"><span class="fl">5</span></span>
+    <span class="hg ln"><span class="fl">6</span><span class="cm">&lt;!-- ✓ after: @if + signal --&gt;</span></span>
+    <span class="hg ln"><span class="fl">7</span>@if (usersRes.<span class="fn">isLoading</span>()) { &lt;<span class="cl">spinner</span>/&gt; }</span>
+    <span class="hg ln"><span class="fl">8</span>@if (usersRes.<span class="fn">error</span>()) {</span>
+    <span class="hg ln"><span class="fl">9</span>  &lt;<span class="cl">p</span>&gt;{{ '{{' }} usersRes.error() }}&lt;/<span class="cl">p</span>&gt;</span>
+    <span class="hg ln"><span class="fl">10</span>}</span>
+    <span class="hg ln"><span class="fl">11</span>@for (u of usersRes.<span class="fn">value</span>() ?? []; track u.id) {</span>
+    <span class="hg ln"><span class="fl">12</span>  &lt;<span class="cl">li</span>&gt;{{ '{{' }} u.name }}&lt;/<span class="cl">li</span>&gt;</span>
+    <span class="hg ln"><span class="fl">13</span>}</span>
+  </div>
+  <div class="nx ok">type-safe · no CommonModule · @for track = 60fps list render</div>
+</div>
+
+<!-- S5: REACTIVE PARAMS — the power move -->
+<div class="slide" id="s5">
+  <div class="tag">level up</div>
+  <div class="hero" style="font-size:1.9rem;text-align:left;align-self:flex-start;margin-bottom:7px;">reactive<br><span class="p">params refetch</span></div>
+  <div class="cb">
+    <span class="fi">user.component.ts</span>
+    <span class="ln"><span class="fl">1</span><span class="cm">// auto-refetch when userId changes</span></span>
+    <span class="hp ln"><span class="fl">2</span>userId = <span class="fn">input</span>&lt;<span class="kw">number</span>&gt;()</span>
+    <span class="ln"><span class="fl">3</span></span>
+    <span class="hc ln"><span class="fl">4</span>user = <span class="fn">httpResource</span>&lt;<span class="cl">User</span>&gt;(() =&gt;</span>
+    <span class="hc ln"><span class="fl">5</span>  `/api/users/${<span class="kw">this</span>.<span class="fn">userId</span>()}`</span>
+    <span class="hc ln"><span class="fl">6</span>)</span>
+    <span class="ln"><span class="fl">7</span></span>
+    <span class="ln"><span class="fl">8</span><span class="cm">// that's it. userId changes → new request</span></span>
+    <span class="ln"><span class="fl">9</span><span class="cm">// previous request auto-cancelled ✓</span></span>
+    <span class="hg ln"><span class="fl">10</span><span class="cm">// no switchMap · no takeUntil · no Subject</span></span>
+    <span class="hg ln"><span class="fl">11</span><span class="cm">// no ngOnChanges · no ngOnDestroy</span></span>
+  </div>
+  <div class="nx tip">pass a fn → reactive URL · input() changes = auto-refetch + cancel</div>
+</div>
+
+<!-- S6: BEFORE vs AFTER split comparison -->
+<div class="slide" id="s6">
+  <div class="tag">before vs after</div>
+  <div class="hero" style="font-size:2.2rem;margin-bottom:8px;"><span class="r">24</span> → <span class="g">4</span> lines</div>
+  <div class="split">
+    <div class="scard bad">
+      <div class="sh" style="color:#f87171">❌ BEFORE</div>
+      <div>implements OnInit</div>
+      <div>implements OnDestroy</div>
+      <div>Subject destroy$</div>
+      <div>loading = false</div>
+      <div>error = null</div>
+      <div>users: User[] = []</div>
+      <div>ngOnInit() {}</div>
+      <div>takeUntil()</div>
+      <div>subscribe()</div>
+      <div>ngOnDestroy()</div>
+      <div style="margin-top:5px;color:#7f1d1d;font-size:7.5px">≈ 24 lines · leaks</div>
+    </div>
+    <div class="scard ok">
+      <div class="sh" style="color:#34d399">✓ AFTER</div>
+      <div>httpResource()</div>
+      <div>.value()</div>
+      <div>.isLoading()</div>
+      <div>.error()</div>
+      <div>.reload()</div>
+      <div>&nbsp;</div>
+      <div>&nbsp;</div>
+      <div>&nbsp;</div>
+      <div>&nbsp;</div>
+      <div>&nbsp;</div>
+      <div style="margin-top:5px;color:#064e3b;font-size:7.5px">≈ 4 lines · 0 leaks</div>
+    </div>
+  </div>
+</div>
+
+<!-- S7: FLASH STATS -->
+<div class="slide" id="s7">
+  <div class="tag">by the numbers</div>
+  <div class="hero" style="font-size:2.4rem;margin-bottom:8px;">the <span class="g">math</span></div>
+  <div class="sg">
+    <div class="sc"><span class="sn" style="color:#f87171">24</span><span class="sl">lines before</span></div>
+    <div class="sc"><span class="sn" style="color:#34d399">4</span><span class="sl">lines after</span></div>
+    <div class="sc"><span class="sn" style="color:#22d3ee">83%</span><span class="sl">less code</span></div>
+    <div class="sc"><span class="sn" style="color:#a78bfa">0</span><span class="sl">memory leaks</span></div>
+  </div>
+  <div class="flow" style="margin-top:9px">
+    <div class="fs"><div class="fd" style="background:#34d399"></div><div class="ft">no ngOnInit · no ngOnDestroy</div></div>
+    <div class="fs"><div class="fd" style="background:#34d399"></div><div class="ft">no Subject · no takeUntil</div></div>
+    <div class="fs"><div class="fd" style="background:#34d399"></div><div class="ft">no manual state flags</div></div>
+  </div>
+</div>
+
+<!-- S8: CTA -->
+<div class="slide" id="s8">
+  <div class="savings-wrap">
+    <div class="savings-num zoom" style="color:#34d399">20</div>
+    <div class="savings-label">lines<br>gone</div>
+  </div>
+  <div class="hero" style="font-size:2.5rem;margin-bottom:10px;">every.<br>single.<br><span class="c">time.</span></div>
+  <div class="sub" style="font-size:9.5px">follow for daily Angular tricks<br>that cut code · not corners</div>
+  <button class="ctab" onclick="sendPrompt('Show me more Angular patterns that save lines of code like httpResource')">more tricks ↗</button>
+</div>
+
+<div class="dots" id="dots"></div>
+<div class="nav"><button class="nb" id="pB">←</button><button class="nb" id="nB">→</button></div>
+<div class="tf-wrap"><div class="tf" id="tf" style="width:0%"></div></div>
+</div>
+</div>
+
+<script>
+const T=9,D=3300;
+let c=0,an=false,pa=false,ts=0,rf=null;
+const sls=Array.from(document.querySelectorAll('.slide'));
+const de=document.getElementById('dots');
+const pb=document.getElementById('pb');
+const tf=document.getElementById('tf');
+for(let i=0;i<T;i++){const d=document.createElement('div');d.className='dot'+(i===0?' on':'');d.onclick=()=>go(i);de.appendChild(d);}
+function meta(i){document.querySelectorAll('.dot').forEach((d,j)=>d.classList.toggle('on',j===i));pb.style.width=((i+1)/T*100)+'%';}
+
+function animateBars(){
+  const bars=[{b:'b1',pct:100},{b:'b2',pct:67},{b:'b3',pct:50},{b:'b4',pct:50}];
+  bars.forEach(({b,pct},i)=>{
+    setTimeout(()=>{
+      const el=document.getElementById(b);
+      if(el){el.style.transition='width 1s cubic-bezier(.22,1,.36,1)';el.style.width=pct+'%';}
+    },i*120+200);
+  });
+}
+
+function go(n){
+  if(an||n===c||n<0||n>=T)return;an=true;
+  const p=c;c=n;
+  sls[p].classList.remove('visible','ein');sls[p].classList.add('eout');
+  setTimeout(()=>{
+    sls[p].classList.remove('eout');
+    const el=sls[c];el.classList.remove('eout','visible');el.classList.add('ein');
+    void el.offsetWidth;
+    setTimeout(()=>{
+      el.classList.add('visible');meta(c);an=false;rt();
+      if(c===2) animateBars();
+    },40);
+  },260);
+}
+function rt(){cancelAnimationFrame(rf);ts=performance.now();tf.style.width='0%';tk();}
+function tk(){rf=requestAnimationFrame(()=>{if(pa){tk();return;}const e=performance.now()-ts;tf.style.width=Math.min(e/D*100,100)+'%';if(e>=D)go((c+1)%T);else tk();});}
+document.getElementById('pB').onclick=()=>go(Math.max(0,c-1));
+document.getElementById('nB').onclick=()=>go(Math.min(T-1,c+1));
+const ph=document.getElementById('ph');let ty=0;
+ph.addEventListener('touchstart',e=>{ty=e.touches[0].clientY;pa=true;},{passive:true});
+ph.addEventListener('touchend',e=>{const dy=ty-e.changedTouches[0].clientY;pa=false;if(Math.abs(dy)>35)dy>0?go(Math.min(T-1,c+1)):go(Math.max(0,c-1));},{passive:true});
+ph.addEventListener('mouseenter',()=>pa=true);ph.addEventListener('mouseleave',()=>pa=false);
+meta(0);rt();
+</script>

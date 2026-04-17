@@ -1,0 +1,360 @@
+
+<style>
+@import url('https://fonts.googleapis.com/css2?family=JetBrains+Mono:ital,wght@0,400;0,700;1,400&family=Bebas+Neue&display=swap');
+*{box-sizing:border-box;margin:0;padding:0}
+.stage{display:flex;justify-content:center;padding:16px 0 28px}
+.phone{width:340px;height:650px;background:#0f172a;border-radius:30px;overflow:hidden;position:relative;border:2px solid #1e293b;font-family:'JetBrains Mono',monospace;}
+.slide{position:absolute;inset:0;display:flex;flex-direction:column;justify-content:center;align-items:center;padding:28px 22px 56px;opacity:0;pointer-events:none;}
+.slide.visible{opacity:1;pointer-events:all;}
+@keyframes eIn{0%{opacity:0;transform:scale(.82) translateY(34px);}60%{transform:scale(1.05);}100%{opacity:1;transform:scale(1) translateY(0);}}
+@keyframes eOut{0%{opacity:1;transform:scale(1);}100%{opacity:0;transform:scale(1.11) translateY(-22px);}}
+.slide.ein{animation:eIn .48s cubic-bezier(.22,1,.36,1) forwards;}
+.slide.eout{animation:eOut .26s ease forwards;}
+@keyframes zp{0%{opacity:0;transform:scale(.45);}50%{transform:scale(1.12);}78%{transform:scale(.96);}100%{opacity:1;transform:scale(1);}}
+.zoom{animation:zp .78s cubic-bezier(.22,1,.36,1) both;}
+@keyframes glitch{
+  0%,100%{text-shadow:none;transform:none;}
+  10%{text-shadow:2px 0 #f87171,-2px 0 #22d3ee;transform:skewX(-1deg);}
+  20%{text-shadow:-2px 0 #f87171,2px 0 #22d3ee;transform:skewX(1deg);}
+  30%{text-shadow:none;transform:none;}
+}
+.glitch{animation:glitch 3s ease-in-out infinite;}
+@keyframes fadeUp{from{opacity:0;transform:translateY(16px);}to{opacity:1;transform:translateY(0);}}
+.fu{opacity:0;animation:fadeUp .38s ease forwards;}
+.fu1{animation-delay:.08s}.fu2{animation-delay:.18s}.fu3{animation-delay:.28s}.fu4{animation-delay:.38s}.fu5{animation-delay:.48s}.fu6{animation-delay:.58s}.fu7{animation-delay:.68s}.fu8{animation-delay:.78s}
+@keyframes scanline{0%{top:-10%;}100%{top:110%;}}
+.scanline{position:absolute;left:0;right:0;height:2px;background:linear-gradient(90deg,transparent,#22d3ee33,transparent);animation:scanline 2.8s linear infinite;pointer-events:none;z-index:5;}
+@keyframes borderGlow{0%,100%{border-color:#1e3a5f;}50%{border-color:#22d3ee55;}}
+
+.tag{font-size:9px;letter-spacing:.25em;text-transform:uppercase;color:#22d3ee;margin-bottom:9px;align-self:flex-start;}
+.hero{font-family:'Bebas Neue',sans-serif;font-size:3rem;line-height:1;letter-spacing:.03em;color:#f8fafc;text-align:center;margin-bottom:8px;}
+.r{color:#f87171;}.c{color:#22d3ee;}.g{color:#34d399;}.y{color:#fbbf24;}.p{color:#a78bfa;}.o{color:#fb923c;}
+.sub{font-size:10px;color:#a5f3fc;text-align:center;line-height:1.65;}
+
+/* rarity badge */
+.rbadge{display:inline-flex;align-items:center;gap:5px;padding:3px 9px;border-radius:4px;font-size:8px;letter-spacing:.14em;text-transform:uppercase;margin-bottom:8px;align-self:flex-start;}
+.rbadge.legendary{background:#2d1b00;border:1px solid #f59e0b;color:#fbbf24;}
+.rbadge.rare{background:#1a0e38;border:1px solid #7c3aed;color:#a78bfa;}
+.rbadge.epic{background:#0c1e38;border:1px solid #0ea5e9;color:#38bdf8;}
+.rstar{font-size:9px;}
+
+/* code block */
+.cb{width:100%;background:#070e1c;border:1px solid #1e3a5f;border-radius:11px;padding:11px 14px;font-size:9.2px;line-height:1.85;color:#64748b;position:relative;text-align:left;animation:borderGlow 3s ease-in-out infinite;}
+.fi{position:absolute;top:8px;right:11px;font-size:7px;letter-spacing:.12em;color:#334155;}
+.ln{display:block;}
+.fl{color:#1e3a5f;margin-right:7px;user-select:none;}
+.kw{color:#a78bfa;}.cl{color:#38bdf8;}.fn{color:#fbbf24;}.str{color:#34d399;}.cm{color:#475569;font-style:italic;}.dc{color:#22d3ee;}.op{color:#fb923c;}
+
+/* highlight variants */
+.hr{display:block;margin:0 -14px;padding:0 12px;border-left:2px solid #f87171;background:#f8717112;color:#fca5a5;}
+.hc{display:block;margin:0 -14px;padding:0 12px;border-left:2px solid #22d3ee;background:#22d3ee12;color:#22d3ee;animation:nc 1.4s ease-in-out infinite alternate;}
+.hg{display:block;margin:0 -14px;padding:0 12px;border-left:2px solid #34d399;background:#34d39912;color:#6ee7b7;animation:ng 1.4s ease-in-out infinite alternate;}
+.hp{display:block;margin:0 -14px;padding:0 12px;border-left:2px solid #a78bfa;background:#a78bfa12;color:#c4b5fd;animation:np 1.4s ease-in-out infinite alternate;}
+.hy{display:block;margin:0 -14px;padding:0 12px;border-left:2px solid #fbbf24;background:#fbbf2412;color:#fde68a;animation:ny 1.4s ease-in-out infinite alternate;}
+.ho{display:block;margin:0 -14px;padding:0 12px;border-left:2px solid #fb923c;background:#fb923c12;color:#fdba74;animation:no2 1.4s ease-in-out infinite alternate;}
+@keyframes nc{from{background:#22d3ee0a;color:#a5f3fc;}to{background:#22d3ee2a;color:#fff;}}
+@keyframes ng{from{background:#34d3990a;color:#6ee7b7;}to{background:#34d39924;color:#fff;}}
+@keyframes np{from{background:#a78bfa0a;color:#c4b5fd;}to{background:#a78bfa24;color:#fff;}}
+@keyframes ny{from{background:#fbbf240a;color:#fde68a;}to{background:#fbbf2424;color:#fff;}}
+@keyframes no2{from{background:#fb923c0a;color:#fdba74;}to{background:#fb923c24;color:#fff;}}
+
+/* notices */
+.nx{width:100%;border-radius:7px;padding:7px 11px;font-size:8.8px;line-height:1.5;margin-top:7px;}
+.nx.bad{background:#450a0a;border:1px solid #991b1b;color:#f87171;}
+.nx.ok{background:#022c22;border:1px solid #065f46;color:#34d399;}
+.nx.tip{background:#1a0e38;border:1px solid #4c1d95;color:#c4b5fd;}
+.nx.warn{background:#1c1000;border:1px solid #92400e;color:#fbbf24;}
+.nx.cyan{background:#031828;border:1px solid #0e4d6e;color:#67e8f9;}
+.nx.orange{background:#1c0a00;border:1px solid #9a3412;color:#fdba74;}
+
+/* flow list */
+.flow{width:100%;display:flex;flex-direction:column;gap:6px;margin-top:6px;}
+.fs{display:flex;align-items:flex-start;gap:8px;}
+.fd{width:7px;height:7px;border-radius:50%;flex-shrink:0;margin-top:3px;flex-shrink:0;}
+.ft{font-size:9.2px;color:#a5f3fc;line-height:1.4;}
+
+/* stat grid */
+.sg{display:grid;grid-template-columns:1fr 1fr;gap:7px;width:100%;margin-top:7px;}
+.sc{background:#070e1c;border:1px solid #1e3a5f;border-radius:8px;padding:9px;text-align:center;}
+.sn{font-family:'Bebas Neue',sans-serif;font-size:2rem;letter-spacing:.04em;display:block;}
+.sl{font-size:7px;letter-spacing:.08em;color:#475569;display:block;margin-top:2px;line-height:1.3;}
+
+/* cta */
+.ctab{margin-top:15px;background:#22d3ee;border:none;border-radius:7px;padding:11px 24px;font-family:'Bebas Neue',sans-serif;font-size:1rem;letter-spacing:.1em;color:#0f172a;cursor:pointer;transition:transform .15s;}
+.ctab:active{transform:scale(.95);}
+.ctab:hover{transform:scale(1.03);}
+
+/* chrome */
+.pbar{position:absolute;top:0;left:0;height:2px;background:linear-gradient(90deg,#22d3ee,#a78bfa);z-index:30;transition:width .35s ease;}
+.dots{position:absolute;right:10px;top:50%;transform:translateY(-50%);display:flex;flex-direction:column;gap:5px;z-index:30;}
+.dot{width:3px;height:3px;border-radius:2px;background:#1e293b;cursor:pointer;transition:height .3s,background .3s;}
+.dot.on{height:17px;background:#22d3ee;}
+.nav{position:absolute;bottom:13px;left:50%;transform:translateX(-50%);display:flex;gap:8px;z-index:30;}
+.nb{width:30px;height:30px;border-radius:50%;border:1px solid #1e3a5f;background:#070e1c;color:#475569;font-size:13px;cursor:pointer;display:flex;align-items:center;justify-content:center;transition:border-color .2s,color .2s;}
+.nb:hover{border-color:#22d3ee;color:#22d3ee;}
+.tf-wrap{position:absolute;bottom:0;left:0;width:100%;height:2px;background:#1e293b;z-index:30;}
+.tf{height:100%;background:linear-gradient(90deg,#22d3ee,#a78bfa);}
+.cnt{position:absolute;top:18px;left:20px;font-size:8px;color:#334155;letter-spacing:.15em;}
+
+/* slide-specific bg */
+#s0{background:radial-gradient(ellipse 80% 60% at 50% 30%,#0a1a2e 0%,#0f172a 70%);}
+#s9{background:radial-gradient(ellipse 80% 60% at 50% 30%,#120a28 0%,#0f172a 70%);}
+</style>
+
+<div class="stage">
+<div class="phone" id="ph">
+<div class="scanline"></div>
+<div class="pbar" id="pb"></div>
+
+<!-- S0 HOOK -->
+<div class="slide visible" id="s0">
+  <div class="tag">Angular · rare tricks</div>
+  <div class="hero zoom glitch" style="font-size:3.2rem;margin-bottom:11px;">
+    Angular tricks<br>most devs<br><span class="c">don't know</span>
+  </div>
+  <div class="sub">rare APIs · hidden features<br>the docs barely mention</div>
+  <div style="margin-top:14px;display:flex;gap:8px;flex-wrap:wrap;justify-content:center;">
+    <span class="rbadge legendary"><span class="rstar">★★★</span> legendary</span>
+    <span class="rbadge rare"><span class="rstar">★★</span> rare</span>
+    <span class="rbadge epic"><span class="rstar">★</span> epic</span>
+  </div>
+</div>
+
+<!-- S1: HOST DIRECTIVES (Angular 15+) -->
+<div class="slide" id="s1">
+  <div class="cnt">trick 1</div>
+  <div class="rbadge legendary fu fu1"><span class="rstar">★★★</span> legendary · Angular 15+</div>
+  <div class="hero" style="font-size:1.85rem;text-align:left;align-self:flex-start;margin-bottom:7px;">host<br><span class="y">Directives</span></div>
+  <div class="cb">
+    <span class="fi">tooltip.directive.ts</span>
+    <span class="ln"><span class="fl">1</span><span class="cm">// compose directives without inheritance</span></span>
+    <span class="hy ln"><span class="fl">2</span><span class="kw">@Component</span>({</span>
+    <span class="hy ln"><span class="fl">3</span>  hostDirectives: [{</span>
+    <span class="hy ln"><span class="fl">4</span>    directive: <span class="cl">CdkDrag</span>,</span>
+    <span class="hy ln"><span class="fl">5</span>    inputs: [<span class="str">'cdkDragLockAxis: lockAxis'</span>],</span>
+    <span class="hy ln"><span class="fl">6</span>    outputs: [<span class="str">'cdkDragEnded: dragEnd'</span>]</span>
+    <span class="hy ln"><span class="fl">7</span>  }]</span>
+    <span class="hy ln"><span class="fl">8</span>})</span>
+    <span class="ln"><span class="fl">9</span><span class="kw">export class</span> <span class="cl">DraggableCard</span> {}</span>
+    <span class="ln"><span class="fl">10</span></span>
+    <span class="hc ln"><span class="fl">11</span><span class="cm">// consumer just uses your API</span></span>
+    <span class="hc ln"><span class="fl">12</span>&lt;<span class="cl">app-card</span> lockAxis=<span class="str">"x"</span> (dragEnd)=<span class="str">"..."</span>/&gt;</span>
+  </div>
+  <div class="nx warn">hostDirectives lets you compose CDK + custom behaviour — zero inheritance</div>
+</div>
+
+<!-- S2: DEFERRED VIEWS @defer -->
+<div class="slide" id="s2">
+  <div class="cnt">trick 2</div>
+  <div class="rbadge legendary fu fu1"><span class="rstar">★★★</span> legendary · Angular 17+</div>
+  <div class="hero" style="font-size:1.85rem;text-align:left;align-self:flex-start;margin-bottom:7px;"><span class="c">@defer</span><br>with triggers</div>
+  <div class="cb">
+    <span class="fi">template.html</span>
+    <span class="hc ln"><span class="fl">1</span>@defer (on viewport; prefetch on idle) {</span>
+    <span class="hc ln"><span class="fl">2</span>  &lt;<span class="cl">app-heavy-chart</span> /&gt;</span>
+    <span class="hc ln"><span class="fl">3</span>}</span>
+    <span class="ln"><span class="fl">4</span>@placeholder { &lt;<span class="cl">app-skeleton</span> /&gt; }</span>
+    <span class="ln"><span class="fl">5</span>@loading (minimum 300ms) {</span>
+    <span class="ln"><span class="fl">6</span>  &lt;<span class="cl">app-spinner</span> /&gt;</span>
+    <span class="ln"><span class="fl">7</span>}</span>
+    <span class="ln"><span class="fl">8</span>@error { &lt;<span class="cl">p</span>&gt;Failed to load&lt;/<span class="cl">p</span>&gt; }</span>
+    <span class="ln"><span class="fl">9</span></span>
+    <span class="hg ln"><span class="fl">10</span><span class="cm">// trigger options:</span></span>
+    <span class="hg ln"><span class="fl">11</span><span class="cm">// on idle | viewport | interaction</span></span>
+    <span class="hg ln"><span class="fl">12</span><span class="cm">// | hover | timer(5000) | immediate</span></span>
+  </div>
+  <div class="nx ok">@defer lazy-loads entire component trees — no lazy() hacks needed</div>
+</div>
+
+<!-- S3: SIGNAL-BASED FORMS (Angular 19+) -->
+<div class="slide" id="s3">
+  <div class="cnt">trick 3</div>
+  <div class="rbadge rare fu fu1"><span class="rstar">★★</span> rare · Angular 19+</div>
+  <div class="hero" style="font-size:1.85rem;text-align:left;align-self:flex-start;margin-bottom:7px;"><span class="p">signalInput</span><br>validators</div>
+  <div class="cb">
+    <span class="fi">form.component.ts</span>
+    <span class="hr ln"><span class="fl">1</span><span class="cm">// ❌ FormControl misses signals</span></span>
+    <span class="hr ln"><span class="fl">2</span>name = <span class="kw">new</span> <span class="cl">FormControl</span>(<span class="str">''</span>)</span>
+    <span class="hr ln"><span class="fl">3</span>name.valueChanges.<span class="fn">subscribe</span>(...)</span>
+    <span class="ln"><span class="fl">4</span></span>
+    <span class="hp ln"><span class="fl">5</span><span class="cm">// ✓ FormField linked to a signal</span></span>
+    <span class="hp ln"><span class="fl">6</span>name = <span class="fn">signal</span>(<span class="str">''</span>)</span>
+    <span class="hp ln"><span class="fl">7</span>nameField = <span class="fn">toSignal</span>(</span>
+    <span class="hp ln"><span class="fl">8</span>  <span class="kw">this</span>.form.<span class="fn">get</span>(<span class="str">'name'</span>)!.valueChanges,</span>
+    <span class="hp ln"><span class="fl">9</span>  { initialValue: <span class="str">''</span> }</span>
+    <span class="hp ln"><span class="fl">10</span>)</span>
+    <span class="hc ln"><span class="fl">11</span>isValid = <span class="fn">computed</span>(() =&gt;</span>
+    <span class="hc ln"><span class="fl">12</span>  <span class="kw">this</span>.<span class="fn">nameField</span>().length &gt; 2)</span>
+  </div>
+  <div class="nx tip">Bridge reactive forms into signals — computed validation, zero subscribe</div>
+</div>
+
+<!-- S4: RESOURCE API -->
+<div class="slide" id="s4">
+  <div class="cnt">trick 4</div>
+  <div class="rbadge legendary fu fu1"><span class="rstar">★★★</span> legendary · Angular 19+</div>
+  <div class="hero" style="font-size:1.85rem;text-align:left;align-self:flex-start;margin-bottom:7px;"><span class="g">resource()</span><br>custom loader</div>
+  <div class="cb">
+    <span class="fi">component.ts</span>
+    <span class="ln"><span class="fl">1</span><span class="cm">// beyond httpResource — any async source</span></span>
+    <span class="hg ln"><span class="fl">2</span>userId = <span class="fn">input</span>&lt;<span class="kw">number</span>&gt;()</span>
+    <span class="hg ln"><span class="fl">3</span></span>
+    <span class="hg ln"><span class="fl">4</span>user = <span class="fn">resource</span>({</span>
+    <span class="hg ln"><span class="fl">5</span>  request: <span class="kw">this</span>.userId, <span class="cm">// reactive!</span></span>
+    <span class="hg ln"><span class="fl">6</span>  loader: <span class="kw">async</span> ({ request: id }) =&gt; {</span>
+    <span class="hg ln"><span class="fl">7</span>    <span class="kw">const</span> r = <span class="kw">await</span> <span class="fn">fetch</span>(`/api/${id}`)</span>
+    <span class="hg ln"><span class="fl">8</span>    <span class="kw">return</span> r.<span class="fn">json</span>()</span>
+    <span class="hg ln"><span class="fl">9</span>  }</span>
+    <span class="hg ln"><span class="fl">10</span>})</span>
+    <span class="ln"><span class="fl">11</span></span>
+    <span class="hc ln"><span class="fl">12</span><span class="cm">// auto-reloads when userId changes</span></span>
+    <span class="hc ln"><span class="fl">13</span>user.value()  <span class="cm">// Signal</span></span>
+    <span class="hc ln"><span class="fl">14</span>user.isLoading() <span class="cm">// Signal&lt;boolean&gt;</span></span>
+  </div>
+  <div class="nx ok">resource() is httpResource for any async — IndexedDB, WebSockets, workers</div>
+</div>
+
+<!-- S5: INJECTION TOKEN FACTORY -->
+<div class="slide" id="s5">
+  <div class="cnt">trick 5</div>
+  <div class="rbadge rare fu fu1"><span class="rstar">★★</span> rare · all versions</div>
+  <div class="hero" style="font-size:1.85rem;text-align:left;align-self:flex-start;margin-bottom:7px;"><span class="o">injection</span><br>token factory</div>
+  <div class="cb">
+    <span class="fi">tokens.ts</span>
+    <span class="hr ln"><span class="fl">1</span><span class="cm">// ❌ giant god-service</span></span>
+    <span class="hr ln"><span class="fl">2</span><span class="kw">@Injectable</span>({ providedIn: <span class="str">'root'</span> })</span>
+    <span class="hr ln"><span class="fl">3</span><span class="kw">class</span> <span class="cl">ConfigService</span> { theme = <span class="str">'dark'</span> }</span>
+    <span class="ln"><span class="fl">4</span></span>
+    <span class="ho ln"><span class="fl">5</span><span class="cm">// ✓ scoped token with factory</span></span>
+    <span class="ho ln"><span class="fl">6</span><span class="kw">const</span> THEME = <span class="kw">new</span> <span class="cl">InjectionToken</span>(<span class="str">'theme'</span>, {</span>
+    <span class="ho ln"><span class="fl">7</span>  providedIn: <span class="str">'root'</span>,</span>
+    <span class="ho ln"><span class="fl">8</span>  factory: () =&gt; <span class="fn">signal</span>(<span class="str">'dark'</span>)</span>
+    <span class="ho ln"><span class="fl">9</span>})</span>
+    <span class="hc ln"><span class="fl">10</span><span class="cm">// anywhere in the app</span></span>
+    <span class="hc ln"><span class="fl">11</span>theme = <span class="fn">inject</span>(THEME) <span class="cm">// WritableSignal</span></span>
+  </div>
+  <div class="nx orange">InjectionToken + signal factory = global reactive state, zero service</div>
+</div>
+
+<!-- S6: CONTENT PROJECTION + ALIAS -->
+<div class="slide" id="s6">
+  <div class="cnt">trick 6</div>
+  <div class="rbadge epic fu fu1"><span class="rstar">★</span> epic · Angular 16+</div>
+  <div class="hero" style="font-size:1.85rem;text-align:left;align-self:flex-start;margin-bottom:7px;"><span class="c">@defer</span><br>when + custom</div>
+  <div class="cb">
+    <span class="fi">template.html</span>
+    <span class="ln"><span class="fl">1</span><span class="cm">// trigger on a signal value!</span></span>
+    <span class="hc ln"><span class="fl">2</span>isLoggedIn = <span class="fn">signal</span>(<span class="kw">false</span>)</span>
+    <span class="ln"><span class="fl">3</span></span>
+    <span class="hp ln"><span class="fl">4</span>@defer (when isLoggedIn()) {</span>
+    <span class="hp ln"><span class="fl">5</span>  &lt;<span class="cl">app-dashboard</span> /&gt;</span>
+    <span class="hp ln"><span class="fl">6</span>}</span>
+    <span class="ln"><span class="fl">7</span>@placeholder {</span>
+    <span class="ln"><span class="fl">8</span>  &lt;<span class="cl">app-login</span> /&gt;</span>
+    <span class="ln"><span class="fl">9</span>}</span>
+    <span class="ln"><span class="fl">10</span></span>
+    <span class="hg ln"><span class="fl">11</span><span class="cm">// also: @defer (on interaction(btn))</span></span>
+    <span class="hg ln"><span class="fl">12</span><span class="cm">// targets a specific template ref!</span></span>
+  </div>
+  <div class="nx tip">@defer (when signal()) — lazy load gated on reactive state</div>
+</div>
+
+<!-- S7: HOST BINDING SIGNALS -->
+<div class="slide" id="s7">
+  <div class="cnt">trick 7</div>
+  <div class="rbadge rare fu fu1"><span class="rstar">★★</span> rare · Angular 17+</div>
+  <div class="hero" style="font-size:1.85rem;text-align:left;align-self:flex-start;margin-bottom:7px;"><span class="p">host binding</span><br>with signals</div>
+  <div class="cb">
+    <span class="fi">component.ts</span>
+    <span class="hr ln"><span class="fl">1</span><span class="cm">// ❌ decorator host bindings</span></span>
+    <span class="hr ln"><span class="fl">2</span><span class="kw">@HostBinding</span>(<span class="str">'class.active'</span>)</span>
+    <span class="hr ln"><span class="fl">3</span>get isActive() { <span class="kw">return</span> <span class="kw">this</span>.active }</span>
+    <span class="ln"><span class="fl">4</span></span>
+    <span class="hp ln"><span class="fl">5</span><span class="cm">// ✓ host property with signal</span></span>
+    <span class="hp ln"><span class="fl">6</span><span class="kw">@Component</span>({</span>
+    <span class="hp ln"><span class="fl">7</span>  host: {</span>
+    <span class="hp ln"><span class="fl">8</span>    <span class="str">'[class.active]'</span>: <span class="str">'active()'</span>,</span>
+    <span class="hp ln"><span class="fl">9</span>    <span class="str">'[attr.aria-disabled]'</span>: <span class="str">'disabled()'</span>,</span>
+    <span class="hp ln"><span class="fl">10</span>    <span class="str">'(click)'</span>: <span class="str">'onClick()'</span></span>
+    <span class="hp ln"><span class="fl">11</span>  }</span>
+    <span class="hp ln"><span class="fl">12</span>})</span>
+    <span class="hc ln"><span class="fl">13</span>active   = <span class="fn">signal</span>(<span class="kw">false</span>)</span>
+    <span class="hc ln"><span class="fl">14</span>disabled = <span class="fn">input</span>(<span class="kw">false</span>, { transform: <span class="fn">booleanAttribute</span> })</span>
+  </div>
+  <div class="nx tip">host{} object with signals — reactive classes, aria, events in one place</div>
+</div>
+
+<!-- S8: ENVIRONMENT INJECTOR + runInContext -->
+<div class="slide" id="s8">
+  <div class="cnt">trick 8</div>
+  <div class="rbadge legendary fu fu1"><span class="rstar">★★★</span> legendary · all versions</div>
+  <div class="hero" style="font-size:1.75rem;text-align:left;align-self:flex-start;margin-bottom:7px;"><span class="y">runInInjection</span><br>Context()</div>
+  <div class="cb">
+    <span class="fi">util.ts</span>
+    <span class="ln"><span class="fl">1</span><span class="cm">// inject() outside a component?</span></span>
+    <span class="hy ln"><span class="fl">2</span><span class="kw">function</span> <span class="fn">createFeatureFlag</span>(injector: <span class="cl">Injector</span>) {</span>
+    <span class="hy ln"><span class="fl">3</span>  <span class="kw">return</span> <span class="fn">runInInjectionContext</span>(injector, () =&gt; {</span>
+    <span class="hy ln"><span class="fl">4</span>    <span class="kw">const</span> flags = <span class="fn">inject</span>(<span class="cl">FeatureFlagService</span>)</span>
+    <span class="hy ln"><span class="fl">5</span>    <span class="kw">return</span> <span class="fn">computed</span>(() =&gt; flags.<span class="fn">isEnabled</span>(<span class="str">'beta'</span>))</span>
+    <span class="hy ln"><span class="fl">6</span>  })</span>
+    <span class="hy ln"><span class="fl">7</span>}</span>
+    <span class="ln"><span class="fl">8</span></span>
+    <span class="hc ln"><span class="fl">9</span><span class="cm">// call from anywhere — guards, resolvers</span></span>
+    <span class="hc ln"><span class="fl">10</span><span class="kw">const</span> betaFlag = <span class="fn">createFeatureFlag</span>(injector)</span>
+  </div>
+  <div class="nx warn">runInInjectionContext = use inject() in guards, resolvers, utility fns</div>
+</div>
+
+<!-- S9: SUMMARY + CTA -->
+<div class="slide" id="s9">
+  <div class="tag">8 rare tricks · bookmark this</div>
+  <div class="hero" style="font-size:2.1rem;margin-bottom:8px;">how many<br>did you <span class="c">know?</span></div>
+  <div class="flow">
+    <div class="fs fu fu1"><div class="fd" style="background:#fbbf24"></div><div class="ft"><span class="y">hostDirectives</span> — compose without inherit</div></div>
+    <div class="fs fu fu2"><div class="fd" style="background:#22d3ee"></div><div class="ft"><span class="c">@defer (on viewport/idle/timer)</span></div></div>
+    <div class="fs fu fu3"><div class="fd" style="background:#a78bfa"></div><div class="ft"><span class="p">toSignal() bridge</span> — reactive forms</div></div>
+    <div class="fs fu fu4"><div class="fd" style="background:#34d399"></div><div class="ft"><span class="g">resource()</span> — any async loader</div></div>
+    <div class="fs fu fu5"><div class="fd" style="background:#fb923c"></div><div class="ft"><span class="o">InjectionToken + signal factory</span></div></div>
+    <div class="fs fu fu6"><div class="fd" style="background:#a78bfa"></div><div class="ft"><span class="p">@defer (when signal())</span> — reactive lazy</div></div>
+    <div class="fs fu fu7"><div class="fd" style="background:#a78bfa"></div><div class="ft"><span class="p">host{} bindings</span> with signals</div></div>
+    <div class="fs fu fu8"><div class="fd" style="background:#fbbf24"></div><div class="ft"><span class="y">runInInjectionContext()</span> — inject anywhere</div></div>
+  </div>
+  <button class="ctab" onclick="sendPrompt('Give me deep dive examples for Angular hostDirectives, resource(), and runInInjectionContext')">deep dive ↗</button>
+</div>
+
+<div class="dots" id="dots"></div>
+<div class="nav"><button class="nb" id="pB">←</button><button class="nb" id="nB">→</button></div>
+<div class="tf-wrap"><div class="tf" id="tf" style="width:0%"></div></div>
+</div>
+</div>
+
+<script>
+const T=10,D=3600;
+let c=0,an=false,pa=false,ts=0,rf=null;
+const sls=Array.from(document.querySelectorAll('.slide'));
+const de=document.getElementById('dots');
+const pb=document.getElementById('pb');
+const tf=document.getElementById('tf');
+for(let i=0;i<T;i++){const d=document.createElement('div');d.className='dot'+(i===0?' on':'');d.onclick=()=>go(i);de.appendChild(d);}
+function meta(i){document.querySelectorAll('.dot').forEach((d,j)=>d.classList.toggle('on',j===i));pb.style.width=((i+1)/T*100)+'%';}
+function go(n){
+  if(an||n===c||n<0||n>=T)return;an=true;
+  const p=c;c=n;
+  sls[p].classList.remove('visible','ein');sls[p].classList.add('eout');
+  setTimeout(()=>{
+    sls[p].classList.remove('eout');
+    const el=sls[c];el.classList.remove('eout','visible');el.classList.add('ein');
+    void el.offsetWidth;
+    setTimeout(()=>{el.classList.add('visible');meta(c);an=false;rt();},40);
+  },265);
+}
+function rt(){cancelAnimationFrame(rf);ts=performance.now();tf.style.width='0%';tk();}
+function tk(){rf=requestAnimationFrame(()=>{if(pa){tk();return;}const e=performance.now()-ts;tf.style.width=Math.min(e/D*100,100)+'%';if(e>=D)go((c+1)%T);else tk();});}
+document.getElementById('pB').onclick=()=>go(Math.max(0,c-1));
+document.getElementById('nB').onclick=()=>go(Math.min(T-1,c+1));
+const ph=document.getElementById('ph');let ty=0;
+ph.addEventListener('touchstart',e=>{ty=e.touches[0].clientY;pa=true;},{passive:true});
+ph.addEventListener('touchend',e=>{const dy=ty-e.changedTouches[0].clientY;pa=false;if(Math.abs(dy)>35)dy>0?go(Math.min(T-1,c+1)):go(Math.max(0,c-1));},{passive:true});
+ph.addEventListener('mouseenter',()=>pa=true);ph.addEventListener('mouseleave',()=>pa=false);
+meta(0);rt();
+</script>

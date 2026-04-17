@@ -1,0 +1,454 @@
+
+<style>
+@import url('https://fonts.googleapis.com/css2?family=JetBrains+Mono:ital,wght@0,400;0,700;1,400&family=Bebas+Neue&display=swap');
+*{box-sizing:border-box;margin:0;padding:0}
+.stage{display:flex;justify-content:center;padding:16px 0 28px}
+.phone{
+  width:340px;height:640px;background:#0f172a;
+  border-radius:28px;overflow:hidden;position:relative;
+  border:2px solid #1e293b;font-family:'JetBrains Mono',monospace;
+}
+.slide{
+  position:absolute;inset:0;display:flex;flex-direction:column;
+  justify-content:center;align-items:center;
+  padding:30px 22px 56px;opacity:0;pointer-events:none;
+}
+.slide.visible{opacity:1;pointer-events:all;}
+@keyframes punch{0%{opacity:0;transform:scale(.6);}60%{transform:scale(1.07);}80%{transform:scale(.97);}100%{opacity:1;transform:scale(1);}}
+@keyframes ein{0%{opacity:0;transform:scale(.84) translateY(32px);}65%{transform:scale(1.03) translateY(-2px);}100%{opacity:1;transform:scale(1) translateY(0);}}
+@keyframes eout{0%{opacity:1;transform:scale(1);}100%{opacity:0;transform:scale(1.1) translateY(-18px);}}
+.slide.entering{animation:ein .48s cubic-bezier(.22,1,.36,1) forwards;}
+.slide.exiting{animation:eout .27s ease forwards;}
+@keyframes nC{from{background:#22d3ee12;color:#a5f3fc;}to{background:#22d3ee38;color:#fff;}}
+@keyframes nG{from{background:#34d39910;color:#6ee7b7;}to{background:#34d39932;color:#fff;}}
+@keyframes nR{from{background:#f8717114;color:#fca5a5;}to{background:#f8717128;color:#fff;}}
+@keyframes blink{50%{opacity:0;}}
+@keyframes arrBounce{0%,100%{transform:translateX(0);color:#334155;}50%{transform:translateX(3px);color:#22d3ee;}}
+@keyframes barFill{from{width:0%;}to{width:var(--w);}}
+@keyframes fadeUp{from{opacity:0;transform:translateY(14px);}to{opacity:1;transform:translateY(0);}}
+
+/* typography */
+.tag{font-size:9px;letter-spacing:.25em;text-transform:uppercase;color:#22d3ee;margin-bottom:10px;align-self:flex-start;}
+.hero{font-family:'Bebas Neue',sans-serif;font-size:3.1rem;line-height:1;letter-spacing:.03em;color:#f8fafc;text-align:center;margin-bottom:8px;}
+.hero .c{color:#22d3ee;}.hero .r{color:#f87171;}.hero .g{color:#34d399;}.hero .y{color:#fbbf24;}
+.sub{font-size:10px;color:#a5f3fc;text-align:center;line-height:1.6;}
+.zoom-punch{animation:punch .72s cubic-bezier(.22,1,.36,1) both;}
+
+/* code block */
+.cb{width:100%;background:#0a1628;border:1px solid #1e3a5f;border-radius:11px;padding:12px 14px;font-size:9.5px;line-height:1.88;color:#64748b;position:relative;text-align:left;}
+.file{position:absolute;top:7px;right:11px;font-size:7px;letter-spacing:.12em;color:#334155;}
+.ln2{display:block;}
+.fl{color:#1e3a5f;margin-right:7px;user-select:none;}
+.kw{color:#a78bfa;}.cl{color:#38bdf8;}.fn{color:#fbbf24;}.str{color:#34d399;}.cm{color:#475569;font-style:italic;}.dc{color:#22d3ee;}
+.hl-r{display:block;margin:0 -14px;padding:0 12px;border-left:2px solid #f87171;background:#f8717118;color:#fca5a5;animation:nR 1.3s ease-in-out infinite alternate;}
+.hl-c{display:block;margin:0 -14px;padding:0 12px;border-left:2px solid #22d3ee;background:#22d3ee18;color:#22d3ee;animation:nC 1.3s ease-in-out infinite alternate;}
+.hl-g{display:block;margin:0 -14px;padding:0 12px;border-left:2px solid #34d399;background:#34d39918;color:#6ee7b7;animation:nG 1.3s ease-in-out infinite alternate;}
+.cursor{display:inline-block;width:2px;height:11px;background:#22d3ee;vertical-align:middle;margin-left:1px;animation:blink .65s step-end infinite;}
+
+/* notice boxes */
+.nx{width:100%;border-radius:8px;padding:8px 12px;font-size:9px;line-height:1.55;margin-top:8px;}
+.nx.bad{background:#450a0a;border:1px solid #991b1b;color:#f87171;}
+.nx.ok{background:#022c22;border:1px solid #065f46;color:#34d399;}
+.nx.warn{background:#1c1007;border:1px solid #78350f;color:#fbbf24;}
+
+/* flow steps */
+.flow{width:100%;display:flex;flex-direction:column;gap:7px;margin-top:8px;}
+.fstep{display:flex;align-items:flex-start;gap:9px;}
+.fdot{width:7px;height:7px;border-radius:50%;flex-shrink:0;margin-top:3px;}
+.ftext{font-size:9.5px;color:#a5f3fc;line-height:1.4;}
+.farr{font-size:11px;color:#334155;margin-left:16px;margin-bottom:3px;}
+
+/* split grid */
+.split{width:100%;display:grid;grid-template-columns:1fr 1fr;gap:7px;margin-top:8px;}
+.scard{border-radius:8px;padding:9px;font-size:8.5px;line-height:1.65;}
+.scard.bad{background:#1a0505;border:1px solid #7f1d1d;color:#fca5a5;}
+.scard.ok{background:#021a12;border:1px solid #064e3b;color:#6ee7b7;}
+.sh{font-size:8px;font-weight:700;letter-spacing:.15em;margin-bottom:5px;}
+
+/* stat grid */
+.sg{display:grid;grid-template-columns:1fr 1fr;gap:8px;width:100%;margin-top:8px;}
+.sc{background:#0a1628;border:1px solid #1e3a5f;border-radius:9px;padding:10px;text-align:center;}
+.sn{font-family:'Bebas Neue',sans-serif;font-size:2rem;letter-spacing:.04em;display:block;}
+.sl{font-size:7.5px;letter-spacing:.09em;color:#475569;display:block;margin-top:3px;line-height:1.3;}
+
+/* mistake counter badge */
+.badge{
+  display:inline-flex;align-items:center;gap:6px;
+  background:#450a0a;border:1px solid #991b1b;
+  border-radius:20px;padding:4px 12px;
+  font-size:9px;color:#f87171;letter-spacing:.1em;
+  margin-bottom:10px;align-self:flex-start;
+}
+.badge-dot{width:6px;height:6px;border-radius:50%;background:#f87171;animation:blink .9s step-end infinite;}
+
+/* bar */
+.bar-wrap{width:100%;background:#1e293b;height:4px;border-radius:2px;overflow:hidden;margin-top:8px;}
+.bar-fill{height:100%;border-radius:2px;--w:80%;}
+.bar-fill.animated{animation:barFill 1.2s cubic-bezier(.22,1,.36,1) forwards;}
+
+/* cta */
+.cta-btn{margin-top:16px;background:#22d3ee;border:none;border-radius:7px;padding:11px 24px;font-family:'Bebas Neue',sans-serif;font-size:1rem;letter-spacing:.1em;color:#0f172a;cursor:pointer;transition:transform .15s;}
+.cta-btn:active{transform:scale(.95);}
+
+/* chrome */
+.pbar{position:absolute;top:0;left:0;height:2px;background:#22d3ee;z-index:30;transition:width .4s ease;}
+.dots{position:absolute;right:10px;top:50%;transform:translateY(-50%);display:flex;flex-direction:column;gap:5px;z-index:30;}
+.dot{width:3px;height:3px;border-radius:2px;background:#1e293b;cursor:pointer;transition:height .3s,background .3s;}
+.dot.on{height:17px;background:#22d3ee;}
+.nav{position:absolute;bottom:13px;left:50%;transform:translateX(-50%);display:flex;gap:8px;z-index:30;}
+.nbtn{width:30px;height:30px;border-radius:50%;border:1px solid #1e3a5f;background:#0a1628;color:#475569;font-size:13px;cursor:pointer;display:flex;align-items:center;justify-content:center;transition:border-color .2s,color .2s;}
+.nbtn:hover{border-color:#22d3ee;color:#22d3ee;}
+.tfoot{position:absolute;bottom:0;left:0;width:100%;height:2px;background:#1e293b;z-index:30;}
+.tfill{height:100%;background:#22d3ee;transition:none;}
+</style>
+
+<div class="stage">
+<div class="phone" id="ph">
+  <div class="pbar" id="pb"></div>
+
+  <!-- S0: HOOK -->
+  <div class="slide visible" id="s0" style="background:radial-gradient(ellipse 70% 55% at 50% 40%,#1a0505 0%,#0f172a 100%)">
+    <div class="tag" style="color:#f87171">Angular · code roast</div>
+    <div class="hero zoom-punch" style="font-size:3.4rem;">
+      Stop writing<br><span class="c">Angular</span><br>code like<br><span class="r">this</span>
+    </div>
+    <div class="sub">5 mistakes killing your app<br>+ the fix for each one</div>
+  </div>
+
+  <!-- S1: MISTAKE 1 — subscribe() without cleanup -->
+  <div class="slide" id="s1">
+    <div class="badge"><div class="badge-dot"></div>mistake 1 of 5</div>
+    <div class="hero" style="font-size:2rem;text-align:left;align-self:flex-start;margin-bottom:8px;">
+      <span class="r">manual</span><br>subscribe()
+    </div>
+    <div class="cb">
+      <span class="file">user.component.ts</span>
+      <span class="ln2"><span class="fl">1</span><span class="kw">export class</span> <span class="cl">UserComponent</span> <span class="kw">implements</span> <span class="cl">OnInit</span> {</span>
+      <span class="hl-r"><span class="fl">2</span>  <span class="cm">// 💀 no takeUntil, no unsubscribe</span></span>
+      <span class="hl-r"><span class="fl">3</span>  <span class="fn">ngOnInit</span>() {</span>
+      <span class="hl-r"><span class="fl">4</span>    <span class="kw">this</span>.http.<span class="fn">get</span>(<span class="str">'/api/users'</span>).<span class="fn">subscribe</span>(</span>
+      <span class="hl-r"><span class="fl">5</span>      data =&gt; <span class="kw">this</span>.users = data</span>
+      <span class="hl-r"><span class="fl">6</span>    )</span>
+      <span class="hl-r"><span class="fl">7</span>  }</span>
+      <span class="ln2"><span class="fl">8</span>}</span>
+    </div>
+    <div class="nx bad">memory leak · subscription outlives component</div>
+  </div>
+
+  <!-- S2: FIX 1 — toSignal -->
+  <div class="slide" id="s2">
+    <div class="badge" style="background:#022c22;border-color:#065f46;color:#34d399;"><div class="badge-dot" style="background:#34d399;"></div>fix 1 of 5</div>
+    <div class="hero" style="font-size:2rem;text-align:left;align-self:flex-start;margin-bottom:8px;">
+      use <span class="g">toSignal()</span><br>instead
+    </div>
+    <div class="cb">
+      <span class="file">user.component.ts</span>
+      <span class="ln2"><span class="fl">1</span><span class="kw">import</span> { <span class="cl">toSignal</span> } <span class="kw">from</span> <span class="str">'@angular/core/rxjs-interop'</span></span>
+      <span class="ln2"><span class="fl">2</span></span>
+      <span class="ln2"><span class="fl">3</span><span class="kw">export class</span> <span class="cl">UserComponent</span> {</span>
+      <span class="hl-g"><span class="fl">4</span>  <span class="kw">readonly</span> users = <span class="fn">toSignal</span>(</span>
+      <span class="hl-g"><span class="fl">5</span>    <span class="kw">this</span>.http.<span class="fn">get</span>&lt;<span class="cl">User</span>[]&gt;(<span class="str">'/api/users'</span>),</span>
+      <span class="hl-g"><span class="fl">6</span>    { initialValue: [] }</span>
+      <span class="hl-g"><span class="fl">7</span>  )</span>
+      <span class="ln2"><span class="fl">8</span>}</span>
+    </div>
+    <div class="nx ok">auto-unsubscribes · no ngOnDestroy · reactive</div>
+  </div>
+
+  <!-- S3: MISTAKE 2 — default change detection -->
+  <div class="slide" id="s3">
+    <div class="badge"><div class="badge-dot"></div>mistake 2 of 5</div>
+    <div class="hero" style="font-size:2rem;text-align:left;align-self:flex-start;margin-bottom:8px;">
+      <span class="r">default</span> change<br>detection
+    </div>
+    <div class="cb">
+      <span class="file">list.component.ts</span>
+      <span class="ln2"><span class="fl">1</span><span class="kw">@Component</span>({</span>
+      <span class="hl-r"><span class="fl">2</span>  <span class="cm">// 💀 no changeDetection = Default</span></span>
+      <span class="hl-r"><span class="fl">3</span>  <span class="cm">// checks EVERY component on every event</span></span>
+      <span class="ln2"><span class="fl">4</span>  selector: <span class="str">'app-list'</span>,</span>
+      <span class="ln2"><span class="fl">5</span>  template: <span class="str">`...`</span>,</span>
+      <span class="ln2"><span class="fl">6</span>})</span>
+      <span class="ln2"><span class="fl">7</span><span class="kw">export class</span> <span class="cl">ListComponent</span> {}</span>
+    </div>
+    <div class="nx bad">O(n) tree walk on every click · scroll · setTimeout</div>
+  </div>
+
+  <!-- S4: FIX 2 — OnPush -->
+  <div class="slide" id="s4">
+    <div class="badge" style="background:#022c22;border-color:#065f46;color:#34d399;"><div class="badge-dot" style="background:#34d399;"></div>fix 2 of 5</div>
+    <div class="hero" style="font-size:2rem;text-align:left;align-self:flex-start;margin-bottom:8px;">
+      always use<br><span class="g">OnPush</span>
+    </div>
+    <div class="cb">
+      <span class="file">list.component.ts</span>
+      <span class="ln2"><span class="fl">1</span><span class="kw">@Component</span>({</span>
+      <span class="hl-g"><span class="fl">2</span>  changeDetection:</span>
+      <span class="hl-g"><span class="fl">3</span>    <span class="cl">ChangeDetectionStrategy</span>.<span class="fn">OnPush</span>,</span>
+      <span class="ln2"><span class="fl">4</span>  selector: <span class="str">'app-list'</span>,</span>
+      <span class="ln2"><span class="fl">5</span>  template: <span class="str">`...`</span>,</span>
+      <span class="ln2"><span class="fl">6</span>})</span>
+      <span class="ln2"><span class="fl">7</span><span class="kw">export class</span> <span class="cl">ListComponent</span> {}</span>
+    </div>
+    <div class="nx ok">only re-renders when inputs change · massive perf win</div>
+  </div>
+
+  <!-- S5: MISTAKE 3 — ngIf on root + nesting hell -->
+  <div class="slide" id="s5">
+    <div class="badge"><div class="badge-dot"></div>mistake 3 of 5</div>
+    <div class="hero" style="font-size:2rem;text-align:left;align-self:flex-start;margin-bottom:8px;">
+      <span class="r">structural</span><br>directive hell
+    </div>
+    <div class="cb">
+      <span class="file">app.component.html</span>
+      <span class="hl-r"><span class="fl">1</span>&lt;<span class="cl">div</span> *ngIf="loading"&gt;Loading...&lt;/<span class="cl">div</span>&gt;</span>
+      <span class="hl-r"><span class="fl">2</span>&lt;<span class="cl">div</span> *ngIf="!loading &amp;&amp; error"&gt;Error&lt;/<span class="cl">div</span>&gt;</span>
+      <span class="hl-r"><span class="fl">3</span>&lt;<span class="cl">div</span> *ngIf="!loading &amp;&amp; !error"&gt;</span>
+      <span class="hl-r"><span class="fl">4</span>  &lt;<span class="cl">ul</span>&gt;&lt;<span class="cl">li</span> *ngFor="<span class="kw">let</span> u <span class="kw">of</span> users"&gt;</span>
+      <span class="hl-r"><span class="fl">5</span>    &lt;<span class="cl">div</span> *ngIf="u.active"&gt;{{ '{' }}{u.name}}&lt;/<span class="cl">div</span>&gt;</span>
+      <span class="hl-r"><span class="fl">6</span>  &lt;/<span class="cl">li</span>&gt;&lt;/<span class="cl">ul</span>&gt;</span>
+      <span class="hl-r"><span class="fl">7</span>&lt;/<span class="cl">div</span>&gt;</span>
+    </div>
+    <div class="nx bad">unreadable · hard to maintain · pre-Angular 17</div>
+  </div>
+
+  <!-- S6: FIX 3 — @if @for control flow -->
+  <div class="slide" id="s6">
+    <div class="badge" style="background:#022c22;border-color:#065f46;color:#34d399;"><div class="badge-dot" style="background:#34d399;"></div>fix 3 of 5</div>
+    <div class="hero" style="font-size:2rem;text-align:left;align-self:flex-start;margin-bottom:8px;">
+      use <span class="g">@if</span> and<br><span class="g">@for</span> blocks
+    </div>
+    <div class="cb">
+      <span class="file">app.component.html</span>
+      <span class="hl-g"><span class="fl">1</span>@if (loading()) { &lt;<span class="cl">app-skeleton</span> /&gt; }</span>
+      <span class="hl-g"><span class="fl">2</span>@else if (error()) { &lt;<span class="cl">app-error</span> /&gt; }</span>
+      <span class="hl-g"><span class="fl">3</span>@else {</span>
+      <span class="hl-g"><span class="fl">4</span>  &lt;<span class="cl">ul</span>&gt;</span>
+      <span class="hl-g"><span class="fl">5</span>    @for (u of users(); track u.id) {</span>
+      <span class="hl-g"><span class="fl">6</span>      &lt;<span class="cl">li</span>&gt;{{ '{' }}{u.name}}&lt;/<span class="cl">li</span>&gt;</span>
+      <span class="hl-g"><span class="fl">7</span>    }</span>
+      <span class="hl-g"><span class="fl">8</span>  &lt;/<span class="cl">ul</span>&gt;</span>
+      <span class="hl-g"><span class="fl">9</span>}</span>
+    </div>
+    <div class="nx ok">Angular 17+ · clean · built-in · type-safe</div>
+  </div>
+
+  <!-- S7: MISTAKE 4 — constructor injection old way -->
+  <div class="slide" id="s7">
+    <div class="badge"><div class="badge-dot"></div>mistake 4 of 5</div>
+    <div class="hero" style="font-size:2rem;text-align:left;align-self:flex-start;margin-bottom:8px;">
+      <span class="r">constructor</span><br>injection spam
+    </div>
+    <div class="cb">
+      <span class="file">product.component.ts</span>
+      <span class="hl-r"><span class="fl">1</span><span class="kw">constructor</span>(</span>
+      <span class="hl-r"><span class="fl">2</span>  <span class="kw">private</span> http: <span class="cl">HttpClient</span>,</span>
+      <span class="hl-r"><span class="fl">3</span>  <span class="kw">private</span> router: <span class="cl">Router</span>,</span>
+      <span class="hl-r"><span class="fl">4</span>  <span class="kw">private</span> store: <span class="cl">Store</span>,</span>
+      <span class="hl-r"><span class="fl">5</span>  <span class="kw">private</span> auth: <span class="cl">AuthService</span>,</span>
+      <span class="hl-r"><span class="fl">6</span>  <span class="kw">private</span> analytics: <span class="cl">AnalyticsService</span></span>
+      <span class="hl-r"><span class="fl">7</span>) {}</span>
+    </div>
+    <div class="nx bad">verbose · not tree-shakeable · old Angular pattern</div>
+  </div>
+
+  <!-- S8: FIX 4 — inject() function -->
+  <div class="slide" id="s8">
+    <div class="badge" style="background:#022c22;border-color:#065f46;color:#34d399;"><div class="badge-dot" style="background:#34d399;"></div>fix 4 of 5</div>
+    <div class="hero" style="font-size:2rem;text-align:left;align-self:flex-start;margin-bottom:8px;">
+      use <span class="g">inject()</span><br>function
+    </div>
+    <div class="cb">
+      <span class="file">product.component.ts</span>
+      <span class="ln2"><span class="fl">1</span><span class="kw">export class</span> <span class="cl">ProductComponent</span> {</span>
+      <span class="hl-g"><span class="fl">2</span>  <span class="kw">private</span> http      = <span class="fn">inject</span>(<span class="cl">HttpClient</span>)</span>
+      <span class="hl-g"><span class="fl">3</span>  <span class="kw">private</span> router    = <span class="fn">inject</span>(<span class="cl">Router</span>)</span>
+      <span class="hl-g"><span class="fl">4</span>  <span class="kw">private</span> store     = <span class="fn">inject</span>(<span class="cl">Store</span>)</span>
+      <span class="hl-g"><span class="fl">5</span>  <span class="kw">private</span> auth      = <span class="fn">inject</span>(<span class="cl">AuthService</span>)</span>
+      <span class="hl-g"><span class="fl">6</span>  <span class="kw">private</span> analytics = <span class="fn">inject</span>(<span class="cl">AnalyticsService</span>)</span>
+      <span class="ln2"><span class="fl">7</span>}</span>
+    </div>
+    <div class="nx ok">cleaner · works in functions · modern Angular</div>
+  </div>
+
+  <!-- S9: MISTAKE 5 — modules everywhere -->
+  <div class="slide" id="s9">
+    <div class="badge"><div class="badge-dot"></div>mistake 5 of 5</div>
+    <div class="hero" style="font-size:2rem;text-align:left;align-self:flex-start;margin-bottom:8px;">
+      <span class="r">NgModules</span><br>everywhere
+    </div>
+    <div class="cb">
+      <span class="file">user.module.ts</span>
+      <span class="hl-r"><span class="fl">1</span><span class="kw">@NgModule</span>({</span>
+      <span class="hl-r"><span class="fl">2</span>  declarations: [<span class="cl">UserComponent</span>, <span class="cl">UserCardComponent</span>],</span>
+      <span class="hl-r"><span class="fl">3</span>  imports:      [<span class="cl">CommonModule</span>, <span class="cl">RouterModule</span>],</span>
+      <span class="hl-r"><span class="fl">4</span>  exports:      [<span class="cl">UserComponent</span>]</span>
+      <span class="hl-r"><span class="fl">5</span>})</span>
+      <span class="hl-r"><span class="fl">6</span><span class="kw">export class</span> <span class="cl">UserModule</span> {}</span>
+    </div>
+    <div class="nx bad">boilerplate · harder to lazy-load · pre-Angular 14</div>
+  </div>
+
+  <!-- S10: FIX 5 — standalone components -->
+  <div class="slide" id="s10">
+    <div class="badge" style="background:#022c22;border-color:#065f46;color:#34d399;"><div class="badge-dot" style="background:#34d399;"></div>fix 5 of 5</div>
+    <div class="hero" style="font-size:2rem;text-align:left;align-self:flex-start;margin-bottom:8px;">
+      <span class="g">standalone</span><br>components
+    </div>
+    <div class="cb">
+      <span class="file">user.component.ts</span>
+      <span class="ln2"><span class="fl">1</span><span class="kw">@Component</span>({</span>
+      <span class="hl-g"><span class="fl">2</span>  standalone: <span class="kw">true</span>,</span>
+      <span class="hl-g"><span class="fl">3</span>  imports: [<span class="cl">RouterLink</span>, <span class="cl">AsyncPipe</span>],</span>
+      <span class="ln2"><span class="fl">4</span>  selector: <span class="str">'app-user'</span>,</span>
+      <span class="ln2"><span class="fl">5</span>  template: <span class="str">`...`</span>,</span>
+      <span class="ln2"><span class="fl">6</span>})</span>
+      <span class="ln2"><span class="fl">7</span><span class="kw">export class</span> <span class="cl">UserComponent</span> {}</span>
+    </div>
+    <div class="nx ok">no NgModule · tree-shakeable · lazy-load ready</div>
+  </div>
+
+  <!-- S11: FLASH SUMMARY — before/after split -->
+  <div class="slide" id="s11">
+    <div class="tag">flash summary</div>
+    <div class="hero" style="font-size:2.2rem;margin-bottom:8px;"><span class="r">stop</span> vs <span class="g">start</span></div>
+    <div class="split">
+      <div class="scard bad">
+        <div class="sh" style="color:#f87171;">❌ STOP</div>
+        <div>subscribe()</div>
+        <div>Default CD</div>
+        <div>*ngIf *ngFor</div>
+        <div>constructor DI</div>
+        <div>NgModules</div>
+      </div>
+      <div class="scard ok">
+        <div class="sh" style="color:#34d399;">✓ START</div>
+        <div>toSignal()</div>
+        <div>OnPush</div>
+        <div>@if @for</div>
+        <div>inject()</div>
+        <div>standalone</div>
+      </div>
+    </div>
+    <div class="bar-wrap" style="margin-top:10px;">
+      <div class="bar-fill animated" id="sumbar" style="--w:100%;background:#34d399;"></div>
+    </div>
+    <div style="font-size:8px;color:#475569;margin-top:4px;font-family:'JetBrains Mono',monospace;">all 5 fixes → production-grade Angular</div>
+  </div>
+
+  <!-- S12: STAT GRID -->
+  <div class="slide" id="s12">
+    <div class="tag">by the numbers</div>
+    <div class="hero" style="font-size:2.4rem;margin-bottom:8px;">the <span class="c">impact</span></div>
+    <div class="sg">
+      <div class="sc"><span class="sn" style="color:#34d399;">5</span><span class="sl">mistakes fixed today</span></div>
+      <div class="sc"><span class="sn" style="color:#22d3ee;">0</span><span class="sl">memory leaks after</span></div>
+      <div class="sc"><span class="sn" style="color:#fbbf24;">80%</span><span class="sl">less boilerplate</span></div>
+      <div class="sc"><span class="sn" style="color:#f87171;">1</span><span class="sl">line replaces 17</span></div>
+    </div>
+    <div class="nx ok" style="margin-top:8px;">modern Angular = signals + standalone + OnPush</div>
+  </div>
+
+  <!-- S13: CTA -->
+  <div class="slide" id="s13" style="background:radial-gradient(ellipse 70% 55% at 50% 40%,#0c1e38 0%,#0f172a 100%)">
+    <div class="hero zoom-punch" style="font-size:3.8rem;color:#22d3ee;">fix your<br>code.</div>
+    <div class="hero" style="font-size:2.4rem;margin-bottom:12px;color:#f8fafc;">now.</div>
+    <div class="sub" style="font-size:10px;">follow for daily Angular<br>refactors &amp; best practices</div>
+    <button class="cta-btn" onclick="sendPrompt('Show me more Angular anti-patterns to fix in my codebase')">more fixes ↗</button>
+  </div>
+
+  <div class="dots" id="dots"></div>
+  <div class="nav">
+    <button class="nbtn" id="prevBtn">←</button>
+    <button class="nbtn" id="nextBtn">→</button>
+  </div>
+  <div class="tfoot"><div class="tfill" id="tf"></div></div>
+</div>
+</div>
+
+<script>
+const TOTAL = 14, DUR = 3200;
+let cur = 0, animating = false, paused = false;
+let tStart = 0, raf = null;
+
+const slides = Array.from(document.querySelectorAll('.slide'));
+const dotsEl = document.getElementById('dots');
+const pb = document.getElementById('pb');
+const tf = document.getElementById('tf');
+
+for (let i = 0; i < TOTAL; i++) {
+  const d = document.createElement('div');
+  d.className = 'dot' + (i === 0 ? ' on' : '');
+  d.onclick = () => goTo(i);
+  dotsEl.appendChild(d);
+}
+
+function setMeta(i) {
+  document.querySelectorAll('.dot').forEach((d, j) => d.classList.toggle('on', j === i));
+  pb.style.width = ((i + 1) / TOTAL * 100) + '%';
+}
+
+function goTo(next) {
+  if (animating || next === cur || next < 0 || next >= TOTAL) return;
+  animating = true;
+  const prev = cur; cur = next;
+  slides[prev].classList.remove('visible', 'entering');
+  slides[prev].classList.add('exiting');
+  setTimeout(() => {
+    slides[prev].classList.remove('exiting');
+    const el = slides[cur];
+    el.classList.remove('exiting', 'visible');
+    el.classList.add('entering');
+    void el.offsetWidth;
+    setTimeout(() => {
+      el.classList.add('visible');
+      setMeta(cur);
+      if (cur === 11) triggerBar();
+      animating = false;
+      resetTimer();
+    }, 40);
+  }, 280);
+}
+
+function triggerBar() {
+  const b = document.getElementById('sumbar');
+  if (!b) return;
+  b.style.animation = 'none';
+  b.style.width = '0%';
+  void b.offsetWidth;
+  b.style.animation = 'barFill 1.3s cubic-bezier(.22,1,.36,1) forwards';
+}
+
+function resetTimer() {
+  cancelAnimationFrame(raf);
+  tStart = performance.now();
+  tf.style.width = '0%';
+  tick();
+}
+function tick() {
+  raf = requestAnimationFrame(() => {
+    if (paused) { tick(); return; }
+    const e = performance.now() - tStart;
+    tf.style.width = Math.min(e / DUR * 100, 100) + '%';
+    if (e >= DUR) goTo((cur + 1) % TOTAL);
+    else tick();
+  });
+}
+
+document.getElementById('prevBtn').onclick = () => goTo(Math.max(0, cur - 1));
+document.getElementById('nextBtn').onclick = () => goTo(Math.min(TOTAL - 1, cur + 1));
+
+const ph = document.getElementById('ph');
+let ty = 0;
+ph.addEventListener('touchstart', e => { ty = e.touches[0].clientY; paused = true; }, { passive: true });
+ph.addEventListener('touchend', e => {
+  const dy = ty - e.changedTouches[0].clientY;
+  paused = false;
+  if (Math.abs(dy) > 35) dy > 0 ? goTo(Math.min(TOTAL-1, cur+1)) : goTo(Math.max(0, cur-1));
+}, { passive: true });
+ph.addEventListener('mouseenter', () => paused = true);
+ph.addEventListener('mouseleave', () => paused = false);
+
+setMeta(0);
+resetTimer();
+</script>

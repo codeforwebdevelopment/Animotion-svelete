@@ -5,9 +5,14 @@ code: `
 ngOnInit() {
  console.log('Component Initialized');
 }
+ ngOnInit() → runs after component loads
+
+ngOnChanges() → when input changes
+
+ngOnDestroy() → cleanup subscriptions
 `,
 highlight: "2",
-desc: "Runs when component loads"
+desc: "Runs when component loads. Angular components have a lifecycle just like React."
 },
 
 {
@@ -18,7 +23,7 @@ canActivate(): boolean {
 }
 `,
 highlight: "2",
-desc: "Protect routes"
+desc: "Protect routes Use guards to protect dashboards admin panels premium pages"
 },
 
 {
@@ -29,7 +34,7 @@ this.form = this.fb.group({
 });
 `,
 highlight: "2",
-desc: "Powerful form validation"
+desc: "Powerful form validation. Benefits scalable testable dynamic forms"
 },
 
 {
@@ -39,7 +44,7 @@ this.http.get('/api/users')
 .subscribe(res => console.log(res));
 `,
 highlight: "1",
-desc: "Fetch backend data"
+desc: "Fetch backend data, REST APIs, GraphQL endpoints, backend communication"
 },
 
 {
@@ -48,7 +53,7 @@ code: `
 <input [(ngModel)]="username">
 `,
 highlight: "1",
-desc: "Sync UI + component"
+desc: "Sync UI + component. Updates data UI → Component, Component → UI"
 },
 
 {
@@ -62,7 +67,7 @@ code: `
 }
 `,
 highlight: "3",
-desc: "Improve performance"
+desc: "Improve performance. Learning Benefits: faster load time smaller bundle better performance"
 },
 
 {
@@ -74,7 +79,7 @@ export const environment = {
 };
 `,
 highlight: "3",
-desc: "Manage environments"
+desc: "Manage environments. Angular supports multiple configs: dev staging production "
 },
 
 {
@@ -88,7 +93,7 @@ intercept(req,next){
 }
 `,
 highlight: "3",
-desc: "Attach auth tokens"
+desc: "Attach auth tokens. Useful for: auth tokens, logging, error handling"
 },
 
 {
@@ -99,7 +104,7 @@ trackById(index,item){
 }
 `,
 highlight: "2",
-desc: "Prevent DOM rerender"
+desc: "Prevent DOM rerender. Using trackBy in *ngFor: reduces DOM re-rendering, improves performance, especially for large lists"
 },
 
 {
@@ -112,7 +117,24 @@ code: `
 })
 `,
 highlight: "2",
-desc: "Modern Angular"
+desc: "Modern Angular. Benefits: no NgModule needed, cleaner architecture, faster development "
 }
 ]
 
+export const footer = {
+text: "Follow for more Angular tips 🚀",
+title: "Angular Cheat Sheet"
+}
+
+export const header = {
+    title: "10 Angular Snippets Every Developer Should Know",
+    desc: "Boost your Angular development with these essential code snippets! "
+}
+
+export const channels ={
+    twitter: "https://twitter.com/yourhandle",
+    github: "https://github.com/@angulardevelopment",
+    bluesky: "https://bsky.app/profile/neweraofcoding.bsky.social",
+    instagram: "https://www.instagram.com/angular_development",
+    facebook: "https://www.facebook.com/learnangular2plus"
+}

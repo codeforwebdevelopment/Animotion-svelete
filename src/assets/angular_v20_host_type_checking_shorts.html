@@ -1,0 +1,689 @@
+
+<style>
+  :root {
+    --bg: #0f172a;
+    --cyan: #22d3ee;
+    --lcyan: #a5f3fc;
+    --white: #ffffff;
+    --green: #4ade80;
+    --red: #f87171;
+    --amber: #fbbf24;
+    --purple: #a78bfa;
+    --card-bg: #1e293b;
+    --border: #334155;
+  }
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+  body { background: transparent; font-family: var(--font-sans, system-ui); }
+
+  .shorts-shell {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 24px;
+    padding: 20px 0 32px;
+  }
+
+  /* Phone frame */
+  .phone {
+    width: 340px;
+    height: 604px;
+    background: var(--bg);
+    border-radius: 32px;
+    border: 2.5px solid var(--border);
+    overflow: hidden;
+    position: relative;
+    box-shadow: 0 0 0 6px #0a0f1e, 0 0 0 7px var(--border);
+  }
+
+  /* Slides container */
+  .slides {
+    display: flex;
+    width: 100%;
+    height: 100%;
+    transition: transform 0s;
+  }
+  .slide {
+    min-width: 100%;
+    height: 100%;
+    display: flex;
+    flex-direction: column;
+    position: relative;
+    overflow: hidden;
+    padding: 28px 22px 22px;
+  }
+
+  /* Timestamp pill */
+  .timestamp {
+    position: absolute;
+    top: 16px;
+    left: 50%;
+    transform: translateX(-50%);
+    font-size: 10px;
+    font-weight: 500;
+    letter-spacing: 1.5px;
+    padding: 3px 12px;
+    border-radius: 999px;
+    border: 1px solid var(--cyan);
+    color: var(--cyan);
+    background: rgba(34,211,238,0.08);
+    white-space: nowrap;
+  }
+
+  /* Slide nav dots */
+  .nav-dots {
+    display: flex;
+    gap: 6px;
+    position: absolute;
+    bottom: 16px;
+    left: 50%;
+    transform: translateX(-50%);
+  }
+  .dot {
+    width: 6px;
+    height: 6px;
+    border-radius: 50%;
+    background: var(--border);
+    cursor: pointer;
+    transition: background 0.2s, transform 0.2s;
+  }
+  .dot.active { background: var(--cyan); transform: scale(1.3); }
+
+  /* Prev / Next arrows */
+  .nav-arrows {
+    display: flex;
+    gap: 12px;
+    align-items: center;
+  }
+  .arrow-btn {
+    width: 40px; height: 40px;
+    border-radius: 50%;
+    border: 1px solid var(--border);
+    background: #1e293b;
+    color: var(--white);
+    font-size: 18px;
+    cursor: pointer;
+    display: flex; align-items: center; justify-content: center;
+    transition: background 0.15s, transform 0.1s;
+    user-select: none;
+  }
+  .arrow-btn:hover { background: #273548; }
+  .arrow-btn:active { transform: scale(0.93); }
+  .arrow-btn:disabled { opacity: 0.3; cursor: default; }
+
+  .slide-counter {
+    font-size: 13px;
+    color: var(--color-text-secondary, #94a3b8);
+    min-width: 50px;
+    text-align: center;
+  }
+
+  /* ===== SLIDE 1: HOOK ===== */
+  .s1-badge {
+    align-self: flex-start;
+    background: rgba(248,113,113,0.15);
+    color: var(--red);
+    border: 1px solid rgba(248,113,113,0.4);
+    font-size: 10px;
+    font-weight: 500;
+    letter-spacing: 1px;
+    padding: 3px 10px;
+    border-radius: 999px;
+    margin-top: 36px;
+  }
+  .s1-hook {
+    font-size: 26px;
+    font-weight: 700;
+    color: var(--white);
+    line-height: 1.2;
+    margin-top: 12px;
+  }
+  .s1-hook span { color: var(--red); }
+
+  .code-block-bad {
+    background: #1a0f0f;
+    border: 1px solid rgba(248,113,113,0.4);
+    border-radius: 10px;
+    padding: 14px;
+    margin-top: 16px;
+    font-family: var(--font-mono, monospace);
+    font-size: 11px;
+    line-height: 1.6;
+    position: relative;
+  }
+  .code-block-bad::before {
+    content: "bug.component.ts";
+    position: absolute;
+    top: -9px;
+    left: 12px;
+    background: #1a0f0f;
+    color: var(--red);
+    font-size: 9px;
+    padding: 0 6px;
+    border-radius: 3px;
+    font-family: var(--font-mono, monospace);
+  }
+  .kw { color: #c084fc; }
+  .prop { color: #93c5fd; }
+  .str { color: #86efac; }
+  .err { color: var(--red); text-decoration: underline wavy rgba(248,113,113,0.7); }
+  .cm { color: #475569; }
+
+  .s1-caption {
+    margin-top: 12px;
+    font-size: 12px;
+    color: #94a3b8;
+    line-height: 1.5;
+  }
+  .s1-caption strong { color: var(--red); }
+
+  .zoom-label {
+    position: absolute;
+    bottom: 44px;
+    right: 18px;
+    font-size: 9px;
+    color: var(--red);
+    display: flex;
+    align-items: center;
+    gap: 4px;
+    opacity: 0.7;
+  }
+
+  /* ===== SLIDE 2: VALUE PROP ===== */
+  .s2-title {
+    font-size: 13px;
+    font-weight: 600;
+    color: var(--cyan);
+    letter-spacing: 0.5px;
+    margin-top: 36px;
+    text-transform: uppercase;
+  }
+  .s2-heading {
+    font-size: 21px;
+    font-weight: 700;
+    color: var(--white);
+    line-height: 1.25;
+    margin-top: 8px;
+  }
+  .s2-heading em { color: var(--cyan); font-style: normal; }
+
+  .diagram {
+    margin-top: 14px;
+    display: flex;
+    flex-direction: column;
+    gap: 0;
+  }
+  .diag-row {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+  }
+  .diag-box {
+    flex: 1;
+    border-radius: 8px;
+    padding: 8px 10px;
+    font-size: 10.5px;
+    font-weight: 500;
+    text-align: center;
+  }
+  .diag-box.old {
+    background: rgba(248,113,113,0.1);
+    border: 1px solid rgba(248,113,113,0.3);
+    color: var(--red);
+  }
+  .diag-box.new {
+    background: rgba(74,222,128,0.1);
+    border: 1px solid rgba(74,222,128,0.3);
+    color: var(--green);
+  }
+  .diag-arrow {
+    font-size: 14px;
+    color: #475569;
+  }
+  .diag-vs {
+    font-size: 9px;
+    color: #475569;
+    text-align: center;
+    padding: 2px 0;
+    margin: 0 auto;
+    width: 100%;
+  }
+
+  .feature-pills {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 6px;
+    margin-top: 12px;
+  }
+  .pill {
+    font-size: 10px;
+    font-weight: 500;
+    padding: 4px 10px;
+    border-radius: 999px;
+    border: 1px solid;
+  }
+  .pill.p1 { background: rgba(34,211,238,0.08); color: var(--cyan); border-color: rgba(34,211,238,0.3); }
+  .pill.p2 { background: rgba(167,139,250,0.08); color: var(--purple); border-color: rgba(167,139,250,0.3); }
+  .pill.p3 { background: rgba(74,222,128,0.08); color: var(--green); border-color: rgba(74,222,128,0.3); }
+
+  /* ===== SLIDE 3: CODE SOLUTION ===== */
+  .s3-label {
+    font-size: 11px;
+    font-weight: 600;
+    color: var(--cyan);
+    letter-spacing: 1px;
+    margin-top: 36px;
+    text-transform: uppercase;
+  }
+  .s3-heading {
+    font-size: 19px;
+    font-weight: 700;
+    color: var(--white);
+    line-height: 1.25;
+    margin-top: 6px;
+  }
+
+  .code-block {
+    background: #0d1b2e;
+    border: 1px solid #1e3a5f;
+    border-radius: 10px;
+    padding: 12px 14px;
+    margin-top: 12px;
+    font-family: var(--font-mono, monospace);
+    font-size: 10.5px;
+    line-height: 1.65;
+    position: relative;
+  }
+  .code-block .filename {
+    position: absolute;
+    top: -9px;
+    left: 12px;
+    background: #0d1b2e;
+    color: var(--lcyan);
+    font-size: 9px;
+    padding: 0 6px;
+    border-radius: 3px;
+    font-family: var(--font-mono, monospace);
+  }
+
+  .highlight-line {
+    background: rgba(34,211,238,0.12);
+    border-left: 2px solid var(--cyan);
+    margin: 0 -14px;
+    padding: 1px 12px 1px 12px;
+    display: block;
+    border-radius: 0;
+  }
+  .hl-label {
+    display: flex;
+    align-items: center;
+    gap: 6px;
+    margin-top: 8px;
+    font-size: 10px;
+    color: var(--cyan);
+  }
+  .hl-dot { width: 6px; height: 6px; border-radius: 50%; background: var(--cyan); flex-shrink: 0; }
+
+  /* ===== SLIDE 4: ADVANCED ===== */
+  .before-after {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 8px;
+    margin-top: 14px;
+  }
+  .ba-col { display: flex; flex-direction: column; gap: 6px; }
+  .ba-label {
+    font-size: 9.5px;
+    font-weight: 600;
+    letter-spacing: 1px;
+    text-transform: uppercase;
+    text-align: center;
+    padding: 3px 0;
+    border-radius: 4px;
+  }
+  .ba-label.bad { background: rgba(248,113,113,0.12); color: var(--red); }
+  .ba-label.good { background: rgba(74,222,128,0.12); color: var(--green); }
+  .ba-code {
+    background: #0d1b2e;
+    border-radius: 7px;
+    padding: 8px 9px;
+    font-family: var(--font-mono, monospace);
+    font-size: 9.5px;
+    line-height: 1.55;
+    border: 1px solid #1e3a5f;
+  }
+  .ba-code.bad-border { border-color: rgba(248,113,113,0.25); }
+  .ba-code.good-border { border-color: rgba(74,222,128,0.25); }
+
+  /* ===== SLIDE 5: SUMMARY FLASH ===== */
+  .flash-title {
+    font-size: 17px;
+    font-weight: 700;
+    color: var(--white);
+    margin-top: 36px;
+  }
+  .flash-title span { color: var(--cyan); }
+  .flash-items {
+    display: flex;
+    flex-direction: column;
+    gap: 8px;
+    margin-top: 16px;
+  }
+  .flash-item {
+    display: flex;
+    align-items: flex-start;
+    gap: 8px;
+    background: var(--card-bg);
+    border-radius: 8px;
+    border: 1px solid var(--border);
+    padding: 9px 11px;
+  }
+  .fi-icon {
+    width: 22px;
+    height: 22px;
+    border-radius: 50%;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 11px;
+    flex-shrink: 0;
+  }
+  .fi-icon.cyan { background: rgba(34,211,238,0.15); color: var(--cyan); }
+  .fi-icon.green { background: rgba(74,222,128,0.15); color: var(--green); }
+  .fi-icon.amber { background: rgba(251,191,36,0.15); color: var(--amber); }
+  .fi-icon.purple { background: rgba(167,139,250,0.15); color: var(--purple); }
+  .fi-text { font-size: 11px; color: var(--lcyan); line-height: 1.45; }
+  .fi-text strong { color: var(--white); font-weight: 600; }
+
+  /* ===== SLIDE 6: CTA ===== */
+  .cta-glow {
+    position: absolute;
+    top: -60px;
+    left: 50%;
+    transform: translateX(-50%);
+    width: 200px;
+    height: 200px;
+    border-radius: 50%;
+    background: radial-gradient(circle, rgba(34,211,238,0.18) 0%, transparent 70%);
+    pointer-events: none;
+  }
+  .cta-inner {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    height: 100%;
+    text-align: center;
+    gap: 14px;
+    padding-bottom: 24px;
+  }
+  .cta-badge {
+    font-size: 9px;
+    letter-spacing: 2px;
+    text-transform: uppercase;
+    color: var(--amber);
+    border: 1px solid rgba(251,191,36,0.3);
+    padding: 3px 12px;
+    border-radius: 999px;
+    background: rgba(251,191,36,0.08);
+  }
+  .cta-main {
+    font-size: 26px;
+    font-weight: 800;
+    color: var(--white);
+    line-height: 1.15;
+  }
+  .cta-main span { color: var(--cyan); }
+  .cta-sub {
+    font-size: 12px;
+    color: #94a3b8;
+    line-height: 1.5;
+    max-width: 240px;
+  }
+  .cta-btn {
+    background: var(--cyan);
+    color: #0a1628;
+    font-weight: 700;
+    font-size: 13px;
+    padding: 10px 28px;
+    border-radius: 999px;
+    border: none;
+    cursor: pointer;
+    letter-spacing: 0.3px;
+    transition: transform 0.1s, opacity 0.15s;
+  }
+  .cta-btn:hover { opacity: 0.9; }
+  .cta-btn:active { transform: scale(0.96); }
+  .cta-version {
+    font-size: 10px;
+    color: #475569;
+  }
+  .cta-version strong { color: var(--cyan); }
+
+  /* Progress bar at top of phone */
+  .progress-bar {
+    position: absolute;
+    top: 0; left: 0;
+    height: 3px;
+    background: var(--cyan);
+    border-radius: 0 2px 2px 0;
+    transition: width 0.35s cubic-bezier(.4,0,.2,1);
+    z-index: 10;
+  }
+</style>
+
+<h2 class="sr-only">Angular v20 Host Property Type Checking — 60-second viral YouTube Shorts script presentation with 6 slides.</h2>
+
+<div class="shorts-shell">
+
+  <div class="phone" id="phone">
+    <div class="progress-bar" id="progress"></div>
+
+    <div class="slides" id="slidesTrack">
+
+      <!-- SLIDE 1: HOOK -->
+      <div class="slide">
+        <div class="timestamp">00:00 — HOOK</div>
+        <div class="s1-badge">RELATABLE BUG</div>
+        <div class="s1-hook">Have you ever shipped a bug <span>like this?</span></div>
+        <div class="code-block-bad">
+<span class="cm">// host binding — no type check</span>
+<span class="kw">@Component</span>({
+  <span class="prop">selector</span>: <span class="str">'app-btn'</span>,
+  <span class="prop">host</span>: {
+    <span class="prop">'[disabled]'</span>: <span class="err">'isDisabeld'</span>,
+    <span class="cm">// ^ typo — no error!</span>
+  }
+})
+        </div>
+        <div class="s1-caption">
+          <strong>No error in your editor.</strong> Ships to prod.
+          User can't click the button. You're confused for 40 minutes.
+        </div>
+        <div class="zoom-label">&#x1F50D; zoom in</div>
+      </div>
+
+      <!-- SLIDE 2: VALUE PROP -->
+      <div class="slide">
+        <div class="timestamp">00:20 — VALUE PROP</div>
+        <div class="s2-title">Angular v20</div>
+        <div class="s2-heading">Catch errors <em>while you code</em> — not after you ship</div>
+        <div class="diagram">
+          <div class="diag-row">
+            <div class="diag-box old">Runtime crash<br><span style="font-size:9px;opacity:.7">error found at deploy</span></div>
+            <div class="diag-arrow">&#8594;</div>
+            <div class="diag-box new">Compile-time error<br><span style="font-size:9px;opacity:.7">caught at build</span></div>
+          </div>
+          <div class="diag-vs">&#9660; Angular v20 host type checking</div>
+        </div>
+        <div class="feature-pills">
+          <div class="pill p1">Host property typing</div>
+          <div class="pill p2">Template awareness</div>
+          <div class="pill p3">Zero runtime cost</div>
+        </div>
+        <div style="margin-top:12px;font-size:11px;color:#94a3b8;line-height:1.5;">
+          The Angular compiler now <strong style="color:var(--white)">type-checks expressions</strong> in your
+          <code style="color:var(--cyan);font-size:10px">host</code> object — just like it does in templates.
+        </div>
+      </div>
+
+      <!-- SLIDE 3: CODE SOLUTION -->
+      <div class="slide">
+        <div class="timestamp">00:20 — CODE SOLUTION</div>
+        <div class="s3-label">The fix in v20</div>
+        <div class="s3-heading">Host property type checking — live</div>
+        <div class="code-block">
+          <span class="filename">btn.component.ts</span>
+<span class="kw">@Component</span>({
+  <span class="prop">selector</span>: <span class="str">'app-btn'</span>,
+  <span class="prop">template</span>: <span class="str">`&lt;button&gt;Click&lt;/button&gt;`</span>,
+  <span class="prop">host</span>: {
+<span class="highlight-line">    <span class="prop">'[disabled]'</span>: <span class="err">'isDisabeld'</span>,</span>
+  }
+})
+<span class="kw">export class</span> <span class="prop">BtnComponent</span> {
+  <span class="prop">isDisabled</span> = <span class="kw">false</span>;
+}
+        </div>
+        <div class="hl-label">
+          <div class="hl-dot"></div>
+          <span>v20 now flags: <strong style="color:var(--red);font-size:10px">Property 'isDisabeld' does not exist</strong></span>
+        </div>
+        <div style="margin-top:10px;font-size:10.5px;color:#94a3b8;line-height:1.5;">
+          Editor underlines the typo instantly. Fix it before it reaches CI.
+        </div>
+      </div>
+
+      <!-- SLIDE 4: ADVANCED SNIPPET -->
+      <div class="slide">
+        <div class="timestamp">00:35 — ADVANCED</div>
+        <div class="s3-label">Basic → Advanced</div>
+        <div class="s3-heading">All host expressions are now typed</div>
+        <div class="before-after">
+          <div class="ba-col">
+            <div class="ba-label bad">Before v20</div>
+            <div class="ba-code bad-border">
+<span class="prop">host</span>: {
+  <span class="str">'[class.active]'</span>:
+    <span class="err">'isActiv'</span>,
+  <span class="str">'(click)'</span>:
+    <span class="err">'hanldeClick()'</span>,
+}
+            </div>
+            <div style="font-size:9px;color:var(--red);margin-top:2px">Silently broken at runtime</div>
+          </div>
+          <div class="ba-col">
+            <div class="ba-label good">After v20</div>
+            <div class="ba-code good-border">
+<span class="prop">host</span>: {
+  <span class="str">'[class.active]'</span>:
+    <span class="prop">isActive</span>,
+  <span class="str">'(click)'</span>:
+    <span class="prop">handleClick()</span>,
+}
+            </div>
+            <div style="font-size:9px;color:var(--green);margin-top:2px">Compiler catches all errors</div>
+          </div>
+        </div>
+        <div style="margin-top:10px;background:#0d1b2e;border:1px solid #1e3a5f;border-radius:8px;padding:9px 11px;">
+          <div style="font-size:9.5px;color:#64748b;margin-bottom:4px">tsconfig.json — already on by default</div>
+          <span class="prop" style="font-family:var(--font-mono);font-size:10.5px">"strictTemplates"</span><span style="font-family:var(--font-mono);font-size:10.5px;color:var(--white)">: </span><span style="font-family:var(--font-mono);font-size:10.5px;color:var(--cyan)">true</span>
+        </div>
+      </div>
+
+      <!-- SLIDE 5: FLASH SUMMARY -->
+      <div class="slide">
+        <div class="timestamp">00:42 — SUMMARY</div>
+        <div class="flash-title">What you just <span>learned</span></div>
+        <div class="flash-items">
+          <div class="flash-item">
+            <div class="fi-icon cyan">1</div>
+            <div class="fi-text"><strong>The problem:</strong> host binding typos fail silently at runtime</div>
+          </div>
+          <div class="flash-item">
+            <div class="fi-icon green">2</div>
+            <div class="fi-text"><strong>The fix:</strong> Angular v20 type-checks host expressions at compile time</div>
+          </div>
+          <div class="flash-item">
+            <div class="fi-icon amber">3</div>
+            <div class="fi-text"><strong>All bindings covered:</strong> properties, classes, styles, events</div>
+          </div>
+          <div class="flash-item">
+            <div class="fi-icon purple">4</div>
+            <div class="fi-text"><strong>Zero config:</strong> works out of the box with <code style="font-size:10px;color:var(--cyan)">strictTemplates: true</code></div>
+          </div>
+        </div>
+      </div>
+
+      <!-- SLIDE 6: VIRAL CTA -->
+      <div class="slide" style="padding:0">
+        <div class="cta-glow"></div>
+        <div class="cta-inner">
+          <div class="cta-badge">CALL TO ACTION</div>
+          <div class="cta-main">Upgrade to<br><span>Angular v20</span><br>today.</div>
+          <div class="cta-sub">Catch host binding bugs before they reach production. Your team will thank you.</div>
+          <button class="cta-btn" onclick="openLink('https://angular.dev/reference/releases')">angular.dev/releases &#8599;</button>
+          <div class="cta-version">Latest stable: <strong>Angular v20</strong></div>
+          <div style="margin-top:4px;font-size:10px;color:#334155">Like &#10084; &nbsp; Follow &nbsp; Share this clip</div>
+        </div>
+      </div>
+
+    </div><!-- /slides -->
+
+    <div class="nav-dots" id="dots"></div>
+  </div><!-- /phone -->
+
+  <div class="nav-arrows">
+    <button class="arrow-btn" id="prevBtn" onclick="navigate(-1)">&#8592;</button>
+    <span class="slide-counter" id="counter">1 / 6</span>
+    <button class="arrow-btn" id="nextBtn" onclick="navigate(1)">&#8594;</button>
+  </div>
+
+</div><!-- /shell -->
+
+<script>
+  const track = document.getElementById('slidesTrack');
+  const dotsEl = document.getElementById('dots');
+  const counter = document.getElementById('counter');
+  const prevBtn = document.getElementById('prevBtn');
+  const nextBtn = document.getElementById('nextBtn');
+  const progress = document.getElementById('progress');
+  const total = 6;
+  let current = 0;
+
+  const dots = [];
+  for (let i = 0; i < total; i++) {
+    const d = document.createElement('div');
+    d.className = 'dot' + (i === 0 ? ' active' : '');
+    d.onclick = () => goTo(i);
+    dotsEl.appendChild(d);
+    dots.push(d);
+  }
+
+  function goTo(n) {
+    current = Math.max(0, Math.min(total - 1, n));
+    track.style.transition = 'transform 0.38s cubic-bezier(.4,0,.2,1)';
+    track.style.transform = 'translateX(-' + current * 100 + '%)';
+    dots.forEach((d, i) => d.classList.toggle('active', i === current));
+    counter.textContent = (current + 1) + ' / ' + total;
+    prevBtn.disabled = current === 0;
+    nextBtn.disabled = current === total - 1;
+    progress.style.width = ((current + 1) / total * 100) + '%';
+  }
+
+  function navigate(dir) { goTo(current + dir); }
+
+  goTo(0);
+
+  document.addEventListener('keydown', e => {
+    if (e.key === 'ArrowRight') navigate(1);
+    if (e.key === 'ArrowLeft') navigate(-1);
+  });
+
+  let startX = 0;
+  const phone = document.getElementById('phone');
+  phone.addEventListener('touchstart', e => { startX = e.touches[0].clientX; }, { passive: true });
+  phone.addEventListener('touchend', e => {
+    const dx = e.changedTouches[0].clientX - startX;
+    if (Math.abs(dx) > 40) navigate(dx < 0 ? 1 : -1);
+  }, { passive: true });
+</script>

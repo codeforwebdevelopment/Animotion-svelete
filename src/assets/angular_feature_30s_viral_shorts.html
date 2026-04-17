@@ -1,0 +1,510 @@
+
+<style>
+@import url('https://fonts.googleapis.com/css2?family=JetBrains+Mono:ital,wght@0,400;0,700;1,400&family=Bebas+Neue&display=swap');
+*{box-sizing:border-box;margin:0;padding:0}
+
+.stage{display:flex;justify-content:center;padding:16px 0 28px;background:transparent}
+.phone{
+  width:340px;height:640px;background:#0f172a;
+  border-radius:28px;overflow:hidden;position:relative;
+  border:2px solid #1e293b;
+}
+
+/* ── slides ── */
+.slide{
+  position:absolute;inset:0;
+  display:flex;flex-direction:column;
+  justify-content:center;align-items:center;
+  padding:30px 24px 54px;
+  opacity:0;pointer-events:none;
+  will-change:transform,opacity;
+}
+.slide.visible{opacity:1;pointer-events:all;}
+@keyframes enterSlide{
+  0%{opacity:0;transform:scale(.82) translateY(36px);}
+  65%{transform:scale(1.03) translateY(-2px);}
+  100%{opacity:1;transform:scale(1) translateY(0);}
+}
+@keyframes exitSlide{
+  0%{opacity:1;transform:scale(1);}
+  100%{opacity:0;transform:scale(1.1) translateY(-20px);}
+}
+.slide.entering{animation:enterSlide .5s cubic-bezier(.22,1,.36,1) forwards;}
+.slide.exiting{animation:exitSlide .28s ease forwards;}
+
+/* ── zoom punch (Fireship style) ── */
+@keyframes zoomPunch{
+  0%{opacity:0;transform:scale(.55);}
+  55%{transform:scale(1.08);}
+  75%{transform:scale(.97);}
+  100%{opacity:1;transform:scale(1);}
+}
+.zoom-punch{animation:zoomPunch .7s cubic-bezier(.22,1,.36,1) both;}
+
+/* ── typography ── */
+.mono{font-family:'JetBrains Mono',monospace;}
+.display{font-family:'Bebas Neue',sans-serif;letter-spacing:.04em;}
+.tag{
+  font-family:'JetBrains Mono',monospace;
+  font-size:9px;letter-spacing:.25em;text-transform:uppercase;
+  color:#22d3ee;margin-bottom:10px;align-self:flex-start;
+}
+
+/* ── big hero text ── */
+.hero{
+  font-family:'Bebas Neue',sans-serif;
+  font-size:3.2rem;line-height:1.0;
+  color:#f8fafc;text-align:center;
+  letter-spacing:.03em;margin-bottom:8px;
+}
+.hero .c{color:#22d3ee;}
+.hero .r{color:#f87171;}
+.hero .g{color:#34d399;}
+.hero .y{color:#fbbf24;}
+
+.sub{
+  font-family:'JetBrains Mono',monospace;
+  font-size:10px;color:#a5f3fc;
+  text-align:center;line-height:1.6;
+}
+
+/* ── code block ── */
+.cb{
+  width:100%;background:#0a1628;
+  border:1px solid #1e3a5f;border-radius:11px;
+  padding:13px 15px;
+  font-family:'JetBrains Mono',monospace;
+  font-size:9.8px;line-height:1.85;
+  color:#64748b;position:relative;text-align:left;
+}
+.file{position:absolute;top:8px;right:12px;font-size:7px;letter-spacing:.12em;color:#334155;}
+.ln2{display:block;}
+.fl{color:#1e3a5f;margin-right:8px;user-select:none;}
+.kw{color:#a78bfa;} .cl{color:#38bdf8;} .fn{color:#fbbf24;}
+.str{color:#34d399;} .cm{color:#475569;font-style:italic;} .dc{color:#22d3ee;}
+
+/* ── highlight lines ── */
+.hl-r{
+  display:block;margin:0 -15px;padding:0 13px;
+  border-left:2px solid #f87171;background:#f8717118;color:#fca5a5;
+}
+.hl-c{
+  display:block;margin:0 -15px;padding:0 13px;
+  border-left:2px solid #22d3ee;background:#22d3ee18;color:#22d3ee;
+  animation:neonPulse 1.3s ease-in-out infinite alternate;
+}
+.hl-g{
+  display:block;margin:0 -15px;padding:0 13px;
+  border-left:2px solid #34d399;background:#34d39918;color:#6ee7b7;
+  animation:neonPulse2 1.3s ease-in-out infinite alternate;
+}
+@keyframes neonPulse{
+  from{background:#22d3ee12;color:#a5f3fc;}
+  to{background:#22d3ee35;color:#fff;box-shadow:inset 0 0 8px #22d3ee22;}
+}
+@keyframes neonPulse2{
+  from{background:#34d39910;color:#6ee7b7;}
+  to{background:#34d39930;color:#fff;}
+}
+
+/* ── typing cursor ── */
+.cursor{
+  display:inline-block;width:2px;height:11px;
+  background:#22d3ee;vertical-align:middle;margin-left:1px;
+  animation:blink .65s step-end infinite;
+}
+@keyframes blink{50%{opacity:0;}}
+
+/* ── notice boxes ── */
+.nx{
+  width:100%;border-radius:8px;
+  padding:8px 12px;font-family:'JetBrains Mono',monospace;
+  font-size:9px;line-height:1.55;margin-top:8px;
+}
+.nx.bad{background:#450a0a;border:1px solid #991b1b;color:#f87171;}
+.nx.ok{background:#022c22;border:1px solid #065f46;color:#34d399;}
+.nx.info{background:#0c1a3a;border:1px solid #1e3a8a;color:#93c5fd;}
+
+/* ── step flow diagram ── */
+.flow{width:100%;display:flex;flex-direction:column;gap:6px;margin-top:6px;}
+.fstep{display:flex;align-items:flex-start;gap:9px;}
+.fdot{width:7px;height:7px;border-radius:50%;flex-shrink:0;margin-top:3px;}
+.ftext{font-family:'JetBrains Mono',monospace;font-size:9.5px;color:#a5f3fc;line-height:1.4;}
+.farrow{font-size:11px;color:#334155;margin-left:16px;}
+.fline{width:1px;height:12px;background:#1e3a5f;margin-left:19px;}
+
+/* ── stat grid ── */
+.sg{display:grid;grid-template-columns:1fr 1fr;gap:8px;width:100%;margin-top:8px;}
+.sc{background:#0a1628;border:1px solid #1e3a5f;border-radius:9px;padding:10px;text-align:center;}
+.sn{font-family:'Bebas Neue',sans-serif;font-size:2rem;letter-spacing:.04em;display:block;}
+.sl{font-size:7.5px;letter-spacing:.09em;color:#475569;display:block;margin-top:3px;line-height:1.3;}
+
+/* ── timeline bar ── */
+.tbar-wrap{width:100%;background:#1e293b;height:4px;border-radius:2px;overflow:hidden;margin-top:8px;}
+.tbar-fill{height:100%;border-radius:2px;transition:width .5s ease;}
+
+/* ── before/after split ── */
+.split{width:100%;display:grid;grid-template-columns:1fr 1fr;gap:6px;margin-top:8px;}
+.scard{border-radius:8px;padding:9px;font-family:'JetBrains Mono',monospace;font-size:8.5px;line-height:1.6;}
+.scard.bad{background:#1a0505;border:1px solid #7f1d1d;color:#fca5a5;}
+.scard.ok{background:#021a12;border:1px solid #064e3b;color:#6ee7b7;}
+.scard-head{font-size:8px;font-weight:700;letter-spacing:.15em;margin-bottom:5px;}
+
+/* ── architecture diagram ── */
+.arch{width:100%;display:flex;align-items:center;justify-content:space-between;gap:4px;margin-top:8px;}
+.abox{
+  background:#0a1628;border:1px solid #1e3a5f;border-radius:7px;
+  padding:7px 9px;font-family:'JetBrains Mono',monospace;
+  font-size:8px;color:#a5f3fc;text-align:center;flex:1;
+}
+.abox.on{border-color:#22d3ee;color:#22d3ee;background:#0c1f38;}
+.arr-anim{
+  font-size:13px;color:#334155;flex-shrink:0;
+  animation:arrowBounce 1s ease-in-out infinite;
+}
+@keyframes arrowBounce{
+  0%,100%{transform:translateX(0);color:#334155;}
+  50%{transform:translateX(3px);color:#22d3ee;}
+}
+
+/* ── chrome ── */
+.pbar{position:absolute;top:0;left:0;height:2px;background:#22d3ee;z-index:30;transition:width .4s ease;}
+.dots{
+  position:absolute;right:10px;top:50%;transform:translateY(-50%);
+  display:flex;flex-direction:column;gap:5px;z-index:30;
+}
+.dot{width:3px;height:3px;border-radius:2px;background:#1e293b;cursor:pointer;transition:height .3s,background .3s;}
+.dot.on{height:17px;background:#22d3ee;}
+.nav{
+  position:absolute;bottom:13px;left:50%;transform:translateX(-50%);
+  display:flex;gap:8px;z-index:30;
+}
+.nbtn{
+  width:30px;height:30px;border-radius:50%;border:1px solid #1e3a5f;
+  background:#0a1628;color:#475569;font-size:13px;cursor:pointer;
+  display:flex;align-items:center;justify-content:center;
+  transition:border-color .2s,color .2s;
+}
+.nbtn:hover{border-color:#22d3ee;color:#22d3ee;}
+.tfoot{position:absolute;bottom:0;left:0;width:100%;height:2px;background:#1e293b;z-index:30;}
+.tfill{height:100%;background:#22d3ee;transition:none;}
+
+/* ── cta ── */
+.cta-btn{
+  margin-top:16px;background:#22d3ee;border:none;border-radius:7px;
+  padding:11px 24px;font-family:'Bebas Neue',sans-serif;
+  font-size:1rem;letter-spacing:.1em;color:#0f172a;cursor:pointer;
+  transition:transform .15s;
+}
+.cta-btn:active{transform:scale(.95);}
+
+/* slide-specific backgrounds */
+#s0{background:radial-gradient(ellipse 70% 60% at 50% 40%,#0c1e38 0%,#0f172a 100%);}
+#s4{background:radial-gradient(ellipse 60% 50% at 50% 60%,#0c200f 0%,#0f172a 100%);}
+#s7{background:radial-gradient(ellipse 70% 60% at 50% 40%,#0c1e38 0%,#0f172a 100%);}
+</style>
+
+<div class="stage">
+<div class="phone" id="ph">
+  <div class="pbar" id="pb"></div>
+
+  <!-- S0: HOOK ── zoom punch -->
+  <div class="slide visible" id="s0">
+    <div class="tag">Angular · 30 sec build</div>
+    <div class="hero zoom-punch" style="font-size:3.5rem;margin-bottom:12px;">
+      Build this<br><span class="c">Angular</span><br>feature<br><span class="g">in 30s</span>
+    </div>
+    <div class="sub">infinite scroll · lazy loading<br>signals · OnPush · all of it</div>
+    <div style="margin-top:14px;font-family:'JetBrains Mono',monospace;font-size:9px;color:#334155;">// swipe up ↑</div>
+  </div>
+
+  <!-- S1: THE FEATURE — what we're building -->
+  <div class="slide" id="s1">
+    <div class="tag">what we're building</div>
+    <div class="hero" style="font-size:2.2rem;text-align:left;align-self:flex-start;margin-bottom:10px;">
+      <span class="c">Virtual</span><br>List + Signals
+    </div>
+    <div class="arch">
+      <div class="abox on">HttpResource</div>
+      <div class="arr-anim">→</div>
+      <div class="abox">Signal</div>
+      <div class="arr-anim">→</div>
+      <div class="abox">CDK Virtual</div>
+    </div>
+    <div class="flow" style="margin-top:10px;">
+      <div class="fstep"><div class="fdot" style="background:#22d3ee"></div><div class="ftext"><span class="dc">httpResource()</span> — fetch + reactive state</div></div>
+      <div class="fstep"><div class="fdot" style="background:#a78bfa"></div><div class="ftext"><span style="color:#a78bfa">computed()</span> — derive filtered list</div></div>
+      <div class="fstep"><div class="fdot" style="background:#34d399"></div><div class="ftext"><span style="color:#34d399">CdkVirtualScrollViewport</span> — 60fps scroll</div></div>
+      <div class="fstep"><div class="fdot" style="background:#fbbf24"></div><div class="ftext"><span style="color:#fbbf24">OnPush</span> — renders only what changed</div></div>
+    </div>
+  </div>
+
+  <!-- S2: STEP 1 — scaffold with CLI -->
+  <div class="slide" id="s2">
+    <div class="tag">step 1 · scaffold</div>
+    <div class="hero" style="font-size:2rem;text-align:left;align-self:flex-start;margin-bottom:8px;">
+      <span class="c">ng generate</span><br>in 3 commands
+    </div>
+    <div class="cb">
+      <span class="file">terminal</span>
+      <span class="ln2" id="t1"><span class="fl">$</span><span id="ty1"></span><span class="cursor" id="c1"></span></span>
+      <span class="ln2" id="t2" style="opacity:0"><span class="fl">$</span><span id="ty2"></span><span class="cursor" id="c2"></span></span>
+      <span class="ln2" id="t3" style="opacity:0"><span class="fl">$</span><span id="ty3"></span><span class="cursor" id="c3"></span></span>
+    </div>
+    <div class="nx info" style="margin-top:8px;">ng new + CDK + standalone = zero config</div>
+  </div>
+
+  <!-- S3: STEP 2 — component code -->
+  <div class="slide" id="s3">
+    <div class="tag">step 2 · component</div>
+    <div class="hero" style="font-size:2rem;text-align:left;align-self:flex-start;margin-bottom:8px;">
+      <span class="c">httpResource</span><br>+ computed()
+    </div>
+    <div class="cb">
+      <span class="file">list.component.ts</span>
+      <span class="ln2"><span class="fl">1</span><span class="kw">@Component</span>({</span>
+      <span class="hl-c"><span class="fl">2</span>  changeDetection: <span class="cl">ChangeDetectionStrategy</span>.<span class="fn">OnPush</span>,</span>
+      <span class="ln2"><span class="fl">3</span>  imports: [<span class="cl">ScrollingModule</span>, <span class="cl">AsyncPipe</span>]</span>
+      <span class="ln2"><span class="fl">4</span>})</span>
+      <span class="ln2"><span class="fl">5</span><span class="kw">export class</span> <span class="cl">ListComponent</span> {</span>
+      <span class="hl-c"><span class="fl">6</span>  <span class="kw">readonly</span> data = <span class="fn">httpResource</span>&lt;<span class="cl">Item</span>[]&gt;(<span class="str">'/api/items'</span>)</span>
+      <span class="hl-g"><span class="fl">7</span>  <span class="kw">readonly</span> filtered = <span class="fn">computed</span>(() =&gt;</span>
+      <span class="hl-g"><span class="fl">8</span>    <span class="kw">this</span>.data.value()?.filter(<span class="fn">isActive</span>) ?? []</span>
+      <span class="hl-g"><span class="fl">9</span>  )</span>
+      <span class="ln2"><span class="fl">10</span>}</span>
+    </div>
+  </div>
+
+  <!-- S4: STEP 3 — template -->
+  <div class="slide" id="s4">
+    <div class="tag">step 3 · template</div>
+    <div class="hero" style="font-size:2rem;text-align:left;align-self:flex-start;margin-bottom:8px;">
+      virtual scroll<br><span class="g">60fps</span> smooth
+    </div>
+    <div class="cb">
+      <span class="file">list.component.html</span>
+      <span class="ln2"><span class="fl">1</span><span class="cm">&lt;!-- loading state ↓ --&gt;</span></span>
+      <span class="hl-c"><span class="fl">2</span>@if (data.<span class="fn">isLoading</span>()) {</span>
+      <span class="hl-c"><span class="fl">3</span>  &lt;<span class="cl">app-skeleton</span> /&gt;</span>
+      <span class="hl-c"><span class="fl">4</span>}</span>
+      <span class="ln2"><span class="fl">5</span></span>
+      <span class="ln2"><span class="fl">6</span><span class="cm">&lt;!-- virtual scroll viewport ↓ --&gt;</span></span>
+      <span class="hl-g"><span class="fl">7</span>&lt;<span class="cl">cdk-virtual-scroll-viewport</span> itemSize="56"&gt;</span>
+      <span class="hl-g"><span class="fl">8</span>  &lt;<span class="cl">div</span> *cdkVirtualFor="<span class="kw">let</span> i <span class="kw">of</span> <span class="fn">filtered</span>()"&gt;</span>
+      <span class="hl-g"><span class="fl">9</span>    {{ '{' }}{ i.name }}</span>
+      <span class="hl-g"><span class="fl">10</span>  &lt;/<span class="cl">div</span>&gt;</span>
+      <span class="hl-g"><span class="fl">11</span>&lt;/<span class="cl">cdk-virtual-scroll-viewport</span>&gt;</span>
+    </div>
+  </div>
+
+  <!-- S5: ERROR HANDLING — signals built-in -->
+  <div class="slide" id="s5">
+    <div class="tag">step 4 · error + retry</div>
+    <div class="hero" style="font-size:2rem;text-align:left;align-self:flex-start;margin-bottom:8px;">
+      error handling<br><span class="c">for free</span>
+    </div>
+    <div class="cb">
+      <span class="file">list.component.ts</span>
+      <span class="ln2"><span class="fl">1</span><span class="cm">// all signals — zero boilerplate</span></span>
+      <span class="hl-c"><span class="fl">2</span>loading = <span class="kw">this</span>.data.isLoading  <span class="cm">// Signal&lt;boolean&gt;</span></span>
+      <span class="hl-c"><span class="fl">3</span>error   = <span class="kw">this</span>.data.error      <span class="cm">// Signal&lt;unknown&gt;</span></span>
+      <span class="hl-c"><span class="fl">4</span>status  = <span class="kw">this</span>.data.status     <span class="cm">// Signal&lt;'idle'|...&gt;</span></span>
+      <span class="ln2"><span class="fl">5</span></span>
+      <span class="hl-g"><span class="fl">6</span><span class="fn">retry</span>() {</span>
+      <span class="hl-g"><span class="fl">7</span>  <span class="kw">this</span>.data.<span class="fn">reload</span>()</span>
+      <span class="hl-g"><span class="fl">8</span>}</span>
+    </div>
+    <div class="nx ok">no subscribe · no takeUntil · no ngOnDestroy</div>
+  </div>
+
+  <!-- S6: BEFORE vs AFTER split -->
+  <div class="slide" id="s6">
+    <div class="tag">before vs after</div>
+    <div class="hero" style="font-size:2.2rem;margin-bottom:8px;">
+      <span class="r">old</span> vs <span class="g">new</span>
+    </div>
+    <div class="split">
+      <div class="scard bad">
+        <div class="scard-head" style="color:#f87171;">❌ OLD</div>
+        <div>subscribe()</div>
+        <div>ngOnDestroy</div>
+        <div>takeUntil()</div>
+        <div>3 state flags</div>
+        <div>manual unsub</div>
+        <div style="margin-top:5px;color:#7f1d1d;font-size:8px;">≈ 40 lines</div>
+      </div>
+      <div class="scard ok">
+        <div class="scard-head" style="color:#34d399;">✓ NEW</div>
+        <div>httpResource()</div>
+        <div>computed()</div>
+        <div>OnPush</div>
+        <div>built-in states</div>
+        <div>auto cleanup</div>
+        <div style="margin-top:5px;color:#064e3b;font-size:8px;">≈ 8 lines</div>
+      </div>
+    </div>
+    <div class="tbar-wrap">
+      <div class="tbar-fill" id="tbar" style="width:20%;background:#34d399;"></div>
+    </div>
+    <div style="font-family:'JetBrains Mono',monospace;font-size:8px;color:#475569;margin-top:4px;">code reduction: 80%</div>
+  </div>
+
+  <!-- S7: FLASH SUMMARY -->
+  <div class="slide" id="s7">
+    <div class="tag">flash summary</div>
+    <div class="hero" style="font-size:2.4rem;margin-bottom:8px;">by the <span class="c">numbers</span></div>
+    <div class="sg">
+      <div class="sc"><span class="sn" style="color:#34d399;">3</span><span class="sl">commands to scaffold</span></div>
+      <div class="sc"><span class="sn" style="color:#22d3ee;">1</span><span class="sl">line for HTTP + state</span></div>
+      <div class="sc"><span class="sn" style="color:#fbbf24;">60</span><span class="sl">fps virtual scroll</span></div>
+      <div class="sc"><span class="sn" style="color:#f87171;">0</span><span class="sl">memory leaks</span></div>
+    </div>
+    <div class="nx ok" style="margin-top:8px;">httpResource + computed + OnPush = 🔥</div>
+  </div>
+
+  <!-- S8: CTA -->
+  <div class="slide" id="s8">
+    <div class="hero zoom-punch" style="font-size:3.8rem;color:#22d3ee;letter-spacing:.02em;">
+      ship it.
+    </div>
+    <div class="hero" style="font-size:2.2rem;color:#f8fafc;margin-bottom:12px;">now.</div>
+    <div class="sub" style="font-size:9.5px;">follow for daily Angular<br>signal tips & builds</div>
+    <button class="cta-btn" onclick="sendPrompt('Give me more Angular signals + httpResource tips for viral shorts')">more builds ↗</button>
+  </div>
+
+  <div class="dots" id="dots"></div>
+  <div class="nav">
+    <button class="nbtn" id="prevBtn">←</button>
+    <button class="nbtn" id="nextBtn">→</button>
+  </div>
+  <div class="tfoot"><div class="tfill" id="tf"></div></div>
+</div>
+</div>
+
+<script>
+const TOTAL = 9;
+const SLIDE_DUR = 3000;
+let cur = 0, animating = false, paused = false;
+let tStart = 0, raf = null;
+
+const slides = Array.from(document.querySelectorAll('.slide'));
+const dotsEl = document.getElementById('dots');
+const pb = document.getElementById('pb');
+const tf = document.getElementById('tf');
+
+for (let i = 0; i < TOTAL; i++) {
+  const d = document.createElement('div');
+  d.className = 'dot' + (i === 0 ? ' on' : '');
+  d.onclick = () => goTo(i);
+  dotsEl.appendChild(d);
+}
+
+function setMeta(i) {
+  document.querySelectorAll('.dot').forEach((d, j) => d.classList.toggle('on', j === i));
+  pb.style.width = ((i + 1) / TOTAL * 100) + '%';
+}
+
+function goTo(next) {
+  if (animating || next === cur || next < 0 || next >= TOTAL) return;
+  animating = true;
+  const prev = cur; cur = next;
+
+  slides[prev].classList.remove('visible', 'entering');
+  slides[prev].classList.add('exiting');
+
+  setTimeout(() => {
+    slides[prev].classList.remove('exiting');
+    const el = slides[cur];
+    el.classList.remove('exiting', 'visible');
+    el.classList.add('entering');
+    void el.offsetWidth;
+    setTimeout(() => {
+      el.classList.add('visible');
+      setMeta(cur);
+      onSlideEnter(cur);
+      animating = false;
+      resetTimer();
+    }, 40);
+  }, 290);
+}
+
+function onSlideEnter(i) {
+  if (i === 2) typeCommands();
+  if (i === 6) animateBar();
+}
+
+/* typing effect — slide 2 */
+function typeText(el, text, delay, cb) {
+  let idx = 0;
+  setTimeout(() => {
+    const iv = setInterval(() => {
+      el.textContent += text[idx++];
+      if (idx >= text.length) { clearInterval(iv); if (cb) cb(); }
+    }, 42);
+  }, delay);
+}
+function typeCommands() {
+  const [ty1, ty2, ty3] = ['ty1', 'ty2', 'ty3'].map(id => { const el = document.getElementById(id); if(el)el.textContent=''; return el; });
+  const [c1, c2, c3] = ['c1','c2','c3'].map(id => document.getElementById(id));
+  const [t2, t3] = ['t2','t3'].map(id => { const el=document.getElementById(id); if(el)el.style.opacity='0'; return el; });
+
+  if (!ty1) return;
+  typeText(ty1, 'ng new my-app --standalone', 0, () => {
+    if (c1) c1.style.display = 'none';
+    if (t2) t2.style.opacity = '1';
+    typeText(ty2, 'ng add @angular/cdk', 0, () => {
+      if (c2) c2.style.display = 'none';
+      if (t3) t3.style.opacity = '1';
+      typeText(ty3, 'ng g c features/list', 0, () => {
+        if (c3) c3.style.display = 'none';
+      });
+    });
+  });
+}
+
+/* stat bar animation — slide 6 */
+function animateBar() {
+  const bar = document.getElementById('tbar');
+  if (!bar) return;
+  bar.style.width = '20%';
+  bar.style.transition = 'none';
+  void bar.offsetWidth;
+  bar.style.transition = 'width 1.2s cubic-bezier(.22,1,.36,1)';
+  setTimeout(() => { bar.style.width = '80%'; }, 100);
+}
+
+/* auto-advance timer */
+function resetTimer() {
+  cancelAnimationFrame(raf);
+  tStart = performance.now();
+  tf.style.width = '0%';
+  runTick();
+}
+function runTick() {
+  raf = requestAnimationFrame(() => {
+    if (paused) { runTick(); return; }
+    const elapsed = performance.now() - tStart;
+    const pct = Math.min(elapsed / SLIDE_DUR * 100, 100);
+    tf.style.width = pct + '%';
+    if (elapsed >= SLIDE_DUR) goTo((cur + 1) % TOTAL);
+    else runTick();
+  });
+}
+
+document.getElementById('prevBtn').onclick = () => goTo(Math.max(0, cur - 1));
+document.getElementById('nextBtn').onclick = () => goTo(Math.min(TOTAL - 1, cur + 1));
+
+const ph = document.getElementById('ph');
+let touchY = 0;
+ph.addEventListener('touchstart', e => { touchY = e.touches[0].clientY; paused = true; }, { passive: true });
+ph.addEventListener('touchend', e => {
+  const dy = touchY - e.changedTouches[0].clientY;
+  paused = false;
+  if (Math.abs(dy) > 35) dy > 0 ? goTo(Math.min(TOTAL-1, cur+1)) : goTo(Math.max(0, cur-1));
+}, { passive: true });
+ph.addEventListener('mouseenter', () => paused = true);
+ph.addEventListener('mouseleave', () => paused = false);
+
+setMeta(0);
+resetTimer();
+</script>

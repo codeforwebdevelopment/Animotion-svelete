@@ -55,9 +55,9 @@
       </Transition>
       <Transition entry="slide-up" delay={0.4}>
         <ul class="mt-8 space-y-3 text-xl text-slate-300">
-          <li>• Foster Collaboration Around Angular</li>
-          <li>• Share Best Practices & Lessons Learned</li>
-          <li>• Support Personal & Team Growth</li>
+          <li> Foster Collaboration Around Angular</li>
+          <li>Share Best Practices & Lessons Learned</li>
+          <li> Support Personal & Team Growth</li>
         </ul>
       </Transition>
     </div>
@@ -574,3 +574,99 @@ For Docs: Github Wiki For Code
 <style>
 
 </style>
+
+<pre>
+  s1-
+Let’s Start With Fresh Mindset 
+I Am Angular Gde 
+I Am Passionate About Contributing To The Angular Community And Helping Developers Adopt Modern Best Practices With The Framework. Over The Years, I’ve Focused On Building Real-World Applications Using Angular’s Latest Features Such As Signals, Zoneless Architecture, And Modern Control Flow. Through My Writing, Open-Source Contributions, And Sharing Practical Lessons On Platforms Like Github, Substack, And Developer Communities, I Aim To Make Angular More Approachable And Exciting For Developers At All Levels. I Am Open To Amplify These Efforts, Collaborate With Other Experts, And Contribute Back To The Ecosystem In A More Impactful Way — Through Speaking, Mentoring, And Creating High-Quality Educational Content. My Motivation Is Not Only To Deepen My Own Expertise But Also To Inspire Others, Bridge Gaps In Developer Understanding, And Help Shape The Future Of Angular By Bringing Real-World Feedback And Insights Back To The Community. I Am Open For Your Suggestion Do Join The Community Lets Make An Impact. Open For All Kind Of Feedbacks
+
+S2
+A Place To Ask Questions, Share Doubts, And Solve any tech stack Related Issues
+A Platform To Present Talks, Showcase Cool Things, Or Demo Projects
+A Knowledge Hub For Reusable Patterns, Best Practices, Tools, Etc.
+Encourage Continuous Learning And Peer Support
+Empowering Developers, Sharing Knowledge, Building Together
+
+S3
+Let's Learn And Grow Together 🚀
+
+S4
+Encourage Contributions
+Recognize Frequent Contributors
+Highlight Helpful Q&A
+Gamify With A Leaderboard Or Badges
+Create A “Mentor Of The Month” Or “Angular Hero” Board
+
+S5
+Use Git For Code Sharing
+Set Up An Github Repo Or Gitlab Group:
+/Angular-Snippets
+/Shared-Components
+/Code-Challenges
+/Sandbox-Projects
+Everyone can contribute reusable code and solutions.
+
+S6
+Why We’re Here
+• Foster Collaboration Around Angular
+• Share Best Practices And Lessons Learned
+• Support Personal And Team Growth
+
+Why Angular?
+• Scalable And Enterprise-Ready
+• Supported By Google
+• Strong Tooling And Opinionated Framework For Consistency
+
+Community Goals
+• Build A Network Of Angular Developers
+• Encourage Learning Via Peer Sessions And Code Reviews
+• Enable Cross-Team Knowledge Sharing
+• Create Reusable Patterns And Shared Components
+Angular Certification Pathway
+Angular Quiz Fridays (Small 3-Question Quizzes Weekly)
+Invite External Speakers (Angular Gdes, Community Leaders)
+
+What You Can Expect
+• Regular Meetups (Monthly Or Bi-Weekly)
+• Lightning Talks, Demos, And Q&A Sessions
+• Code Clinics And Peer Mentorship
+• Angular Tips, Tools, And Productivity Boosts
+
+
+Who Should Join?
+• Frontend Engineers Working With Angular
+• Teams Using Or Migrating To Angular
+• Developers Interested In Learning Angular
+• Tech Leads Driving Ui Consistency
+
+
+S7
+First Event Agenda
+• Welcome & Introduction
+• Short Angular Talk/Demo
+• Open Discussion: Challenges & Opportunities
+• Feedback And Ideas For Next Sessions
+
+
+How To Stay Connected
+• Slack/Discord Channel (E.G., #Angular-Dev)
+• Community Wiki Or Sharepoint Page
+• Sign-Up Sheet Or Form
+• Optional Mailing List
+
+S8
+Chance to grow:
+• Join The Community
+• Volunteer To Speak Or Demo
+• Share This With Your Team
+• Let’s Build Something Amazing Together
+
+Monday Angular Tips
+
+Wednesday Code Snippet
+
+Friday Angular Architecture
+
+Sunday Career / Developer Growth
+</pre>

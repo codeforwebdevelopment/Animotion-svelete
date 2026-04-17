@@ -1,0 +1,396 @@
+
+<style>
+@import url('https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;700&display=swap');
+*{box-sizing:border-box;margin:0;padding:0}
+:root{--bg:#0f172a;--cyan:#22d3ee;--lcyan:#a5f3fc;--white:#fff;--surface:#1e293b;--border:#334155;--pink:#e879f9;--amber:#fb923c;--green:#34d399;--yellow:#facc15;--purple:#a78bfa;--red:#f87171}
+#app{background:var(--bg);border-radius:16px;width:100%;max-width:400px;margin:0 auto;aspect-ratio:9/16;position:relative;overflow:hidden;font-family:'JetBrains Mono',monospace;cursor:pointer;user-select:none}
+.slide{position:absolute;inset:0;display:flex;flex-direction:column;justify-content:center;align-items:center;padding:26px 22px 60px;opacity:0;transform:scale(1.08) translateY(10px);transition:opacity 0s,transform 0s;text-align:center;pointer-events:none}
+.slide.active{opacity:1;transform:scale(1) translateY(0);transition:opacity .2s ease,transform .28s cubic-bezier(.22,1,.36,1);pointer-events:all}
+.slide.exit{opacity:0;transform:scale(.91) translateY(-8px);transition:opacity .16s ease,transform .16s ease}
+.glow-bar{position:absolute;top:0;left:0;right:0;height:2px;background:linear-gradient(90deg,transparent,var(--cyan),transparent);opacity:.6}
+.slide-num{position:absolute;top:12px;right:14px;font-size:9px;color:#475569;letter-spacing:1px}
+.dots{position:absolute;bottom:38px;left:50%;transform:translateX(-50%);display:flex;gap:4px;z-index:10}
+.dot{width:5px;height:5px;border-radius:50%;background:#334155;transition:all .25s;cursor:pointer}
+.dot.on{background:var(--cyan);box-shadow:0 0 7px var(--cyan)}
+.nav{position:absolute;bottom:10px;left:0;right:0;display:flex;justify-content:space-between;padding:0 18px;z-index:10}
+.nav-btn{background:#1e293b;border:1px solid #334155;color:var(--cyan);font-family:'JetBrains Mono',monospace;font-size:11px;border-radius:7px;padding:7px 14px;cursor:pointer;transition:background .15s}
+.nav-btn:active{background:#334155}
+.nav-btn:disabled{opacity:.25;cursor:default}
+
+.hook-icon{font-size:42px;margin-bottom:8px}
+.hook-tag{font-size:9px;color:var(--cyan);letter-spacing:3px;text-transform:uppercase;opacity:.7;margin-bottom:8px}
+.hook-h{font-size:30px;font-weight:700;color:var(--white);line-height:1.08;margin-bottom:12px}
+.hook-h span{color:var(--cyan)}
+.hook-h em{color:var(--yellow);font-style:normal}
+.hook-sub{font-size:11px;color:var(--lcyan);line-height:1.6}
+.hook-pkg{display:inline-block;background:#0d1f2d;color:var(--cyan);border:1px solid #22d3ee44;border-radius:6px;font-size:10px;padding:4px 10px;margin-bottom:12px}
+
+.stitle{font-size:14px;font-weight:700;color:var(--white);align-self:flex-start;margin-bottom:3px}
+.ssub{font-size:10px;color:var(--lcyan);align-self:flex-start;margin-bottom:10px;line-height:1.5}
+.clabel{font-size:8px;letter-spacing:2px;color:var(--cyan);text-transform:uppercase;align-self:flex-start;margin-bottom:5px}
+
+.cblock{background:var(--surface);border:1px solid var(--border);border-radius:10px;padding:12px 14px;width:100%;text-align:left}
+.cblock pre{font-family:'JetBrains Mono',monospace;font-size:10px;line-height:1.75;color:#e2e8f0;white-space:pre-wrap;word-break:break-word}
+.hl {background:#22d3ee18;color:var(--cyan);border-radius:3px;padding:1px 4px;box-shadow:0 0 10px #22d3ee55}
+.hlg{background:#34d39918;color:var(--green);border-radius:3px;padding:1px 4px;box-shadow:0 0 8px #34d39944}
+.hlp{background:#a78bfa18;color:var(--purple);border-radius:3px;padding:1px 4px;box-shadow:0 0 8px #a78bfa44}
+.hly{background:#facc1518;color:var(--yellow);border-radius:3px;padding:1px 4px;box-shadow:0 0 8px #facc1544}
+.hlo{background:#fb923c18;color:var(--amber);border-radius:3px;padding:1px 4px;box-shadow:0 0 8px #fb923c44}
+.hlr{background:#f8717118;color:var(--red);border-radius:3px;padding:1px 4px;box-shadow:0 0 8px #f8717144}
+.kw{color:#f472b6}.fn{color:#22d3ee}.str{color:#a5f3fc}.cm{color:#64748b}.num{color:#fb923c}.cls{color:#34d399}.dec{color:#e879f9}
+
+.diagram{background:var(--surface);border:1px solid var(--border);border-radius:10px;padding:12px;width:100%}
+.flow-row{display:flex;align-items:center;justify-content:center;gap:5px;margin-bottom:6px;flex-wrap:wrap}
+.flow-row:last-child{margin-bottom:0}
+.fbox{background:var(--bg);border:1px solid var(--border);border-radius:7px;padding:5px 9px;font-size:9px;color:var(--white);white-space:nowrap;text-align:center;line-height:1.4}
+.fbox.hi{background:#164e63;border-color:var(--cyan);color:var(--cyan);box-shadow:0 0 8px #22d3ee20}
+.fbox.gn{background:#0d2b1e;border-color:var(--green);color:var(--green)}
+.fbox.pu{background:#1e1530;border-color:#a78bfa66;color:var(--purple)}
+.fbox.yl{background:#1a1a08;border-color:#facc1566;color:var(--yellow)}
+.fbox.or{background:#1a1008;border-color:#fb923c66;color:var(--amber)}
+.fbox.pk{background:#2d1b3d;border-color:#e879f966;color:var(--pink)}
+.arr{color:var(--cyan);font-size:12px;opacity:.7}
+
+.provider-grid{display:grid;grid-template-columns:1fr 1fr;gap:7px;width:100%}
+.pcard{background:var(--surface);border:1px solid var(--border);border-radius:9px;padding:9px 11px;text-align:left}
+.pcard-icon{font-size:14px;margin-bottom:4px}
+.pcard-name{font-size:9px;font-weight:700;color:var(--white);margin-bottom:3px}
+.pcard-pkg{font-size:8px;color:#64748b;font-family:'JetBrains Mono',monospace}
+
+.compare{display:flex;gap:8px;width:100%}
+.ccard{flex:1;background:var(--surface);border:1px solid var(--border);border-radius:10px;padding:10px;text-align:left}
+.ccard.a{border-color:#f8717133}
+.ccard.b{border-color:#22d3ee44;box-shadow:0 0 10px #22d3ee10}
+.ccard-icon{font-size:18px;margin-bottom:5px}
+.ccard-lbl{font-size:8px;letter-spacing:1.5px;text-transform:uppercase;margin-bottom:6px;opacity:.6;color:var(--white)}
+.ccard-item{font-size:9px;color:var(--lcyan);margin-bottom:4px;line-height:1.4}
+
+.fn-grid{display:flex;flex-direction:column;gap:6px;width:100%}
+.fn-row{display:flex;align-items:center;gap:8px;background:var(--surface);border-radius:8px;padding:8px 10px}
+.fn-row.a{border-left:3px solid var(--cyan)}
+.fn-row.b{border-left:3px solid var(--green)}
+.fn-row.c{border-left:3px solid var(--purple)}
+.fn-row.d{border-left:3px solid var(--yellow)}
+.fn-name{font-size:10px;font-weight:700;margin-bottom:2px;font-family:'JetBrains Mono',monospace}
+.fn-row.a .fn-name{color:var(--cyan)}
+.fn-row.b .fn-name{color:var(--green)}
+.fn-row.c .fn-name{color:var(--purple)}
+.fn-row.d .fn-name{color:var(--yellow)}
+.fn-desc{font-size:9px;color:#94a3b8;line-height:1.4}
+
+.sum-title{font-size:18px;font-weight:700;color:var(--cyan);margin-bottom:12px}
+.sum-row{display:flex;align-items:flex-start;gap:8px;margin-bottom:8px;text-align:left;width:100%}
+.sum-dot{width:6px;height:6px;background:var(--cyan);border-radius:50%;margin-top:4px;flex-shrink:0;box-shadow:0 0 7px var(--cyan)}
+.sum-text{font-size:11px;color:var(--white);line-height:1.5}
+.sum-text span{color:var(--cyan)}
+.sum-text em{color:var(--green);font-style:normal}
+
+.cta-h{font-size:22px;font-weight:700;color:var(--white);line-height:1.15;margin-bottom:10px}
+.cta-h span{color:var(--cyan)}
+.cta-sub{font-size:11px;color:var(--lcyan);margin-bottom:18px;line-height:1.6}
+.cta-btn{background:var(--cyan);color:var(--bg);font-family:'JetBrains Mono',monospace;font-size:11px;font-weight:700;border:none;border-radius:8px;padding:10px 22px;cursor:pointer}
+</style>
+
+<div id="app">
+  <div class="glow-bar"></div>
+  <div class="slide-num" id="snum">01 / 13</div>
+
+  <!-- S0: Hook -->
+  <div class="slide active" id="s0">
+    <div class="hook-icon">▲</div>
+    <div class="hook-tag">60-second dev short</div>
+    <div class="hook-pkg">ai (Vercel AI SDK)</div>
+    <div class="hook-h">The <span>easiest</span><br>way to add<br><em>AI to any app</em></div>
+    <div class="hook-sub">One SDK. Every model.<br>React, Next, Node, Vue — all covered.</div>
+  </div>
+
+  <!-- S1: What is Vercel AI SDK -->
+  <div class="slide" id="s1">
+    <div class="stitle">What is Vercel AI SDK?</div>
+    <div class="ssub">3 packages, one unified AI interface</div>
+    <div class="fn-grid">
+      <div class="fn-row a">
+        <div>
+          <div class="fn-name">ai</div>
+          <div class="fn-desc">Core — generateText, streamText, generateObject</div>
+        </div>
+      </div>
+      <div class="fn-row b">
+        <div>
+          <div class="fn-name">@ai-sdk/react</div>
+          <div class="fn-desc">useChat, useCompletion hooks for React / Next.js</div>
+        </div>
+      </div>
+      <div class="fn-row c">
+        <div>
+          <div class="fn-name">@ai-sdk/vue</div>
+          <div class="fn-desc">useChat composables for Vue / Nuxt apps</div>
+        </div>
+      </div>
+      <div class="fn-row d">
+        <div>
+          <div class="fn-name">providers</div>
+          <div class="fn-desc">OpenAI, Anthropic, Google, Mistral & more</div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- S2: Providers -->
+  <div class="slide" id="s2">
+    <div class="stitle">Every AI Provider</div>
+    <div class="ssub">Swap models in one line — zero refactoring</div>
+    <div class="provider-grid">
+      <div class="pcard">
+        <div class="pcard-icon">🟢</div>
+        <div class="pcard-name">OpenAI</div>
+        <div class="pcard-pkg">@ai-sdk/openai</div>
+      </div>
+      <div class="pcard">
+        <div class="pcard-icon">🟠</div>
+        <div class="pcard-name">Anthropic</div>
+        <div class="pcard-pkg">@ai-sdk/anthropic</div>
+      </div>
+      <div class="pcard">
+        <div class="pcard-icon">🔵</div>
+        <div class="pcard-name">Google</div>
+        <div class="pcard-pkg">@ai-sdk/google</div>
+      </div>
+      <div class="pcard">
+        <div class="pcard-icon">🟣</div>
+        <div class="pcard-name">Mistral</div>
+        <div class="pcard-pkg">@ai-sdk/mistral</div>
+      </div>
+      <div class="pcard">
+        <div class="pcard-icon">🔴</div>
+        <div class="pcard-name">Groq</div>
+        <div class="pcard-pkg">@ai-sdk/groq</div>
+      </div>
+      <div class="pcard">
+        <div class="pcard-icon">⚫</div>
+        <div class="pcard-name">Ollama</div>
+        <div class="pcard-pkg">ollama-ai-provider</div>
+      </div>
+    </div>
+  </div>
+
+  <!-- S3: Install -->
+  <div class="slide" id="s3">
+    <div class="stitle">Step 1 — Install</div>
+    <div class="ssub">Pick core + your provider</div>
+    <div class="clabel">terminal</div>
+    <div class="cblock"><pre><span class="cm"># core SDK</span>
+npm install <span class="hl">ai</span>
+
+<span class="cm"># pick your provider</span>
+npm install <span class="hly">@ai-sdk/openai</span>
+<span class="cm"># or</span>
+npm install <span class="hlg">@ai-sdk/google</span>
+<span class="cm"># or</span>
+npm install <span class="hlp">@ai-sdk/anthropic</span>
+
+<span class="cm"># .env</span>
+OPENAI_API_KEY=sk-...
+GOOGLE_GENERATIVE_AI_API_KEY=AIza...</pre></div>
+  </div>
+
+  <!-- S4: generateText -->
+  <div class="slide" id="s4">
+    <div class="stitle">Step 2 — generateText</div>
+    <div class="ssub">Simplest AI call — one function</div>
+    <div class="clabel">basic.ts</div>
+    <div class="cblock"><pre><span class="kw">import</span> { <span class="fn">generateText</span> } <span class="kw">from</span> <span class="str">'ai'</span>;
+<span class="kw">import</span> { <span class="fn">openai</span> } <span class="kw">from</span> <span class="str">'@ai-sdk/openai'</span>;
+
+<span class="kw">const</span> { text } = <span class="kw">await</span> <span class="fn">generateText</span>({
+  model: <span class="hl">openai(<span class="str">'gpt-4o'</span>)</span>,
+  prompt: <span class="str">'Explain closures in JS'</span>,
+});
+
+<span class="fn">console</span>.<span class="fn">log</span>(text);
+<span class="cm">// swap model in ONE line ↑
+// openai() → google() → anthropic()</span></pre></div>
+  </div>
+
+  <!-- S5: streamText -->
+  <div class="slide" id="s5">
+    <div class="stitle">Step 3 — streamText</div>
+    <div class="ssub">Token-by-token streaming — built in</div>
+    <div class="clabel">stream.ts (Node / Next.js route)</div>
+    <div class="cblock"><pre><span class="kw">import</span> { <span class="fn">streamText</span> } <span class="kw">from</span> <span class="str">'ai'</span>;
+<span class="kw">import</span> { <span class="fn">google</span> } <span class="kw">from</span> <span class="str">'@ai-sdk/google'</span>;
+
+<span class="kw">const</span> result = <span class="kw">await</span> <span class="fn">streamText</span>({
+  model: <span class="fn">google</span>(<span class="str">'gemini-2.0-flash'</span>),
+  prompt: userMessage,
+});
+
+<span class="cm">// Next.js App Router:</span>
+<span class="kw">return</span> <span class="hl">result.toDataStreamResponse()</span>;
+<span class="cm">// ↑ one line → full SSE stream ✅</span></pre></div>
+  </div>
+
+  <!-- S6: generateObject (Zod) -->
+  <div class="slide" id="s6">
+    <div class="stitle">Step 4 — generateObject</div>
+    <div class="ssub">Structured JSON output with Zod schema</div>
+    <div class="clabel">structured.ts</div>
+    <div class="cblock"><pre><span class="kw">import</span> { <span class="fn">generateObject</span> } <span class="kw">from</span> <span class="str">'ai'</span>;
+
+<span class="kw">const</span> { object } = <span class="kw">await</span> <span class="fn">generateObject</span>({
+  model: <span class="fn">openai</span>(<span class="str">'gpt-4o'</span>),
+  <span class="hl">schema: z.object({
+    title:  z.string(),
+    tags:   z.array(z.string()),
+    score:  z.number().min(0).max(10),
+  })</span>,
+  prompt: <span class="str">'Analyse this article: ...'</span>,
+});
+<span class="cm">// object.title, object.tags ✅ typed!</span></pre></div>
+  </div>
+
+  <!-- S7: useChat hook -->
+  <div class="slide" id="s7">
+    <div class="stitle">Step 5 — useChat Hook</div>
+    <div class="ssub">Full chat UI in 10 lines (React / Next)</div>
+    <div class="clabel">chat.tsx</div>
+    <div class="cblock"><pre><span class="kw">import</span> { <span class="fn">useChat</span> } <span class="kw">from</span> <span class="str">'@ai-sdk/react'</span>;
+
+<span class="kw">export function</span> <span class="fn">Chat</span>() {
+  <span class="kw">const</span> { messages, input,
+    handleInputChange,
+    <span class="hl">handleSubmit</span> } = <span class="fn">useChat</span>();
+
+  <span class="kw">return</span> (
+    &lt;form onSubmit={<span class="fn">handleSubmit</span>}&gt;
+      {messages.<span class="fn">map</span>(m =>
+        &lt;p&gt;{m.role}: {<span class="hlg">m.content</span>}&lt;/p&gt;)}
+      &lt;input value={input}
+        onChange={<span class="fn">handleInputChange</span>} /&gt;
+    &lt;/form&gt;
+  );
+}</pre></div>
+  </div>
+
+  <!-- S8: Tool Calling -->
+  <div class="slide" id="s8">
+    <div class="stitle">Step 6 — Tool Calling</div>
+    <div class="ssub">Let AI call your functions</div>
+    <div class="clabel">tools.ts</div>
+    <div class="cblock"><pre><span class="kw">import</span> { <span class="fn">tool</span>, <span class="fn">generateText</span> } <span class="kw">from</span> <span class="str">'ai'</span>;
+
+<span class="kw">const</span> getWeather = <span class="fn">tool</span>({
+  description: <span class="str">'Get weather for a city'</span>,
+  parameters: z.<span class="fn">object</span>({
+    city: z.<span class="fn">string</span>() }),
+  execute: <span class="kw">async</span> ({ city }) =>
+    <span class="hlp">fetchWeather(city)</span>,
+});
+
+<span class="kw">const</span> { text } = <span class="kw">await</span> <span class="fn">generateText</span>({
+  model: <span class="fn">openai</span>(<span class="str">'gpt-4o'</span>),
+  tools: { <span class="hl">getWeather</span> },
+  prompt: <span class="str">'Weather in Tokyo?'</span>,
+});</pre></div>
+  </div>
+
+  <!-- S9: Multi-step Agent -->
+  <div class="slide" id="s9">
+    <div class="stitle">Step 7 — Agent Loop</div>
+    <div class="ssub">maxSteps = agentic reasoning</div>
+    <div class="clabel">agent.ts</div>
+    <div class="cblock"><pre><span class="kw">const</span> { text, steps } =
+  <span class="kw">await</span> <span class="fn">generateText</span>({
+    model: <span class="fn">openai</span>(<span class="str">'gpt-4o'</span>),
+    tools: { getWeather, searchWeb },
+    <span class="hl">maxSteps: 5,</span>   <span class="cm">// agent loop!</span>
+    prompt: <span class="str">'Plan my Tokyo trip —
+      check weather + top spots'</span>,
+  });
+
+<span class="cm">// steps[] shows every tool call made</span>
+steps.<span class="fn">forEach</span>(s =>
+  <span class="hlg">console.log(s.toolCalls)</span>);</pre></div>
+  </div>
+
+  <!-- S10: Architecture -->
+  <div class="slide" id="s10">
+    <div class="stitle">Full Architecture</div>
+    <div class="ssub">How Vercel AI SDK connects everything</div>
+    <div class="diagram">
+      <div class="flow-row"><div class="fbox pu">React / Vue / Angular UI</div></div>
+      <div class="flow-row"><div class="arr">↓ fetch / SSE ↓</div></div>
+      <div class="flow-row"><div class="fbox hi">Next.js / Node Route Handler</div></div>
+      <div class="flow-row"><div class="arr">↓ Vercel AI SDK ↓</div></div>
+      <div class="flow-row">
+        <div class="fbox yl" style="font-size:8px">generateText</div>
+        <div class="arr">·</div>
+        <div class="fbox yl" style="font-size:8px">streamText</div>
+        <div class="arr">·</div>
+        <div class="fbox yl" style="font-size:8px">generateObject</div>
+      </div>
+      <div class="flow-row"><div class="arr">↓ provider ↓</div></div>
+      <div class="flow-row">
+        <div class="fbox gn" style="font-size:8px">OpenAI</div>
+        <div class="arr">·</div>
+        <div class="fbox gn" style="font-size:8px">Google</div>
+        <div class="arr">·</div>
+        <div class="fbox gn" style="font-size:8px">Anthropic</div>
+      </div>
+    </div>
+  </div>
+
+  <!-- S11: Flash Summary -->
+  <div class="slide" id="s11">
+    <div class="sum-title">▲ Vercel AI Cheatsheet</div>
+    <div class="sum-row"><div class="sum-dot"></div><div class="sum-text"><span>generateText()</span> — simplest AI call</div></div>
+    <div class="sum-row"><div class="sum-dot"></div><div class="sum-text"><span>streamText()</span> — SSE in one line</div></div>
+    <div class="sum-row"><div class="sum-dot"></div><div class="sum-text"><span>generateObject()</span> — typed JSON + Zod</div></div>
+    <div class="sum-row"><div class="sum-dot"></div><div class="sum-text"><span>useChat()</span> — full chat UI, 10 lines</div></div>
+    <div class="sum-row"><div class="sum-dot"></div><div class="sum-text"><span>tool()</span> — let AI call your functions</div></div>
+    <div class="sum-row"><div class="sum-dot"></div><div class="sum-text"><em>maxSteps: N</em> — instant agentic loop</div></div>
+  </div>
+
+  <!-- S12: CTA -->
+  <div class="slide" id="s12">
+    <div class="hook-icon">🚀</div>
+    <div class="cta-h">Ship AI to<br>any app with<br><span>one SDK</span></div>
+    <div class="cta-sub">Full Vercel AI SDK repo in bio.<br>Follow for AI dev shorts daily.</div>
+    <button class="cta-btn" onclick="event.stopPropagation();restart()">↺  Watch Again</button>
+  </div>
+
+  <div class="dots" id="dotrow"></div>
+  <div class="nav">
+    <button class="nav-btn" id="prevBtn" onclick="event.stopPropagation();go(cur-1)" disabled>← Prev</button>
+    <button class="nav-btn" id="nextBtn" onclick="event.stopPropagation();go(cur+1)">Next →</button>
+  </div>
+</div>
+
+<script>
+const TOTAL = 13;
+let cur = 0;
+const dotrow = document.getElementById('dotrow');
+const snum = document.getElementById('snum');
+const prevBtn = document.getElementById('prevBtn');
+const nextBtn = document.getElementById('nextBtn');
+for (let i = 0; i < TOTAL; i++) {
+  const d = document.createElement('div');
+  d.className = 'dot' + (i === 0 ? ' on' : '');
+  d.onclick = e => { e.stopPropagation(); go(i); };
+  dotrow.appendChild(d);
+}
+function go(n) {
+  if (n < 0 || n >= TOTAL) return;
+  const prev = document.getElementById('s' + cur);
+  if (prev) { prev.classList.remove('active'); prev.classList.add('exit'); setTimeout(() => prev && prev.classList.remove('exit'), 200); }
+  cur = n;
+  const next = document.getElementById('s' + cur);
+  if (next) next.classList.add('active');
+  [...dotrow.children].forEach((d, i) => d.classList.toggle('on', i === cur));
+  snum.textContent = String(cur + 1).padStart(2, '0') + ' / ' + String(TOTAL).padStart(2, '0');
+  prevBtn.disabled = cur === 0;
+  nextBtn.disabled = cur === TOTAL - 1;
+}
+document.getElementById('app').addEventListener('click', () => { if (cur < TOTAL - 1) go(cur + 1); });
+function restart() { go(0); }
+</script>

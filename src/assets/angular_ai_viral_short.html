@@ -1,0 +1,460 @@
+
+<style>
+  @import url('https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;700&display=swap');
+
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+
+  :root {
+    --bg: #0f172a;
+    --cyan: #22d3ee;
+    --lcyan: #a5f3fc;
+    --white: #ffffff;
+    --gray: #334155;
+  }
+
+  body, html { background: transparent; }
+
+  #app {
+    background: var(--bg);
+    border-radius: 16px;
+    width: 100%;
+    max-width: 480px;
+    margin: 0 auto;
+    aspect-ratio: 9/16;
+    position: relative;
+    overflow: hidden;
+    font-family: 'JetBrains Mono', monospace;
+    cursor: pointer;
+  }
+
+  .slide {
+    position: absolute;
+    inset: 0;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    align-items: center;
+    padding: 32px 28px;
+    opacity: 0;
+    transform: scale(1.06);
+    transition: opacity 0s, transform 0s;
+    text-align: center;
+    pointer-events: none;
+  }
+
+  .slide.active {
+    opacity: 1;
+    transform: scale(1);
+    transition: opacity 0.18s ease, transform 0.22s cubic-bezier(.22,1,.36,1);
+    pointer-events: all;
+  }
+
+  .slide.exit {
+    opacity: 0;
+    transform: scale(0.93);
+    transition: opacity 0.15s ease, transform 0.15s ease;
+  }
+
+  /* HOOK */
+  .hook-tag {
+    font-size: 11px;
+    color: var(--cyan);
+    letter-spacing: 3px;
+    text-transform: uppercase;
+    margin-bottom: 12px;
+    opacity: 0.7;
+  }
+  .hook-title {
+    font-size: 38px;
+    font-weight: 700;
+    color: var(--white);
+    line-height: 1.1;
+    margin-bottom: 16px;
+  }
+  .hook-title span { color: var(--cyan); }
+  .hook-sub {
+    font-size: 13px;
+    color: var(--lcyan);
+    line-height: 1.5;
+  }
+  .hook-emoji {
+    font-size: 48px;
+    margin-bottom: 14px;
+  }
+
+  /* CODE SLIDE */
+  .code-label {
+    font-size: 10px;
+    letter-spacing: 2px;
+    color: var(--cyan);
+    text-transform: uppercase;
+    margin-bottom: 10px;
+    align-self: flex-start;
+  }
+  .code-block {
+    background: #1e293b;
+    border: 1px solid #334155;
+    border-radius: 12px;
+    padding: 18px 20px;
+    width: 100%;
+    text-align: left;
+    position: relative;
+  }
+  .code-block pre {
+    font-family: 'JetBrains Mono', monospace;
+    font-size: 12px;
+    line-height: 1.7;
+    color: #e2e8f0;
+    white-space: pre-wrap;
+    word-break: break-word;
+  }
+  .hl { background: #22d3ee22; color: var(--cyan); border-radius: 4px; padding: 1px 4px; box-shadow: 0 0 8px #22d3ee55; }
+  .kw { color: #f472b6; }
+  .fn { color: #22d3ee; }
+  .str { color: #a5f3fc; }
+  .cm { color: #64748b; }
+  .slide-title {
+    font-size: 17px;
+    font-weight: 700;
+    color: var(--white);
+    margin-bottom: 6px;
+    align-self: flex-start;
+  }
+  .slide-sub {
+    font-size: 12px;
+    color: var(--lcyan);
+    margin-bottom: 14px;
+    align-self: flex-start;
+    line-height: 1.5;
+  }
+
+  /* DIAGRAM */
+  .diagram-wrap {
+    width: 100%;
+    background: #1e293b;
+    border: 1px solid #334155;
+    border-radius: 12px;
+    padding: 18px;
+  }
+  .flow-row {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 6px;
+    margin-bottom: 8px;
+    flex-wrap: wrap;
+  }
+  .flow-row:last-child { margin-bottom: 0; }
+  .fbox {
+    background: #0f172a;
+    border: 1px solid var(--cyan);
+    border-radius: 8px;
+    padding: 7px 11px;
+    font-size: 11px;
+    color: var(--white);
+    white-space: nowrap;
+  }
+  .fbox.ai {
+    background: #164e63;
+    border-color: #22d3ee;
+    color: var(--cyan);
+    box-shadow: 0 0 10px #22d3ee33;
+  }
+  .farrow { color: #22d3ee; font-size: 16px; opacity: 0.7; }
+
+  /* SUMMARY / CTA */
+  .summary-title {
+    font-size: 22px;
+    font-weight: 700;
+    color: var(--cyan);
+    margin-bottom: 16px;
+  }
+  .summary-row {
+    display: flex;
+    align-items: flex-start;
+    gap: 10px;
+    margin-bottom: 10px;
+    text-align: left;
+  }
+  .summary-dot {
+    width: 8px;
+    height: 8px;
+    background: var(--cyan);
+    border-radius: 50%;
+    margin-top: 5px;
+    flex-shrink: 0;
+    box-shadow: 0 0 8px var(--cyan);
+  }
+  .summary-text { font-size: 13px; color: var(--white); line-height: 1.5; }
+  .summary-text span { color: var(--cyan); }
+
+  .cta-title {
+    font-size: 28px;
+    font-weight: 700;
+    color: var(--white);
+    margin-bottom: 12px;
+    line-height: 1.15;
+  }
+  .cta-title span { color: var(--cyan); }
+  .cta-sub { font-size: 13px; color: var(--lcyan); margin-bottom: 22px; line-height: 1.6; }
+  .cta-btn {
+    background: var(--cyan);
+    color: #0f172a;
+    font-family: 'JetBrains Mono', monospace;
+    font-size: 13px;
+    font-weight: 700;
+    border: none;
+    border-radius: 8px;
+    padding: 12px 28px;
+    cursor: pointer;
+    letter-spacing: 0.5px;
+  }
+
+  /* PROGRESS */
+  .progress-bar {
+    position: absolute;
+    bottom: 0; left: 0;
+    height: 3px;
+    background: var(--cyan);
+    border-radius: 0 2px 2px 0;
+    transition: width 0.9s linear;
+    opacity: 0.85;
+    box-shadow: 0 0 10px var(--cyan);
+  }
+  .dots {
+    position: absolute;
+    bottom: 12px;
+    left: 50%;
+    transform: translateX(-50%);
+    display: flex;
+    gap: 6px;
+  }
+  .dot {
+    width: 6px; height: 6px;
+    border-radius: 50%;
+    background: #334155;
+    transition: background 0.25s, box-shadow 0.25s;
+  }
+  .dot.on {
+    background: var(--cyan);
+    box-shadow: 0 0 8px var(--cyan);
+  }
+
+  /* SLIDE COUNT */
+  .slide-num {
+    position: absolute;
+    top: 14px; right: 16px;
+    font-size: 10px;
+    color: #475569;
+    letter-spacing: 1px;
+  }
+
+  /* TAP HINT */
+  .tap-hint {
+    position: absolute;
+    bottom: 28px;
+    right: 16px;
+    font-size: 10px;
+    color: #475569;
+    letter-spacing: 0.5px;
+  }
+
+  /* GLOW ACCENT */
+  .glow-line {
+    position: absolute;
+    top: 0; left: 0; right: 0;
+    height: 2px;
+    background: linear-gradient(90deg, transparent, var(--cyan), transparent);
+    opacity: 0.5;
+  }
+</style>
+
+<div id="app">
+  <div class="glow-line"></div>
+  <div class="slide-num" id="snum">01 / 08</div>
+
+  <!-- Slide 0: Hook -->
+  <div class="slide active" id="s0">
+    <div class="hook-emoji">⚡</div>
+    <div class="hook-tag">60-second dev short</div>
+    <div class="hook-title">Angular<br><span>+ AI</span><br>in 2026</div>
+    <div class="hook-sub">Build smarter Angular apps<br>using AI tools — zero fluff.</div>
+  </div>
+
+  <!-- Slide 1: Why Angular + AI -->
+  <div class="slide" id="s1">
+    <div class="slide-title">Why Angular + AI?</div>
+    <div class="slide-sub">Let AI handle boilerplate.<br>You ship features 10× faster.</div>
+    <div class="diagram-wrap">
+      <div class="flow-row">
+        <div class="fbox">You (idea)</div>
+        <div class="farrow">→</div>
+        <div class="fbox ai">AI Copilot</div>
+      </div>
+      <div class="flow-row">
+        <div class="farrow" style="transform:rotate(90deg)">→</div>
+      </div>
+      <div class="flow-row">
+        <div class="fbox">Component</div>
+        <div class="farrow">+</div>
+        <div class="fbox">Service</div>
+        <div class="farrow">+</div>
+        <div class="fbox">Test</div>
+      </div>
+      <div class="flow-row">
+        <div class="farrow" style="transform:rotate(90deg)">→</div>
+      </div>
+      <div class="flow-row">
+        <div class="fbox ai" style="padding:9px 20px;font-size:13px">🚀 Ship It</div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Slide 2: ng generate + AI -->
+  <div class="slide" id="s2">
+    <div class="slide-title">Step 1 — Generate</div>
+    <div class="slide-sub">Angular CLI + AI prompt = instant scaffold</div>
+    <div class="code-label">terminal</div>
+    <div class="code-block"><pre><span class="cm"># Classic way</span>
+ng generate component user-card
+
+<span class="cm"># AI way: describe intent</span>
+<span class="hl">ai: "create a user card with
+     avatar, name, and follow btn"</span>
+<span class="cm">→ generates component + test + css</span></pre></div>
+  </div>
+
+  <!-- Slide 3: AI Service call -->
+  <div class="slide" id="s3">
+    <div class="slide-title">Step 2 — AI Service</div>
+    <div class="slide-sub">Inject OpenAI/Gemini into Angular</div>
+    <div class="code-label">ai.service.ts</div>
+    <div class="code-block"><pre><span class="kw">@Injectable</span>({ providedIn: <span class="str">'root'</span> })
+<span class="kw">export class</span> <span class="fn">AiService</span> {
+  <span class="fn">ask</span>(prompt: <span class="fn">string</span>) {
+    <span class="kw">return</span> <span class="fn">this</span>.http
+      .<span class="fn">post</span>(<span class="str">'/api/ai'</span>, { prompt })
+      .<span class="fn">pipe</span>(<span class="fn">map</span>(r => r.text));
+  }
+  <span class="cm">// ↑ That's it.</span>
+}</pre></div>
+  </div>
+
+  <!-- Slide 4: Signal + AI stream -->
+  <div class="slide" id="s4">
+    <div class="slide-title">Step 3 — Signals + Stream</div>
+    <div class="slide-sub">Reactive AI output with Angular Signals</div>
+    <div class="code-label">component.ts</div>
+    <div class="code-block"><pre><span class="kw">const</span> reply = <span class="fn">signal</span>(<span class="str">''</span>);
+
+<span class="fn">this</span>.ai.<span class="fn">stream</span>(prompt)
+  .<span class="fn">subscribe</span>(chunk => {
+    <span class="hl">reply.update(v => v + chunk);</span>
+  });
+
+<span class="cm">// template:</span>
+{{ <span class="fn">reply</span>() }}</pre></div>
+  </div>
+
+  <!-- Slide 5: AI-gen unit test -->
+  <div class="slide" id="s5">
+    <div class="slide-title">Step 4 — AI Writes Tests</div>
+    <div class="slide-sub">Paste your component → get full spec</div>
+    <div class="code-label">user-card.spec.ts</div>
+    <div class="code-block"><pre><span class="cm">// AI generated ↓</span>
+<span class="fn">it</span>(<span class="str">'shows follow btn'</span>, () => {
+  <span class="kw">const</span> fix = <span class="fn">TestBed</span>
+    .<span class="fn">createComponent</span>(UserCard);
+  fix.<span class="fn">detectChanges</span>();
+  <span class="hl">expect(page.followBtn).toBeTruthy();</span>
+});</pre></div>
+  </div>
+
+  <!-- Slide 6: Summary -->
+  <div class="slide" id="s6">
+    <div class="summary-title">The Stack ⚡</div>
+    <div class="summary-row"><div class="summary-dot"></div><div class="summary-text"><span>CLI + AI</span> — scaffold in seconds</div></div>
+    <div class="summary-row"><div class="summary-dot"></div><div class="summary-text"><span>AiService</span> — clean DI pattern</div></div>
+    <div class="summary-row"><div class="summary-dot"></div><div class="summary-text"><span>Signals</span> — reactive streams</div></div>
+    <div class="summary-row"><div class="summary-dot"></div><div class="summary-text"><span>AI Tests</span> — 100% coverage free</div></div>
+    <div class="summary-row"><div class="summary-dot"></div><div class="summary-text">Same Angular patterns — <span>10× speed</span></div></div>
+  </div>
+
+  <!-- Slide 7: CTA -->
+  <div class="slide" id="s7">
+    <div class="cta-title">Start<br>building<br><span>smarter</span> →</div>
+    <div class="cta-sub">Full repo + prompts in bio.<br>Follow for Angular + AI shorts.</div>
+    <button class="cta-btn" onclick="restart()">▶  Watch Again</button>
+  </div>
+
+  <div class="progress-bar" id="pbar" style="width:0%"></div>
+  <div class="dots" id="dotrow"></div>
+</div>
+
+<script>
+  const TOTAL = 8;
+  const DURATION = 2900;
+  let current = 0;
+  let timer = null;
+  let started = false;
+
+  const pbar = document.getElementById('pbar');
+  const dotrow = document.getElementById('dotrow');
+  const snum = document.getElementById('snum');
+
+  for (let i = 0; i < TOTAL; i++) {
+    const d = document.createElement('div');
+    d.className = 'dot' + (i === 0 ? ' on' : '');
+    dotrow.appendChild(d);
+  }
+
+  function goTo(n) {
+    const prev = document.getElementById('s' + current);
+    if (prev) { prev.classList.remove('active'); prev.classList.add('exit'); setTimeout(() => prev.classList.remove('exit'), 200); }
+    current = n;
+    const next = document.getElementById('s' + current);
+    if (next) next.classList.add('active');
+    [...dotrow.children].forEach((d, i) => d.classList.toggle('on', i === current));
+    snum.textContent = String(current + 1).padStart(2, '0') + ' / ' + String(TOTAL).padStart(2, '0');
+    pbar.style.width = '0%';
+    void pbar.offsetWidth;
+    if (current < TOTAL - 1) {
+      pbar.style.transition = 'width ' + DURATION + 'ms linear';
+      pbar.style.width = '100%';
+    } else {
+      pbar.style.transition = 'none';
+      pbar.style.width = '100%';
+    }
+  }
+
+  function advance() {
+    if (current < TOTAL - 1) goTo(current + 1);
+    else clearInterval(timer);
+  }
+
+  function startAuto() {
+    if (started) return;
+    started = true;
+    timer = setInterval(advance, DURATION);
+    pbar.style.transition = 'width ' + DURATION + 'ms linear';
+    pbar.style.width = '100%';
+  }
+
+  document.getElementById('app').addEventListener('click', () => {
+    if (!started) { startAuto(); return; }
+    clearInterval(timer);
+    if (current < TOTAL - 1) {
+      goTo(current + 1);
+      if (current < TOTAL - 1) timer = setInterval(advance, DURATION);
+    }
+  });
+
+  function restart() {
+    clearInterval(timer);
+    started = false;
+    goTo(0);
+  }
+
+  // Init progress hint
+  pbar.style.width = '0%';
+</script>

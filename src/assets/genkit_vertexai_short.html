@@ -1,0 +1,271 @@
+
+<style>
+@import url('https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;700&display=swap');
+*{box-sizing:border-box;margin:0;padding:0}
+:root{--bg:#0f172a;--cyan:#22d3ee;--lcyan:#a5f3fc;--white:#fff;--surface:#1e293b;--border:#334155;--pink:#e879f9;--amber:#fb923c;--green:#34d399}
+#app{background:var(--bg);border-radius:16px;width:100%;max-width:400px;margin:0 auto;aspect-ratio:9/16;position:relative;overflow:hidden;font-family:'JetBrains Mono',monospace;cursor:pointer;user-select:none}
+.slide{position:absolute;inset:0;display:flex;flex-direction:column;justify-content:center;align-items:center;padding:26px 22px 60px;opacity:0;transform:scale(1.08) translateY(10px);transition:opacity 0s,transform 0s;text-align:center;pointer-events:none}
+.slide.active{opacity:1;transform:scale(1) translateY(0);transition:opacity .2s ease,transform .28s cubic-bezier(.22,1,.36,1);pointer-events:all}
+.slide.exit{opacity:0;transform:scale(.91) translateY(-8px);transition:opacity .16s ease,transform .16s ease}
+.glow-bar{position:absolute;top:0;left:0;right:0;height:2px;background:linear-gradient(90deg,transparent,var(--cyan),transparent);opacity:.6}
+.slide-num{position:absolute;top:12px;right:14px;font-size:9px;color:#475569;letter-spacing:1px}
+.dots{position:absolute;bottom:38px;left:50%;transform:translateX(-50%);display:flex;gap:5px;z-index:10}
+.dot{width:5px;height:5px;border-radius:50%;background:#334155;transition:all .25s;cursor:pointer}
+.dot.on{background:var(--cyan);box-shadow:0 0 7px var(--cyan)}
+.nav{position:absolute;bottom:10px;left:0;right:0;display:flex;justify-content:space-between;padding:0 18px;z-index:10}
+.nav-btn{background:#1e293b;border:1px solid #334155;color:var(--cyan);font-family:'JetBrains Mono',monospace;font-size:11px;border-radius:7px;padding:7px 14px;cursor:pointer;transition:background .15s}
+.nav-btn:active{background:#334155}
+.nav-btn:disabled{opacity:.25;cursor:default}
+
+.hook-icon{font-size:40px;margin-bottom:8px}
+.hook-tag{font-size:9px;color:var(--cyan);letter-spacing:3px;text-transform:uppercase;opacity:.7;margin-bottom:8px}
+.hook-h{font-size:28px;font-weight:700;color:var(--white);line-height:1.08;margin-bottom:12px}
+.hook-h span{color:var(--cyan)}
+.hook-h em{color:var(--pink);font-style:normal}
+.hook-sub{font-size:11px;color:var(--lcyan);line-height:1.6}
+.hook-pkg{display:inline-block;background:#164e63;color:var(--cyan);border:1px solid #22d3ee44;border-radius:6px;font-size:10px;padding:4px 10px;margin-bottom:12px;letter-spacing:.3px}
+
+.stitle{font-size:14px;font-weight:700;color:var(--white);align-self:flex-start;margin-bottom:3px}
+.ssub{font-size:10px;color:var(--lcyan);align-self:flex-start;margin-bottom:10px;line-height:1.5}
+.clabel{font-size:8px;letter-spacing:2px;color:var(--cyan);text-transform:uppercase;align-self:flex-start;margin-bottom:5px}
+.cblock{background:var(--surface);border:1px solid var(--border);border-radius:10px;padding:12px 14px;width:100%;text-align:left}
+.cblock pre{font-family:'JetBrains Mono',monospace;font-size:10px;line-height:1.75;color:#e2e8f0;white-space:pre-wrap;word-break:break-word}
+.hl{background:#22d3ee18;color:var(--cyan);border-radius:3px;padding:1px 4px;box-shadow:0 0 10px #22d3ee55}
+.hlp{background:#e879f918;color:var(--pink);border-radius:3px;padding:1px 4px;box-shadow:0 0 8px #e879f944}
+.hlg{background:#34d39918;color:var(--green);border-radius:3px;padding:1px 4px;box-shadow:0 0 8px #34d39944}
+.kw{color:#f472b6}.fn{color:#22d3ee}.str{color:#a5f3fc}.cm{color:#64748b}.num{color:#fb923c}.cls{color:#34d399}.dec{color:#e879f9}
+
+.diagram{background:var(--surface);border:1px solid var(--border);border-radius:10px;padding:12px;width:100%}
+.flow-row{display:flex;align-items:center;justify-content:center;gap:5px;margin-bottom:6px;flex-wrap:wrap}
+.flow-row:last-child{margin-bottom:0}
+.fbox{background:var(--bg);border:1px solid var(--border);border-radius:7px;padding:5px 9px;font-size:9px;color:var(--white);white-space:nowrap}
+.fbox.hi{background:#164e63;border-color:var(--cyan);color:var(--cyan);box-shadow:0 0 8px #22d3ee20}
+.fbox.pk{background:#2d1b3d;border-color:var(--pink);color:var(--pink);box-shadow:0 0 8px #e879f920}
+.fbox.gn{background:#0d2b1e;border-color:var(--green);color:var(--green);box-shadow:0 0 8px #34d39920}
+.arr{color:var(--cyan);font-size:12px;opacity:.7}
+
+.compare{display:flex;gap:8px;width:100%}
+.ccard{flex:1;background:var(--surface);border:1px solid var(--border);border-radius:10px;padding:10px;text-align:left}
+.ccard.good{border-color:#22d3ee44;box-shadow:0 0 10px #22d3ee10}
+.ccard-icon{font-size:18px;margin-bottom:5px}
+.ccard-lbl{font-size:8px;letter-spacing:1.5px;text-transform:uppercase;margin-bottom:6px;opacity:.6;color:var(--white)}
+.ccard-item{font-size:9px;color:var(--lcyan);margin-bottom:4px;line-height:1.4}
+
+.sum-title{font-size:18px;font-weight:700;color:var(--cyan);margin-bottom:12px}
+.sum-row{display:flex;align-items:flex-start;gap:8px;margin-bottom:8px;text-align:left;width:100%}
+.sum-dot{width:6px;height:6px;background:var(--cyan);border-radius:50%;margin-top:4px;flex-shrink:0;box-shadow:0 0 7px var(--cyan)}
+.sum-text{font-size:11px;color:var(--white);line-height:1.5}
+.sum-text span{color:var(--cyan)}
+.sum-text em{color:var(--pink);font-style:normal}
+
+.cta-h{font-size:22px;font-weight:700;color:var(--white);line-height:1.15;margin-bottom:10px}
+.cta-h span{color:var(--cyan)}
+.cta-sub{font-size:11px;color:var(--lcyan);margin-bottom:18px;line-height:1.6}
+.cta-btn{background:var(--cyan);color:var(--bg);font-family:'JetBrains Mono',monospace;font-size:11px;font-weight:700;border:none;border-radius:8px;padding:10px 22px;cursor:pointer}
+</style>
+
+<div id="app">
+  <div class="glow-bar"></div>
+  <div class="slide-num" id="snum">01 / 10</div>
+
+  <!-- S0: Hook -->
+  <div class="slide active" id="s0">
+    <div class="hook-icon">🔥</div>
+    <div class="hook-tag">genkit × vertex ai</div>
+    <div class="hook-pkg">@genkit-ai/vertexai</div>
+    <div class="hook-h"><em>Genkit</em> +<br><span>Vertex AI</span><br>= 🚀</div>
+    <div class="hook-sub">Firebase's AI framework meets<br>Google's enterprise model platform.</div>
+  </div>
+
+  <!-- S1: What is Genkit -->
+  <div class="slide" id="s1">
+    <div class="stitle">What is Genkit?</div>
+    <div class="ssub">Firebase's open-source AI framework for Node/Go</div>
+    <div class="compare">
+      <div class="ccard">
+        <div class="ccard-icon">😰</div>
+        <div class="ccard-lbl">Raw SDK</div>
+        <div class="ccard-item">Manual prompts</div>
+        <div class="ccard-item">No observability</div>
+        <div class="ccard-item">No flow mgmt</div>
+        <div class="ccard-item">Hard to test</div>
+      </div>
+      <div class="ccard good">
+        <div class="ccard-icon">🔥</div>
+        <div class="ccard-lbl">Genkit</div>
+        <div class="ccard-item" style="color:var(--cyan)">✓ Typed flows</div>
+        <div class="ccard-item" style="color:var(--cyan)">✓ Dev UI traces</div>
+        <div class="ccard-item" style="color:var(--cyan)">✓ Plugin system</div>
+        <div class="ccard-item" style="color:var(--cyan)">✓ Prompt files</div>
+      </div>
+    </div>
+  </div>
+
+  <!-- S2: Architecture -->
+  <div class="slide" id="s2">
+    <div class="stitle">How It Fits Together</div>
+    <div class="ssub">Genkit sits between your app and Vertex</div>
+    <div class="diagram">
+      <div class="flow-row"><div class="fbox pk">Your App / Angular</div></div>
+      <div class="flow-row"><div class="arr">↓ calls ↓</div></div>
+      <div class="flow-row"><div class="fbox pk">Genkit Flow (typed)</div></div>
+      <div class="flow-row"><div class="arr">↓ uses plugin ↓</div></div>
+      <div class="flow-row"><div class="fbox hi">@genkit-ai/vertexai</div></div>
+      <div class="flow-row"><div class="arr">↓ routes to ↓</div></div>
+      <div class="flow-row">
+        <div class="fbox gn">Gemini</div>
+        <div class="arr">·</div>
+        <div class="fbox gn">Embeddings</div>
+        <div class="arr">·</div>
+        <div class="fbox gn">Imagen</div>
+      </div>
+    </div>
+  </div>
+
+  <!-- S3: Install -->
+  <div class="slide" id="s3">
+    <div class="stitle">Step 1 — Install</div>
+    <div class="ssub">One package wires Genkit to Vertex AI</div>
+    <div class="clabel">terminal</div>
+    <div class="cblock"><pre><span class="cm"># init genkit project</span>
+npm install genkit
+npm install <span class="hl">@genkit-ai/vertexai</span>
+
+<span class="cm"># auth via ADC (no keys needed!)</span>
+gcloud auth application-default login
+
+<span class="cm"># set your project</span>
+gcloud config set project MY_PROJECT</pre></div>
+  </div>
+
+  <!-- S4: Configure Plugin -->
+  <div class="slide" id="s4">
+    <div class="stitle">Step 2 — Configure</div>
+    <div class="ssub">Register the Vertex plugin in one block</div>
+    <div class="clabel">genkit.config.ts</div>
+    <div class="cblock"><pre><span class="kw">import</span> { genkit } <span class="kw">from</span> <span class="str">'genkit'</span>;
+<span class="kw">import</span> { <span class="cls">vertexAI</span> } <span class="kw">from</span> <span class="str">'@genkit-ai/vertexai'</span>;
+
+<span class="kw">export const</span> ai = <span class="fn">genkit</span>({
+  plugins: [
+    <span class="hl">vertexAI({
+      projectId: <span class="str">'my-project'</span>,
+      location: <span class="str">'us-central1'</span>,
+    })</span>
+  ],
+});</pre></div>
+  </div>
+
+  <!-- S5: First Flow -->
+  <div class="slide" id="s5">
+    <div class="stitle">Step 3 — Define a Flow</div>
+    <div class="ssub">Typed, observable AI functions</div>
+    <div class="clabel">flows/answer.ts</div>
+    <div class="cblock"><pre><span class="kw">import</span> { ai } <span class="kw">from</span> <span class="str">'./genkit.config'</span>;
+<span class="kw">import</span> { <span class="cls">gemini15Flash</span> } <span class="kw">from</span> <span class="str">'@genkit-ai/vertexai'</span>;
+
+<span class="kw">export const</span> answerFlow = ai.<span class="fn">defineFlow</span>(
+  { name: <span class="str">'answerFlow'</span>,
+    inputSchema: z.<span class="fn">string</span>(),
+    outputSchema: z.<span class="fn">string</span>() },
+  <span class="kw">async</span> (prompt) => {
+    <span class="kw">const</span> { text } = <span class="kw">await</span> ai.<span class="fn">generate</span>({
+      model: <span class="hl">gemini15Flash</span>,
+      prompt,
+    });
+    <span class="kw">return</span> text;
+  }
+);</pre></div>
+  </div>
+
+  <!-- S6: Streaming Flow -->
+  <div class="slide" id="s6">
+    <div class="stitle">Step 4 — Stream Tokens</div>
+    <div class="ssub">Real-time output with streamFlow</div>
+    <div class="clabel">server + angular</div>
+    <div class="cblock"><pre><span class="cm">// Node: stream the flow</span>
+<span class="kw">const</span> { stream } =
+  <span class="kw">await</span> ai.<span class="fn">streamFlow</span>(answerFlow, prompt);
+
+<span class="kw">for await</span> (<span class="kw">const</span> chunk <span class="kw">of</span> stream) {
+  <span class="hl">res.write(chunk);</span>   <span class="cm">// SSE to Angular</span>
+}
+
+<span class="cm">// Angular: consume with EventSource</span>
+<span class="kw">new</span> <span class="cls">EventSource</span>(<span class="str">'/flow/answer?q=...'</span>)
+  .onmessage = e => <span class="hlp">reply.update(v => v + e.data)</span>;</pre></div>
+  </div>
+
+  <!-- S7: RAG with Embeddings -->
+  <div class="slide" id="s7">
+    <div class="stitle">Step 5 — RAG Flow</div>
+    <div class="ssub">Vertex embeddings + retrieval in Genkit</div>
+    <div class="clabel">flows/rag.ts</div>
+    <div class="cblock"><pre><span class="kw">import</span> { <span class="cls">textEmbedding004</span> } <span class="kw">from</span> <span class="str">'@genkit-ai/vertexai'</span>;
+
+<span class="kw">const</span> docs = <span class="kw">await</span> ai.<span class="fn">retrieve</span>({
+  retriever: myRetriever,
+  query: userQuestion,
+});
+
+<span class="kw">const</span> { text } = <span class="kw">await</span> ai.<span class="fn">generate</span>({
+  model: gemini15Flash,
+  prompt: userQuestion,
+  <span class="hlg">context: docs,</span>   <span class="cm">// grounded!</span>
+});</pre></div>
+  </div>
+
+  <!-- S8: Flash Summary -->
+  <div class="slide" id="s8">
+    <div class="sum-title">🔥 Genkit Stack</div>
+    <div class="sum-row"><div class="sum-dot"></div><div class="sum-text"><span>vertexAI()</span> plugin — zero manual auth</div></div>
+    <div class="sum-row"><div class="sum-dot"></div><div class="sum-text"><span>defineFlow()</span> — typed, testable AI fns</div></div>
+    <div class="sum-row"><div class="sum-dot"></div><div class="sum-text"><span>gemini15Flash</span> — fastest Gemini model</div></div>
+    <div class="sum-row"><div class="sum-dot"></div><div class="sum-text"><span>streamFlow()</span> — SSE to Angular signals</div></div>
+    <div class="sum-row"><div class="sum-dot"></div><div class="sum-text"><em>context: docs</em> — RAG in 3 lines</div></div>
+    <div class="sum-row"><div class="sum-dot"></div><div class="sum-text">Dev UI traces — <span>debug every call</span></div></div>
+  </div>
+
+  <!-- S9: CTA -->
+  <div class="slide" id="s9">
+    <div class="hook-icon">⚡</div>
+    <div class="cta-h">Build typed<br><span>AI flows</span><br>on Vertex →</div>
+    <div class="cta-sub">Full Genkit + Angular repo in bio.<br>Follow for Firebase AI shorts.</div>
+    <button class="cta-btn" onclick="event.stopPropagation();restart()">↺  Watch Again</button>
+  </div>
+
+  <div class="dots" id="dotrow"></div>
+  <div class="nav">
+    <button class="nav-btn" id="prevBtn" onclick="event.stopPropagation();go(cur-1)" disabled>← Prev</button>
+    <button class="nav-btn" id="nextBtn" onclick="event.stopPropagation();go(cur+1)">Next →</button>
+  </div>
+</div>
+
+<script>
+const TOTAL = 10;
+let cur = 0;
+const dotrow = document.getElementById('dotrow');
+const snum = document.getElementById('snum');
+const prevBtn = document.getElementById('prevBtn');
+const nextBtn = document.getElementById('nextBtn');
+for (let i = 0; i < TOTAL; i++) {
+  const d = document.createElement('div');
+  d.className = 'dot' + (i === 0 ? ' on' : '');
+  d.onclick = e => { e.stopPropagation(); go(i); };
+  dotrow.appendChild(d);
+}
+function go(n) {
+  if (n < 0 || n >= TOTAL) return;
+  const prev = document.getElementById('s' + cur);
+  if (prev) { prev.classList.remove('active'); prev.classList.add('exit'); setTimeout(() => prev && prev.classList.remove('exit'), 200); }
+  cur = n;
+  const next = document.getElementById('s' + cur);
+  if (next) next.classList.add('active');
+  [...dotrow.children].forEach((d, i) => d.classList.toggle('on', i === cur));
+  snum.textContent = String(cur + 1).padStart(2, '0') + ' / ' + String(TOTAL).padStart(2, '0');
+  prevBtn.disabled = cur === 0;
+  nextBtn.disabled = cur === TOTAL - 1;
+}
+document.getElementById('app').addEventListener('click', () => { if (cur < TOTAL - 1) go(cur + 1); });
+function restart() { go(0); }
+</script>

@@ -1,0 +1,381 @@
+
+<style>
+@import url('https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;700&display=swap');
+*{box-sizing:border-box;margin:0;padding:0}
+:root{--bg:#0f172a;--cyan:#22d3ee;--lcyan:#a5f3fc;--white:#fff;--surface:#1e293b;--border:#334155;--pink:#e879f9;--amber:#fb923c;--green:#34d399;--red:#f87171;--yellow:#facc15;--purple:#a78bfa}
+#app{background:var(--bg);border-radius:16px;width:100%;max-width:400px;margin:0 auto;aspect-ratio:9/16;position:relative;overflow:hidden;font-family:'JetBrains Mono',monospace;cursor:pointer;user-select:none}
+.slide{position:absolute;inset:0;display:flex;flex-direction:column;justify-content:center;align-items:center;padding:26px 22px 60px;opacity:0;transform:scale(1.08) translateY(10px);transition:opacity 0s,transform 0s;text-align:center;pointer-events:none}
+.slide.active{opacity:1;transform:scale(1) translateY(0);transition:opacity .2s ease,transform .28s cubic-bezier(.22,1,.36,1);pointer-events:all}
+.slide.exit{opacity:0;transform:scale(.91) translateY(-8px);transition:opacity .16s ease,transform .16s ease}
+.glow-bar{position:absolute;top:0;left:0;right:0;height:2px;background:linear-gradient(90deg,transparent,var(--cyan),transparent);opacity:.6}
+.slide-num{position:absolute;top:12px;right:14px;font-size:9px;color:#475569;letter-spacing:1px}
+.dots{position:absolute;bottom:38px;left:50%;transform:translateX(-50%);display:flex;gap:4px;z-index:10}
+.dot{width:5px;height:5px;border-radius:50%;background:#334155;transition:all .25s;cursor:pointer}
+.dot.on{background:var(--cyan);box-shadow:0 0 7px var(--cyan)}
+.nav{position:absolute;bottom:10px;left:0;right:0;display:flex;justify-content:space-between;padding:0 18px;z-index:10}
+.nav-btn{background:#1e293b;border:1px solid #334155;color:var(--cyan);font-family:'JetBrains Mono',monospace;font-size:11px;border-radius:7px;padding:7px 14px;cursor:pointer;transition:background .15s}
+.nav-btn:active{background:#334155}
+.nav-btn:disabled{opacity:.25;cursor:default}
+
+.hook-icon{font-size:42px;margin-bottom:8px}
+.hook-tag{font-size:9px;color:var(--cyan);letter-spacing:3px;text-transform:uppercase;opacity:.7;margin-bottom:8px}
+.hook-h{font-size:30px;font-weight:700;color:var(--white);line-height:1.08;margin-bottom:12px}
+.hook-h span{color:var(--cyan)}
+.hook-h em{color:var(--green);font-style:normal}
+.hook-sub{font-size:11px;color:var(--lcyan);line-height:1.6}
+
+.stitle{font-size:14px;font-weight:700;color:var(--white);align-self:flex-start;margin-bottom:3px}
+.ssub{font-size:10px;color:var(--lcyan);align-self:flex-start;margin-bottom:10px;line-height:1.5}
+.clabel{font-size:8px;letter-spacing:2px;color:var(--cyan);text-transform:uppercase;align-self:flex-start;margin-bottom:5px}
+
+.cblock{background:var(--surface);border:1px solid var(--border);border-radius:10px;padding:12px 14px;width:100%;text-align:left}
+.cblock pre{font-family:'JetBrains Mono',monospace;font-size:10px;line-height:1.75;color:#e2e8f0;white-space:pre-wrap;word-break:break-word}
+.hl {background:#22d3ee18;color:var(--cyan);border-radius:3px;padding:1px 4px;box-shadow:0 0 10px #22d3ee55}
+.hlg{background:#34d39918;color:var(--green);border-radius:3px;padding:1px 4px;box-shadow:0 0 8px #34d39944}
+.hlp{background:#a78bfa18;color:var(--purple);border-radius:3px;padding:1px 4px;box-shadow:0 0 8px #a78bfa44}
+.hly{background:#facc1518;color:var(--yellow);border-radius:3px;padding:1px 4px;box-shadow:0 0 8px #facc1544}
+.hlo{background:#fb923c18;color:var(--amber);border-radius:3px;padding:1px 4px;box-shadow:0 0 8px #fb923c44}
+.hlr{background:#f8717118;color:var(--red);border-radius:3px;padding:1px 4px;box-shadow:0 0 8px #f8717144}
+.kw{color:#f472b6}.fn{color:#22d3ee}.str{color:#a5f3fc}.cm{color:#64748b}.num{color:#fb923c}.cls{color:#34d399}.dec{color:#e879f9}
+
+.diagram{background:var(--surface);border:1px solid var(--border);border-radius:10px;padding:12px;width:100%}
+.flow-row{display:flex;align-items:center;justify-content:center;gap:5px;margin-bottom:6px;flex-wrap:wrap}
+.flow-row:last-child{margin-bottom:0}
+.fbox{background:var(--bg);border:1px solid var(--border);border-radius:7px;padding:5px 9px;font-size:9px;color:var(--white);white-space:nowrap;text-align:center;line-height:1.4}
+.fbox.hi{background:#164e63;border-color:var(--cyan);color:var(--cyan);box-shadow:0 0 8px #22d3ee20}
+.fbox.gn{background:#0d2b1e;border-color:var(--green);color:var(--green)}
+.fbox.pu{background:#1e1530;border-color:#a78bfa66;color:var(--purple)}
+.fbox.yl{background:#1a1a08;border-color:#facc1566;color:var(--yellow)}
+.fbox.or{background:#1a1008;border-color:#fb923c66;color:var(--amber)}
+.fbox.pk{background:#2d1b3d;border-color:#e879f966;color:var(--pink)}
+.arr{color:var(--cyan);font-size:12px;opacity:.7}
+
+.compare{display:flex;gap:8px;width:100%}
+.ccard{flex:1;background:var(--surface);border:1px solid var(--border);border-radius:10px;padding:10px;text-align:left}
+.ccard.a{border-color:#f8717133}
+.ccard.b{border-color:#22d3ee44;box-shadow:0 0 10px #22d3ee10}
+.ccard-icon{font-size:18px;margin-bottom:5px}
+.ccard-lbl{font-size:8px;letter-spacing:1.5px;text-transform:uppercase;margin-bottom:6px;opacity:.6;color:var(--white)}
+.ccard-item{font-size:9px;color:var(--lcyan);margin-bottom:4px;line-height:1.4}
+
+.sum-title{font-size:18px;font-weight:700;color:var(--cyan);margin-bottom:12px}
+.sum-row{display:flex;align-items:flex-start;gap:8px;margin-bottom:8px;text-align:left;width:100%}
+.sum-dot{width:6px;height:6px;background:var(--cyan);border-radius:50%;margin-top:4px;flex-shrink:0;box-shadow:0 0 7px var(--cyan)}
+.sum-text{font-size:11px;color:var(--white);line-height:1.5}
+.sum-text span{color:var(--cyan)}
+.sum-text em{color:var(--green);font-style:normal}
+
+.cta-h{font-size:22px;font-weight:700;color:var(--white);line-height:1.15;margin-bottom:10px}
+.cta-h span{color:var(--cyan)}
+.cta-sub{font-size:11px;color:var(--lcyan);margin-bottom:18px;line-height:1.6}
+.cta-btn{background:var(--cyan);color:var(--bg);font-family:'JetBrains Mono',monospace;font-size:11px;font-weight:700;border:none;border-radius:8px;padding:10px 22px;cursor:pointer}
+
+.loop-wrap{width:100%;display:flex;flex-direction:column;gap:6px}
+.loop-step{display:flex;align-items:center;gap:8px;background:var(--surface);border-radius:8px;padding:8px 10px;border-left:3px solid}
+.loop-step.think{border-color:var(--cyan)}
+.loop-step.act{border-color:var(--green)}
+.loop-step.obs{border-color:var(--purple)}
+.loop-step.done{border-color:var(--yellow)}
+.loop-icon{font-size:14px;flex-shrink:0}
+.loop-label{font-size:9px;font-weight:700;margin-bottom:2px}
+.loop-step.think .loop-label{color:var(--cyan)}
+.loop-step.act .loop-label{color:var(--green)}
+.loop-step.obs .loop-label{color:var(--purple)}
+.loop-step.done .loop-label{color:var(--yellow)}
+.loop-desc{font-size:9px;color:#94a3b8;line-height:1.4}
+</style>
+
+<div id="app">
+  <div class="glow-bar"></div>
+  <div class="slide-num" id="snum">01 / 13</div>
+
+  <!-- S0: Hook -->
+  <div class="slide active" id="s0">
+    <div class="hook-icon">🤖</div>
+    <div class="hook-tag">60-second dev short</div>
+    <div class="hook-h">Build your<br><span>first AI</span><br><em>Agent</em></div>
+    <div class="hook-sub">Not just chat — an agent that<br>thinks, acts, and loops until done.</div>
+  </div>
+
+  <!-- S1: LLM vs Agent -->
+  <div class="slide" id="s1">
+    <div class="stitle">LLM vs Agent</div>
+    <div class="ssub">This is the key difference</div>
+    <div class="compare">
+      <div class="ccard a">
+        <div class="ccard-icon">💬</div>
+        <div class="ccard-lbl">Plain LLM</div>
+        <div class="ccard-item">One prompt → one reply</div>
+        <div class="ccard-item">No memory</div>
+        <div class="ccard-item">No tools</div>
+        <div class="ccard-item">No decisions</div>
+      </div>
+      <div class="ccard b">
+        <div class="ccard-icon">🤖</div>
+        <div class="ccard-lbl">Agent</div>
+        <div class="ccard-item" style="color:var(--cyan)">Loops until complete</div>
+        <div class="ccard-item" style="color:var(--cyan)">Has memory/history</div>
+        <div class="ccard-item" style="color:var(--cyan)">Calls real tools</div>
+        <div class="ccard-item" style="color:var(--cyan)">Makes decisions</div>
+      </div>
+    </div>
+  </div>
+
+  <!-- S2: The Agent Loop -->
+  <div class="slide" id="s2">
+    <div class="stitle">The Agent Loop</div>
+    <div class="ssub">Think → Act → Observe → Repeat</div>
+    <div class="loop-wrap">
+      <div class="loop-step think">
+        <div class="loop-icon">🧠</div>
+        <div>
+          <div class="loop-label">THINK</div>
+          <div class="loop-desc">LLM reasons about the goal and picks next action</div>
+        </div>
+      </div>
+      <div class="loop-step act">
+        <div class="loop-icon">⚡</div>
+        <div>
+          <div class="loop-label">ACT</div>
+          <div class="loop-desc">Calls a tool — search, write file, hit API</div>
+        </div>
+      </div>
+      <div class="loop-step obs">
+        <div class="loop-icon">👁️</div>
+        <div>
+          <div class="loop-label">OBSERVE</div>
+          <div class="loop-desc">Reads tool result, updates context</div>
+        </div>
+      </div>
+      <div class="loop-step done">
+        <div class="loop-icon">✅</div>
+        <div>
+          <div class="loop-label">DONE?</div>
+          <div class="loop-desc">Goal reached → return. Else → loop again</div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- S3: Install -->
+  <div class="slide" id="s3">
+    <div class="stitle">Step 1 — Setup</div>
+    <div class="ssub">Genkit is the best agent framework for Node</div>
+    <div class="clabel">terminal</div>
+    <div class="cblock"><pre>npm install genkit
+npm install @genkit-ai/googleai
+
+<span class="cm"># .env</span>
+GEMINI_API_KEY=AIza...
+
+<span class="cm"># dev UI — see every agent step!</span>
+<span class="hl">npx genkit start</span>
+
+<span class="cm"># open: localhost:4000</span>
+<span class="cm"># trace every tool call live 🔥</span></pre></div>
+  </div>
+
+  <!-- S4: Define Tools -->
+  <div class="slide" id="s4">
+    <div class="stitle">Step 2 — Define Tools</div>
+    <div class="ssub">Tools are what the agent can DO</div>
+    <div class="clabel">tools.ts</div>
+    <div class="cblock"><pre><span class="kw">const</span> searchWeb = ai.<span class="fn">defineTool</span>(
+  {
+    name: <span class="str">'searchWeb'</span>,
+    description: <span class="str">'Search for info online'</span>,
+    inputSchema:  z.<span class="fn">object</span>({
+      query: z.<span class="fn">string</span>() }),
+    outputSchema: z.<span class="fn">string</span>(),
+  },
+  <span class="kw">async</span> ({ query }) => {
+    <span class="hl">return await webSearch(query);</span>
+  }
+);</pre></div>
+  </div>
+
+  <!-- S5: More Tools -->
+  <div class="slide" id="s5">
+    <div class="stitle">Step 3 — More Tools</div>
+    <div class="ssub">Give your agent real superpowers</div>
+    <div class="clabel">tools.ts (continued)</div>
+    <div class="cblock"><pre><span class="cm">// tool: read a file</span>
+<span class="kw">const</span> readFile = ai.<span class="fn">defineTool</span>(
+  { name: <span class="str">'readFile'</span>,
+    description: <span class="str">'Read a local file'</span>,
+    inputSchema: z.<span class="fn">object</span>({ path: z.<span class="fn">string</span>() }),
+    outputSchema: z.<span class="fn">string</span>() },
+  <span class="kw">async</span> ({ path }) =>
+    <span class="hlg">fs.readFileSync(path, 'utf-8')</span>
+);
+
+<span class="cm">// tool: save to DB</span>
+<span class="kw">const</span> saveRecord = ai.<span class="fn">defineTool</span>(
+  { name: <span class="str">'saveRecord'</span>, <span class="cm">/* ... */</span> },
+  <span class="kw">async</span> (data) => <span class="hlg">await db.save(data)</span>
+);</pre></div>
+  </div>
+
+  <!-- S6: Build the Agent -->
+  <div class="slide" id="s6">
+    <div class="stitle">Step 4 — The Agent</div>
+    <div class="ssub">Wire tools into a looping flow</div>
+    <div class="clabel">agent.ts</div>
+    <div class="cblock"><pre><span class="kw">export const</span> researchAgent =
+  ai.<span class="fn">defineFlow</span>(
+    { name: <span class="str">'researchAgent'</span>,
+      inputSchema: z.<span class="fn">string</span>(),
+      outputSchema: z.<span class="fn">string</span>() },
+    <span class="kw">async</span> (goal) => {
+      <span class="kw">const</span> { text } = <span class="kw">await</span> ai.<span class="fn">generate</span>({
+        model: gemini20Flash,
+        <span class="hl">tools: [searchWeb, readFile, saveRecord],</span>
+        prompt: goal,
+        <span class="hl">maxTurns: 10,</span> <span class="cm">// loop limit</span>
+      });
+      <span class="kw">return</span> text;
+    });</pre></div>
+  </div>
+
+  <!-- S7: Memory / History -->
+  <div class="slide" id="s7">
+    <div class="stitle">Step 5 — Memory</div>
+    <div class="ssub">Give the agent conversation history</div>
+    <div class="clabel">agent-with-memory.ts</div>
+    <div class="cblock"><pre><span class="kw">const</span> history: <span class="cls">MessageData</span>[] = [];
+
+<span class="kw">async function</span> <span class="fn">chat</span>(userMsg: <span class="cls">string</span>) {
+  history.<span class="fn">push</span>({ role: <span class="str">'user'</span>,
+    content: [{ text: userMsg }] });
+
+  <span class="kw">const</span> { text, messages } =
+    <span class="kw">await</span> ai.<span class="fn">generate</span>({
+      model: gemini20Flash,
+      tools: [searchWeb, saveRecord],
+      <span class="hlp">messages: history,</span>
+    });
+
+  history.<span class="fn">push</span>(...messages);
+  <span class="kw">return</span> text;
+}</pre></div>
+  </div>
+
+  <!-- S8: System Prompt -->
+  <div class="slide" id="s8">
+    <div class="stitle">Step 6 — System Prompt</div>
+    <div class="ssub">Give your agent a persona + rules</div>
+    <div class="clabel">agent.ts</div>
+    <div class="cblock"><pre><span class="kw">const</span> { text } = <span class="kw">await</span> ai.<span class="fn">generate</span>({
+  model: gemini20Flash,
+  tools: [searchWeb, saveRecord],
+  messages: history,
+  <span class="hly">system: `You are a research agent.
+    Rules:
+    - Always cite sources
+    - Search before answering
+    - Save findings to DB
+    - Ask if goal is unclear`</span>,
+  prompt: goal,
+});</pre></div>
+  </div>
+
+  <!-- S9: Full Architecture -->
+  <div class="slide" id="s9">
+    <div class="stitle">Agent Architecture</div>
+    <div class="ssub">Everything connected</div>
+    <div class="diagram">
+      <div class="flow-row"><div class="fbox pu">User Goal (string input)</div></div>
+      <div class="flow-row"><div class="arr">↓</div></div>
+      <div class="flow-row"><div class="fbox hi">Genkit Flow (researchAgent)</div></div>
+      <div class="flow-row"><div class="arr">↓ generate() loop ↓</div></div>
+      <div class="flow-row"><div class="fbox hi">Gemini — thinks + picks tool</div></div>
+      <div class="flow-row">
+        <div class="arr" style="transform:rotate(20deg)">↙</div>
+        <div class="arr">↓</div>
+        <div class="arr" style="transform:rotate(-20deg)">↘</div>
+      </div>
+      <div class="flow-row" style="gap:6px">
+        <div class="fbox gn" style="font-size:8px">searchWeb</div>
+        <div class="fbox gn" style="font-size:8px">readFile</div>
+        <div class="fbox gn" style="font-size:8px">saveRecord</div>
+      </div>
+      <div class="flow-row"><div class="arr">↑ results feed back ↑</div></div>
+      <div class="flow-row"><div class="fbox yl">done? → return final answer</div></div>
+    </div>
+  </div>
+
+  <!-- S10: Angular Wiring -->
+  <div class="slide" id="s10">
+    <div class="stitle">Wire Agent to Angular</div>
+    <div class="ssub">Stream agent steps live into your UI</div>
+    <div class="clabel">agent.component.ts</div>
+    <div class="cblock"><pre><span class="kw">export class</span> <span class="cls">AgentComponent</span> {
+  ai      = <span class="fn">inject</span>(<span class="cls">AgentService</span>);
+  steps   = <span class="fn">signal</span>&lt;<span class="cls">string</span>[]&gt;([]);
+  answer  = <span class="fn">signal</span>(<span class="str">''</span>);
+
+  <span class="fn">run</span>(goal: <span class="cls">string</span>) {
+    <span class="fn">this</span>.ai.<span class="fn">stream</span>(goal).<span class="fn">subscribe</span>(e => {
+      <span class="kw">if</span> (e.type === <span class="str">'tool'</span>)
+        <span class="hl">this.steps.update(s=>[...s, e.name]);</span>
+      <span class="kw">if</span> (e.type === <span class="str">'done'</span>)
+        <span class="hlg">this.answer.set(e.text);</span>
+    });
+  }
+}</pre></div>
+  </div>
+
+  <!-- S11: Flash Summary -->
+  <div class="slide" id="s11">
+    <div class="sum-title">🤖 Agent Cheatsheet</div>
+    <div class="sum-row"><div class="sum-dot"></div><div class="sum-text"><span>defineTool()</span> — give agent real actions</div></div>
+    <div class="sum-row"><div class="sum-dot"></div><div class="sum-text"><span>tools: [...]</span> — pass to generate()</div></div>
+    <div class="sum-row"><div class="sum-dot"></div><div class="sum-text"><span>maxTurns: 10</span> — cap the loop safely</div></div>
+    <div class="sum-row"><div class="sum-dot"></div><div class="sum-text"><span>messages: history</span> — add memory</div></div>
+    <div class="sum-row"><div class="sum-dot"></div><div class="sum-text"><span>system:</span> — persona + rules prompt</div></div>
+    <div class="sum-row"><div class="sum-dot"></div><div class="sum-text"><em>npx genkit start</em> — trace every step</div></div>
+  </div>
+
+  <!-- S12: CTA -->
+  <div class="slide" id="s12">
+    <div class="hook-icon">🚀</div>
+    <div class="cta-h">Ship your<br>first <span>AI agent</span><br>this weekend</div>
+    <div class="cta-sub">Full agent repo + tool templates in bio.<br>Follow for Genkit agentic AI shorts.</div>
+    <button class="cta-btn" onclick="event.stopPropagation();restart()">↺  Watch Again</button>
+  </div>
+
+  <div class="dots" id="dotrow"></div>
+  <div class="nav">
+    <button class="nav-btn" id="prevBtn" onclick="event.stopPropagation();go(cur-1)" disabled>← Prev</button>
+    <button class="nav-btn" id="nextBtn" onclick="event.stopPropagation();go(cur+1)">Next →</button>
+  </div>
+</div>
+
+<script>
+const TOTAL = 13;
+let cur = 0;
+const dotrow = document.getElementById('dotrow');
+const snum = document.getElementById('snum');
+const prevBtn = document.getElementById('prevBtn');
+const nextBtn = document.getElementById('nextBtn');
+for (let i = 0; i < TOTAL; i++) {
+  const d = document.createElement('div');
+  d.className = 'dot' + (i === 0 ? ' on' : '');
+  d.onclick = e => { e.stopPropagation(); go(i); };
+  dotrow.appendChild(d);
+}
+function go(n) {
+  if (n < 0 || n >= TOTAL) return;
+  const prev = document.getElementById('s' + cur);
+  if (prev) { prev.classList.remove('active'); prev.classList.add('exit'); setTimeout(() => prev && prev.classList.remove('exit'), 200); }
+  cur = n;
+  const next = document.getElementById('s' + cur);
+  if (next) next.classList.add('active');
+  [...dotrow.children].forEach((d, i) => d.classList.toggle('on', i === cur));
+  snum.textContent = String(cur + 1).padStart(2, '0') + ' / ' + String(TOTAL).padStart(2, '0');
+  prevBtn.disabled = cur === 0;
+  nextBtn.disabled = cur === TOTAL - 1;
+}
+document.getElementById('app').addEventListener('click', () => { if (cur < TOTAL - 1) go(cur + 1); });
+function restart() { go(0); }
+</script>

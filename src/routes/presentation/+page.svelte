@@ -1,6 +1,6 @@
 <script lang="ts">
 	import { Presentation, Slide, Code, Transition, Action } from '@animotion/core'
-	import { snippets } from '$lib/mockdata/snippet'
+	import { footer, snippets } from '$lib/mockdata/snippet'
 
 
 </script>
@@ -35,10 +35,10 @@
 
 <Slide class="h-full place-content-center place-items-center">
 
-<p class="text-7xl font-bold">Angular Cheat Sheet</p>
+<p class="text-7xl font-bold">{footer.title}</p>
 
 <p class="text-3xl mt-10 text-cyan-300">
-Follow for more Angular tips 🚀
+{footer.text}
 </p>
 
 </Slide>

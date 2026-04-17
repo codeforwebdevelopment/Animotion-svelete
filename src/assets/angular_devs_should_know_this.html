@@ -1,0 +1,317 @@
+
+<style>
+@import url('https://fonts.googleapis.com/css2?family=JetBrains+Mono:ital,wght@0,400;0,700;1,400&family=Bebas+Neue&display=swap');
+*{box-sizing:border-box;margin:0;padding:0}
+.stage{display:flex;justify-content:center;padding:16px 0 28px}
+.phone{width:340px;height:645px;background:#0f172a;border-radius:30px;overflow:hidden;position:relative;border:2px solid #1e293b;font-family:'JetBrains Mono',monospace;}
+.slide{position:absolute;inset:0;display:flex;flex-direction:column;justify-content:center;align-items:center;padding:30px 22px 56px;opacity:0;pointer-events:none;}
+.slide.visible{opacity:1;pointer-events:all;}
+@keyframes eIn{0%{opacity:0;transform:scale(.83) translateY(32px);}62%{transform:scale(1.04);}100%{opacity:1;transform:scale(1) translateY(0);}}
+@keyframes eOut{0%{opacity:1;transform:scale(1);}100%{opacity:0;transform:scale(1.1) translateY(-20px);}}
+.slide.ein{animation:eIn .47s cubic-bezier(.22,1,.36,1) forwards;}
+.slide.eout{animation:eOut .25s ease forwards;}
+@keyframes zp{0%{opacity:0;transform:scale(.5);}55%{transform:scale(1.12);}80%{transform:scale(.96);}100%{opacity:1;transform:scale(1);}}
+.zoom{animation:zp .72s cubic-bezier(.22,1,.36,1) both;}
+@keyframes fadeUp{from{opacity:0;transform:translateY(14px);}to{opacity:1;transform:translateY(0);}}
+.fup{opacity:0;animation:fadeUp .4s ease forwards;}
+.fup:nth-child(1){animation-delay:.1s}.fup:nth-child(2){animation-delay:.22s}.fup:nth-child(3){animation-delay:.34s}.fup:nth-child(4){animation-delay:.46s}.fup:nth-child(5){animation-delay:.58s}
+
+.tag{font-size:9px;letter-spacing:.25em;text-transform:uppercase;color:#22d3ee;margin-bottom:9px;align-self:flex-start;}
+.hero{font-family:'Bebas Neue',sans-serif;font-size:3.2rem;line-height:1;letter-spacing:.03em;color:#f8fafc;text-align:center;margin-bottom:8px;}
+.r{color:#f87171;}.c{color:#22d3ee;}.g{color:#34d399;}.y{color:#fbbf24;}.p{color:#a78bfa;}
+.sub{font-size:10px;color:#a5f3fc;text-align:center;line-height:1.65;}
+
+.cb{width:100%;background:#0a1628;border:1px solid #1e3a5f;border-radius:11px;padding:12px 14px;font-size:9.3px;line-height:1.85;color:#64748b;position:relative;text-align:left;}
+.fi{position:absolute;top:8px;right:11px;font-size:7px;letter-spacing:.12em;color:#334155;}
+.ln{display:block;}
+.fl{color:#1e3a5f;margin-right:7px;user-select:none;}
+.kw{color:#a78bfa;}.cl{color:#38bdf8;}.fn{color:#fbbf24;}.str{color:#34d399;}.cm{color:#475569;font-style:italic;}.dc{color:#22d3ee;}
+.hr{display:block;margin:0 -14px;padding:0 12px;border-left:2px solid #f87171;background:#f8717114;color:#fca5a5;}
+.hc{display:block;margin:0 -14px;padding:0 12px;border-left:2px solid #22d3ee;background:#22d3ee14;color:#22d3ee;animation:nc 1.3s ease-in-out infinite alternate;}
+.hg{display:block;margin:0 -14px;padding:0 12px;border-left:2px solid #34d399;background:#34d39914;color:#6ee7b7;animation:ng 1.3s ease-in-out infinite alternate;}
+.hp{display:block;margin:0 -14px;padding:0 12px;border-left:2px solid #a78bfa;background:#a78bfa14;color:#c4b5fd;animation:np 1.3s ease-in-out infinite alternate;}
+.hy{display:block;margin:0 -14px;padding:0 12px;border-left:2px solid #fbbf24;background:#fbbf2414;color:#fde68a;animation:ny 1.3s ease-in-out infinite alternate;}
+@keyframes nc{from{background:#22d3ee10;color:#a5f3fc;}to{background:#22d3ee30;color:#fff;}}
+@keyframes ng{from{background:#34d39910;color:#6ee7b7;}to{background:#34d39928;color:#fff;}}
+@keyframes np{from{background:#a78bfa10;color:#c4b5fd;}to{background:#a78bfa28;color:#fff;}}
+@keyframes ny{from{background:#fbbf2410;color:#fde68a;}to{background:#fbbf2428;color:#fff;}}
+
+.nx{width:100%;border-radius:7px;padding:7px 11px;font-size:8.8px;line-height:1.5;margin-top:7px;}
+.nx.bad{background:#450a0a;border:1px solid #991b1b;color:#f87171;}
+.nx.ok{background:#022c22;border:1px solid #065f46;color:#34d399;}
+.nx.info{background:#0c1a3a;border:1px solid #1e3a8a;color:#93c5fd;}
+.nx.tip{background:#1a0e38;border:1px solid #4c1d95;color:#c4b5fd;}
+
+.tip-card{width:100%;background:#0a1628;border:1px solid #1e3a5f;border-radius:10px;padding:10px 13px;margin-bottom:7px;}
+.tip-head{display:flex;align-items:center;gap:8px;margin-bottom:5px;}
+.tip-num{font-family:'Bebas Neue',sans-serif;font-size:1.3rem;color:#22d3ee;line-height:1;width:22px;}
+.tip-title{font-size:10px;color:#f8fafc;font-weight:700;}
+.tip-body{font-size:8.5px;color:#64748b;line-height:1.5;}
+.tip-body span{color:#a5f3fc;}
+
+.flow{width:100%;display:flex;flex-direction:column;gap:6px;margin-top:6px;}
+.fs{display:flex;align-items:flex-start;gap:8px;}
+.fd{width:7px;height:7px;border-radius:50%;flex-shrink:0;margin-top:3px;}
+.ft{font-size:9.3px;color:#a5f3fc;line-height:1.4;}
+
+.sg{display:grid;grid-template-columns:1fr 1fr;gap:7px;width:100%;margin-top:7px;}
+.sc{background:#0a1628;border:1px solid #1e3a5f;border-radius:8px;padding:10px;text-align:center;}
+.sn{font-family:'Bebas Neue',sans-serif;font-size:2rem;letter-spacing:.04em;display:block;}
+.sl{font-size:7.5px;letter-spacing:.08em;color:#475569;display:block;margin-top:2px;line-height:1.3;}
+
+.ctab{margin-top:16px;background:#22d3ee;border:none;border-radius:7px;padding:11px 24px;font-family:'Bebas Neue',sans-serif;font-size:1rem;letter-spacing:.1em;color:#0f172a;cursor:pointer;transition:transform .15s;}
+.ctab:active{transform:scale(.95);}
+.ctab:hover{transform:scale(1.03);}
+
+.pbar{position:absolute;top:0;left:0;height:2px;background:#22d3ee;z-index:30;transition:width .35s ease;}
+.dots{position:absolute;right:10px;top:50%;transform:translateY(-50%);display:flex;flex-direction:column;gap:5px;z-index:30;}
+.dot{width:3px;height:3px;border-radius:2px;background:#1e293b;cursor:pointer;transition:height .3s,background .3s;}
+.dot.on{height:17px;background:#22d3ee;}
+.nav{position:absolute;bottom:13px;left:50%;transform:translateX(-50%);display:flex;gap:8px;z-index:30;}
+.nb{width:30px;height:30px;border-radius:50%;border:1px solid #1e3a5f;background:#0a1628;color:#475569;font-size:13px;cursor:pointer;display:flex;align-items:center;justify-content:center;transition:border-color .2s,color .2s;}
+.nb:hover{border-color:#22d3ee;color:#22d3ee;}
+.tf-wrap{position:absolute;bottom:0;left:0;width:100%;height:2px;background:#1e293b;z-index:30;}
+.tf{height:100%;background:#22d3ee;}
+
+#s0{background:radial-gradient(ellipse 70% 50% at 50% 35%,#0c2038 0%,#0f172a 70%);}
+#s9{background:radial-gradient(ellipse 70% 50% at 50% 35%,#0c1e10 0%,#0f172a 70%);}
+.cnt{position:absolute;top:18px;left:20px;font-size:8px;color:#334155;letter-spacing:.15em;}
+</style>
+
+<div class="stage">
+<div class="phone" id="ph">
+<div class="pbar" id="pb"></div>
+
+<!-- S0 HOOK -->
+<div class="slide visible" id="s0">
+  <div class="tag">Angular · must-know tips</div>
+  <div class="hero zoom" style="font-size:3.3rem;margin-bottom:12px;">
+    Angular devs<br>should know<br><span class="c">this</span>
+  </div>
+  <div class="sub">hidden features most devs<br>never use · but should</div>
+  <div style="font-size:9px;color:#334155;margin-top:12px;">// 8 tips · swipe up ↑</div>
+</div>
+
+<!-- S1: takeUntilDestroyed -->
+<div class="slide" id="s1">
+  <div class="cnt">tip 1 · rxjs + lifecycle</div>
+  <div class="tag" style="color:#a78bfa">tip 1 of 8</div>
+  <div class="hero" style="font-size:1.9rem;text-align:left;align-self:flex-start;margin-bottom:8px;"><span class="p">takeUntil</span><br>Destroyed()</div>
+  <div class="cb">
+    <span class="fi">component.ts</span>
+    <span class="hr ln"><span class="fl">1</span><span class="cm">// ❌ manual Subject teardown</span></span>
+    <span class="hr ln"><span class="fl">2</span><span class="kw">private</span> d$ = <span class="kw">new</span> <span class="cl">Subject</span>()</span>
+    <span class="hr ln"><span class="fl">3</span>obs$.pipe(<span class="fn">takeUntil</span>(<span class="kw">this</span>.d$)).subscribe()</span>
+    <span class="hr ln"><span class="fl">4</span><span class="fn">ngOnDestroy</span>() { <span class="kw">this</span>.d$.<span class="fn">next</span>() }</span>
+    <span class="ln"><span class="fl">5</span>&nbsp;</span>
+    <span class="hp ln"><span class="fl">6</span><span class="cm">// ✓ one liner — auto-destroys</span></span>
+    <span class="hp ln"><span class="fl">7</span><span class="kw">readonly</span> #d = <span class="fn">takeUntilDestroyed</span>()</span>
+    <span class="hp ln"><span class="fl">8</span>obs$.pipe(<span class="kw">this</span>.#d).<span class="fn">subscribe</span>()</span>
+  </div>
+  <div class="nx tip">No ngOnDestroy · no Subject · auto-cleaned on destroy</div>
+</div>
+
+<!-- S2: linkedSignal -->
+<div class="slide" id="s2">
+  <div class="cnt">tip 2 · signals</div>
+  <div class="tag" style="color:#22d3ee">tip 2 of 8</div>
+  <div class="hero" style="font-size:1.9rem;text-align:left;align-self:flex-start;margin-bottom:8px;"><span class="c">linkedSignal</span><br>() magic</div>
+  <div class="cb">
+    <span class="fi">component.ts</span>
+    <span class="ln"><span class="fl">1</span><span class="kw">readonly</span> items = <span class="fn">httpResource</span>(<span class="str">'/api'</span>)</span>
+    <span class="ln"><span class="fl">2</span>&nbsp;</span>
+    <span class="hr ln"><span class="fl">3</span><span class="cm">// ❌ manual sync on every change</span></span>
+    <span class="hr ln"><span class="fl">4</span>selected = <span class="fn">signal</span>(<span class="kw">null</span>)</span>
+    <span class="hr ln"><span class="fl">5</span><span class="fn">effect</span>(() =&gt; <span class="kw">this</span>.<span class="fn">selected</span>.<span class="fn">set</span>(<span class="kw">null</span>))</span>
+    <span class="ln"><span class="fl">6</span>&nbsp;</span>
+    <span class="hc ln"><span class="fl">7</span><span class="cm">// ✓ resets when source changes</span></span>
+    <span class="hc ln"><span class="fl">8</span>selected = <span class="fn">linkedSignal</span>({</span>
+    <span class="hc ln"><span class="fl">9</span>  source: <span class="kw">this</span>.items.value,</span>
+    <span class="hc ln"><span class="fl">10</span>  computation: () =&gt; <span class="kw">null</span></span>
+    <span class="hc ln"><span class="fl">11</span>})</span>
+  </div>
+  <div class="nx ok">linkedSignal resets derived state when source changes</div>
+</div>
+
+<!-- S3: afterNextRender -->
+<div class="slide" id="s3">
+  <div class="cnt">tip 3 · lifecycle</div>
+  <div class="tag" style="color:#34d399">tip 3 of 8</div>
+  <div class="hero" style="font-size:1.9rem;text-align:left;align-self:flex-start;margin-bottom:8px;"><span class="g">afterNextRender</span><br>not ngAfterViewInit</div>
+  <div class="cb">
+    <span class="fi">component.ts</span>
+    <span class="hr ln"><span class="fl">1</span><span class="cm">// ❌ runs on SSR → crashes</span></span>
+    <span class="hr ln"><span class="fl">2</span><span class="fn">ngAfterViewInit</span>() {</span>
+    <span class="hr ln"><span class="fl">3</span>  <span class="fn">initChart</span>(<span class="kw">this</span>.canvas.nativeElement)</span>
+    <span class="hr ln"><span class="fl">4</span>}</span>
+    <span class="ln"><span class="fl">5</span>&nbsp;</span>
+    <span class="hg ln"><span class="fl">6</span><span class="cm">// ✓ browser-only, SSR-safe</span></span>
+    <span class="hg ln"><span class="fl">7</span><span class="kw">constructor</span>() {</span>
+    <span class="hg ln"><span class="fl">8</span>  <span class="fn">afterNextRender</span>(() =&gt; {</span>
+    <span class="hg ln"><span class="fl">9</span>    <span class="fn">initChart</span>(<span class="kw">this</span>.canvas.nativeElement)</span>
+    <span class="hg ln"><span class="fl">10</span>  })</span>
+    <span class="hg ln"><span class="fl">11</span>}</span>
+  </div>
+  <div class="nx ok">afterNextRender is browser-only · SSR-safe · no isPlatformBrowser</div>
+</div>
+
+<!-- S4: input() transform -->
+<div class="slide" id="s4">
+  <div class="cnt">tip 4 · inputs</div>
+  <div class="tag" style="color:#fbbf24">tip 4 of 8</div>
+  <div class="hero" style="font-size:1.9rem;text-align:left;align-self:flex-start;margin-bottom:8px;"><span class="y">input()</span><br>transform</div>
+  <div class="cb">
+    <span class="fi">component.ts</span>
+    <span class="hr ln"><span class="fl">1</span><span class="cm">// ❌ manual coercion in ngOnInit</span></span>
+    <span class="hr ln"><span class="fl">2</span><span class="kw">@Input</span>() set disabled(v: <span class="kw">string</span>) {</span>
+    <span class="hr ln"><span class="fl">3</span>  <span class="kw">this</span>._disabled = v !== <span class="str">'false'</span></span>
+    <span class="hr ln"><span class="fl">4</span>}</span>
+    <span class="ln"><span class="fl">5</span>&nbsp;</span>
+    <span class="hy ln"><span class="fl">6</span><span class="cm">// ✓ built-in transform</span></span>
+    <span class="hy ln"><span class="fl">7</span>disabled = <span class="fn">input</span>(<span class="kw">false</span>, {</span>
+    <span class="hy ln"><span class="fl">8</span>  transform: <span class="fn">booleanAttribute</span></span>
+    <span class="hy ln"><span class="fl">9</span>})</span>
+  </div>
+  <div class="nx tip">booleanAttribute · numberAttribute · custom transform — all built-in</div>
+</div>
+
+<!-- S5: output() and outputFromObservable -->
+<div class="slide" id="s5">
+  <div class="cnt">tip 5 · outputs</div>
+  <div class="tag" style="color:#22d3ee">tip 5 of 8</div>
+  <div class="hero" style="font-size:1.9rem;text-align:left;align-self:flex-start;margin-bottom:8px;"><span class="c">output()</span><br>modern events</div>
+  <div class="cb">
+    <span class="fi">component.ts</span>
+    <span class="hr ln"><span class="fl">1</span><span class="cm">// ❌ EventEmitter boilerplate</span></span>
+    <span class="hr ln"><span class="fl">2</span><span class="kw">@Output</span>() clicked =</span>
+    <span class="hr ln"><span class="fl">3</span>  <span class="kw">new</span> <span class="cl">EventEmitter</span>&lt;<span class="kw">string</span>&gt;()</span>
+    <span class="hr ln"><span class="fl">4</span><span class="kw">this</span>.clicked.<span class="fn">emit</span>(<span class="str">'value'</span>)</span>
+    <span class="ln"><span class="fl">5</span>&nbsp;</span>
+    <span class="hc ln"><span class="fl">6</span><span class="cm">// ✓ output() function API</span></span>
+    <span class="hc ln"><span class="fl">7</span>clicked = <span class="fn">output</span>&lt;<span class="kw">string</span>&gt;()</span>
+    <span class="hc ln"><span class="fl">8</span><span class="kw">this</span>.clicked.<span class="fn">emit</span>(<span class="str">'value'</span>)</span>
+    <span class="ln"><span class="fl">9</span>&nbsp;</span>
+    <span class="hg ln"><span class="fl">10</span><span class="cm">// bonus: wrap an Observable</span></span>
+    <span class="hg ln"><span class="fl">11</span>clicked = <span class="fn">outputFromObservable</span>(obs$)</span>
+  </div>
+  <div class="nx ok">output() — no EventEmitter class · outputFromObservable() bridges RxJS</div>
+</div>
+
+<!-- S6: effect() with cleanup -->
+<div class="slide" id="s6">
+  <div class="cnt">tip 6 · effects</div>
+  <div class="tag" style="color:#a78bfa">tip 6 of 8</div>
+  <div class="hero" style="font-size:1.9rem;text-align:left;align-self:flex-start;margin-bottom:8px;"><span class="p">effect()</span><br>cleanup fn</div>
+  <div class="cb">
+    <span class="fi">component.ts</span>
+    <span class="hr ln"><span class="fl">1</span><span class="cm">// ❌ forgotten WebSocket cleanup</span></span>
+    <span class="hr ln"><span class="fl">2</span><span class="fn">effect</span>(() =&gt; {</span>
+    <span class="hr ln"><span class="fl">3</span>  <span class="kw">const</span> ws = <span class="kw">new</span> <span class="cl">WebSocket</span>(url)</span>
+    <span class="hr ln"><span class="fl">4</span>  <span class="cm">// never closed = leak</span></span>
+    <span class="hr ln"><span class="fl">5</span>})</span>
+    <span class="ln"><span class="fl">6</span>&nbsp;</span>
+    <span class="hp ln"><span class="fl">7</span><span class="cm">// ✓ onCleanup closes it</span></span>
+    <span class="hp ln"><span class="fl">8</span><span class="fn">effect</span>((onCleanup) =&gt; {</span>
+    <span class="hp ln"><span class="fl">9</span>  <span class="kw">const</span> ws = <span class="kw">new</span> <span class="cl">WebSocket</span>(url)</span>
+    <span class="hp ln"><span class="fl">10</span>  <span class="fn">onCleanup</span>(() =&gt; ws.<span class="fn">close</span>())</span>
+    <span class="hp ln"><span class="fl">11</span>})</span>
+  </div>
+  <div class="nx tip">effect() onCleanup runs before next execution or on destroy</div>
+</div>
+
+<!-- S7: viewChild() signal-based -->
+<div class="slide" id="s7">
+  <div class="cnt">tip 7 · dom queries</div>
+  <div class="tag" style="color:#34d399">tip 7 of 8</div>
+  <div class="hero" style="font-size:1.9rem;text-align:left;align-self:flex-start;margin-bottom:8px;"><span class="g">viewChild()</span><br>signal queries</div>
+  <div class="cb">
+    <span class="fi">component.ts</span>
+    <span class="hr ln"><span class="fl">1</span><span class="cm">// ❌ decorator-based, no reactivity</span></span>
+    <span class="hr ln"><span class="fl">2</span><span class="kw">@ViewChild</span>(<span class="str">'canvas'</span>)</span>
+    <span class="hr ln"><span class="fl">3</span>canvas!: <span class="cl">ElementRef</span></span>
+    <span class="ln"><span class="fl">4</span>&nbsp;</span>
+    <span class="hg ln"><span class="fl">5</span><span class="cm">// ✓ signal-based — reactive</span></span>
+    <span class="hg ln"><span class="fl">6</span>canvas = <span class="fn">viewChild</span>&lt;<span class="cl">ElementRef</span>&gt;(<span class="str">'canvas'</span>)</span>
+    <span class="hg ln"><span class="fl">7</span>&nbsp;</span>
+    <span class="hg ln"><span class="fl">8</span><span class="cm">// use in computed / effect</span></span>
+    <span class="hg ln"><span class="fl">9</span><span class="kw">readonly</span> height = <span class="fn">computed</span>(() =&gt;</span>
+    <span class="hg ln"><span class="fl">10</span>  <span class="kw">this</span>.<span class="fn">canvas</span>()?.nativeElement.offsetHeight</span>
+    <span class="hg ln"><span class="fl">11</span>)</span>
+  </div>
+  <div class="nx ok">viewChild() · viewChildren() · contentChild() — all signals now</div>
+</div>
+
+<!-- S8: provideRouter defer + withPreloading -->
+<div class="slide" id="s8">
+  <div class="cnt">tip 8 · routing</div>
+  <div class="tag" style="color:#fbbf24">tip 8 of 8</div>
+  <div class="hero" style="font-size:1.9rem;text-align:left;align-self:flex-start;margin-bottom:8px;"><span class="y">withPreloading</span><br>strategy</div>
+  <div class="cb">
+    <span class="fi">app.config.ts</span>
+    <span class="hr ln"><span class="fl">1</span><span class="cm">// ❌ no preloading = slow nav</span></span>
+    <span class="hr ln"><span class="fl">2</span><span class="fn">provideRouter</span>(routes)</span>
+    <span class="ln"><span class="fl">3</span>&nbsp;</span>
+    <span class="hy ln"><span class="fl">4</span><span class="cm">// ✓ preload after idle</span></span>
+    <span class="hy ln"><span class="fl">5</span><span class="fn">provideRouter</span>(routes,</span>
+    <span class="hy ln"><span class="fl">6</span>  <span class="fn">withPreloading</span>(</span>
+    <span class="hy ln"><span class="fl">7</span>    <span class="cl">PreloadAllModules</span></span>
+    <span class="hy ln"><span class="fl">8</span>  ),</span>
+    <span class="hy ln"><span class="fl">9</span>  <span class="fn">withViewTransitions</span>(), <span class="cm">// bonus!</span></span>
+    <span class="hy ln"><span class="fl">10</span>)</span>
+  </div>
+  <div class="nx tip">withViewTransitions() adds page transitions with zero CSS</div>
+</div>
+
+<!-- S9: SUMMARY + CTA -->
+<div class="slide" id="s9">
+  <div class="tag">8 tips · all modern angular</div>
+  <div class="hero" style="font-size:2.3rem;margin-bottom:9px;">know <span class="c">all 8</span>?</div>
+  <div class="flow">
+    <div class="fs fup"><div class="fd" style="background:#a78bfa"></div><div class="ft"><span class="p">takeUntilDestroyed()</span> — no Subject</div></div>
+    <div class="fs fup"><div class="fd" style="background:#22d3ee"></div><div class="ft"><span class="c">linkedSignal()</span> — auto-reset state</div></div>
+    <div class="fs fup"><div class="fd" style="background:#34d399"></div><div class="ft"><span class="g">afterNextRender()</span> — SSR-safe DOM</div></div>
+    <div class="fs fup"><div class="fd" style="background:#fbbf24"></div><div class="ft"><span class="y">input(transform)</span> — coerce inputs</div></div>
+    <div class="fs fup"><div class="fd" style="background:#22d3ee"></div><div class="ft"><span class="c">output()</span> + <span class="c">outputFromObservable()</span></div></div>
+    <div class="fs fup"><div class="fd" style="background:#a78bfa"></div><div class="ft"><span class="p">effect(onCleanup)</span> — safe effects</div></div>
+    <div class="fs fup"><div class="fd" style="background:#34d399"></div><div class="ft"><span class="g">viewChild()</span> — signal queries</div></div>
+    <div class="fs fup"><div class="fd" style="background:#fbbf24"></div><div class="ft"><span class="y">withPreloading + withViewTransitions</span></div></div>
+  </div>
+  <button class="ctab" onclick="sendPrompt('Give me deeper examples for each of these 8 Angular tips')">deep dive ↗</button>
+</div>
+
+<div class="dots" id="dots"></div>
+<div class="nav"><button class="nb" id="pB">←</button><button class="nb" id="nB">→</button></div>
+<div class="tf-wrap"><div class="tf" id="tf" style="width:0%"></div></div>
+</div>
+</div>
+
+<script>
+const T=10,D=3400;
+let c=0,an=false,pa=false,ts=0,rf=null;
+const sls=Array.from(document.querySelectorAll('.slide'));
+const de=document.getElementById('dots');
+const pb=document.getElementById('pb');
+const tf=document.getElementById('tf');
+for(let i=0;i<T;i++){const d=document.createElement('div');d.className='dot'+(i===0?' on':'');d.onclick=()=>go(i);de.appendChild(d);}
+function meta(i){document.querySelectorAll('.dot').forEach((d,j)=>d.classList.toggle('on',j===i));pb.style.width=((i+1)/T*100)+'%';}
+function go(n){
+  if(an||n===c||n<0||n>=T)return;an=true;
+  const p=c;c=n;
+  sls[p].classList.remove('visible','ein');sls[p].classList.add('eout');
+  setTimeout(()=>{
+    sls[p].classList.remove('eout');
+    const el=sls[c];el.classList.remove('eout','visible');el.classList.add('ein');
+    void el.offsetWidth;
+    setTimeout(()=>{el.classList.add('visible');meta(c);an=false;rt();},40);
+  },260);
+}
+function rt(){cancelAnimationFrame(rf);ts=performance.now();tf.style.width='0%';tk();}
+function tk(){rf=requestAnimationFrame(()=>{if(pa){tk();return;}const e=performance.now()-ts;tf.style.width=Math.min(e/D*100,100)+'%';if(e>=D)go((c+1)%T);else tk();});}
+document.getElementById('pB').onclick=()=>go(Math.max(0,c-1));
+document.getElementById('nB').onclick=()=>go(Math.min(T-1,c+1));
+const ph=document.getElementById('ph');let ty=0;
+ph.addEventListener('touchstart',e=>{ty=e.touches[0].clientY;pa=true;},{passive:true});
+ph.addEventListener('touchend',e=>{const dy=ty-e.changedTouches[0].clientY;pa=false;if(Math.abs(dy)>35)dy>0?go(Math.min(T-1,c+1)):go(Math.max(0,c-1));},{passive:true});
+ph.addEventListener('mouseenter',()=>pa=true);ph.addEventListener('mouseleave',()=>pa=false);
+meta(0);rt();
+</script>

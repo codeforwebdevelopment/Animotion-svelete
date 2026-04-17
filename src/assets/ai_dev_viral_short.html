@@ -1,0 +1,257 @@
+
+<style>
+  @import url('https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;700&display=swap');
+  *{box-sizing:border-box;margin:0;padding:0}
+  :root{--bg:#0f172a;--cyan:#22d3ee;--lcyan:#a5f3fc;--white:#ffffff;--surface:#1e293b;--border:#334155}
+  #app{background:var(--bg);border-radius:16px;width:100%;max-width:400px;margin:0 auto;aspect-ratio:9/16;position:relative;overflow:hidden;font-family:'JetBrains Mono',monospace;cursor:pointer;user-select:none}
+  .slide{position:absolute;inset:0;display:flex;flex-direction:column;justify-content:center;align-items:center;padding:28px 24px;opacity:0;transform:scale(1.07) translateY(8px);transition:opacity 0s,transform 0s;text-align:center;pointer-events:none}
+  .slide.active{opacity:1;transform:scale(1) translateY(0);transition:opacity .2s ease,transform .25s cubic-bezier(.22,1,.36,1);pointer-events:all}
+  .slide.exit{opacity:0;transform:scale(.92) translateY(-6px);transition:opacity .15s ease,transform .15s ease}
+  .glow-bar{position:absolute;top:0;left:0;right:0;height:2px;background:linear-gradient(90deg,transparent,var(--cyan),transparent);opacity:.6}
+  .slide-num{position:absolute;top:12px;right:14px;font-size:9px;color:#475569;letter-spacing:1px}
+  .progress{position:absolute;bottom:0;left:0;height:3px;background:var(--cyan);border-radius:0 2px 2px 0;box-shadow:0 0 10px var(--cyan);transition:width .85s linear}
+  .dots{position:absolute;bottom:14px;left:50%;transform:translateX(-50%);display:flex;gap:5px}
+  .dot{width:5px;height:5px;border-radius:50%;background:#334155;transition:all .25s}
+  .dot.on{background:var(--cyan);box-shadow:0 0 7px var(--cyan)}
+
+  /* HOOK */
+  .hook-icon{font-size:44px;margin-bottom:10px}
+  .hook-tag{font-size:9px;color:var(--cyan);letter-spacing:3px;text-transform:uppercase;opacity:.7;margin-bottom:8px}
+  .hook-h{font-size:34px;font-weight:700;color:var(--white);line-height:1.08;margin-bottom:12px}
+  .hook-h span{color:var(--cyan)}
+  .hook-sub{font-size:12px;color:var(--lcyan);line-height:1.6}
+
+  /* GENERIC SLIDE PARTS */
+  .stitle{font-size:15px;font-weight:700;color:var(--white);align-self:flex-start;margin-bottom:4px}
+  .ssub{font-size:11px;color:var(--lcyan);align-self:flex-start;margin-bottom:12px;line-height:1.5}
+  .clabel{font-size:9px;letter-spacing:2px;color:var(--cyan);text-transform:uppercase;align-self:flex-start;margin-bottom:6px}
+
+  /* CODE BLOCK */
+  .cblock{background:var(--surface);border:1px solid var(--border);border-radius:10px;padding:14px 16px;width:100%;text-align:left}
+  .cblock pre{font-family:'JetBrains Mono',monospace;font-size:11px;line-height:1.75;color:#e2e8f0;white-space:pre-wrap;word-break:break-word}
+  .hl{background:#22d3ee1a;color:var(--cyan);border-radius:3px;padding:1px 4px;box-shadow:0 0 9px #22d3ee44}
+  .kw{color:#f472b6}.fn{color:#22d3ee}.str{color:#a5f3fc}.cm{color:#64748b}.num{color:#fb923c}
+
+  /* DIAGRAM */
+  .diagram{background:var(--surface);border:1px solid var(--border);border-radius:10px;padding:14px;width:100%}
+  .flow-row{display:flex;align-items:center;justify-content:center;gap:5px;margin-bottom:7px;flex-wrap:wrap}
+  .flow-row:last-child{margin-bottom:0}
+  .fbox{background:var(--bg);border:1px solid var(--border);border-radius:7px;padding:6px 10px;font-size:10px;color:var(--white);white-space:nowrap}
+  .fbox.hi{background:#164e63;border-color:var(--cyan);color:var(--cyan);box-shadow:0 0 8px #22d3ee22}
+  .arr{color:var(--cyan);font-size:13px;opacity:.7}
+
+  /* COMPARISON */
+  .compare{display:flex;gap:10px;width:100%}
+  .ccard{flex:1;background:var(--surface);border:1px solid var(--border);border-radius:10px;padding:12px;text-align:center}
+  .ccard.bad{border-color:#f43f5e22}.ccard.good{border-color:var(--cyan);box-shadow:0 0 12px #22d3ee18}
+  .ccard-icon{font-size:22px;margin-bottom:6px}
+  .ccard-label{font-size:9px;letter-spacing:1.5px;text-transform:uppercase;margin-bottom:8px;opacity:.6;color:var(--white)}
+  .ccard-item{font-size:10px;color:var(--lcyan);margin-bottom:5px;line-height:1.4;text-align:left}
+
+  /* SUMMARY */
+  .sum-title{font-size:20px;font-weight:700;color:var(--cyan);margin-bottom:16px}
+  .sum-row{display:flex;align-items:flex-start;gap:8px;margin-bottom:10px;text-align:left;width:100%}
+  .sum-dot{width:7px;height:7px;background:var(--cyan);border-radius:50%;margin-top:4px;flex-shrink:0;box-shadow:0 0 7px var(--cyan)}
+  .sum-text{font-size:12px;color:var(--white);line-height:1.5}
+  .sum-text span{color:var(--cyan)}
+
+  /* CTA */
+  .cta-h{font-size:26px;font-weight:700;color:var(--white);line-height:1.15;margin-bottom:10px}
+  .cta-h span{color:var(--cyan)}
+  .cta-sub{font-size:12px;color:var(--lcyan);margin-bottom:20px;line-height:1.6}
+  .cta-btn{background:var(--cyan);color:var(--bg);font-family:'JetBrains Mono',monospace;font-size:12px;font-weight:700;border:none;border-radius:8px;padding:11px 24px;cursor:pointer}
+
+  /* TYPING ANIMATION */
+  .typed{overflow:hidden;white-space:pre-wrap}
+  @keyframes blink{0%,100%{opacity:1}50%{opacity:0}}
+  .cursor{display:inline-block;width:2px;height:13px;background:var(--cyan);animation:blink .7s infinite;vertical-align:text-bottom;margin-left:1px}
+</style>
+
+<div id="app">
+  <div class="glow-bar"></div>
+  <div class="slide-num" id="snum">01 / 09</div>
+
+  <!-- S0: Hook -->
+  <div class="slide active" id="s0">
+    <div class="hook-icon">🤖</div>
+    <div class="hook-tag">60-second dev short</div>
+    <div class="hook-h">AI in<br><span>Software</span><br>Dev 2026</div>
+    <div class="hook-sub">Stop writing boilerplate.<br>Let AI do it — you ship features.</div>
+  </div>
+
+  <!-- S1: Before vs After -->
+  <div class="slide" id="s1">
+    <div class="stitle">Before vs After AI</div>
+    <div class="ssub">Same output. 10× the speed.</div>
+    <div class="compare">
+      <div class="ccard bad">
+        <div class="ccard-icon">😩</div>
+        <div class="ccard-label">Without AI</div>
+        <div class="ccard-item">⏱ Write boilerplate</div>
+        <div class="ccard-item">⏱ Google Stack Overflow</div>
+        <div class="ccard-item">⏱ Write tests manually</div>
+        <div class="ccard-item">⏱ Debug for hours</div>
+      </div>
+      <div class="ccard good">
+        <div class="ccard-icon">🚀</div>
+        <div class="ccard-label">With AI</div>
+        <div class="ccard-item" style="color:var(--cyan)">⚡ Describe → generate</div>
+        <div class="ccard-item" style="color:var(--cyan)">⚡ AI explains inline</div>
+        <div class="ccard-item" style="color:var(--cyan)">⚡ Tests auto-written</div>
+        <div class="ccard-item" style="color:var(--cyan)">⚡ AI suggests fix</div>
+      </div>
+    </div>
+  </div>
+
+  <!-- S2: AI Workflow Diagram -->
+  <div class="slide" id="s2">
+    <div class="stitle">The AI Dev Loop</div>
+    <div class="ssub">One cycle = one shipped feature</div>
+    <div class="diagram">
+      <div class="flow-row"><div class="fbox hi">💡 Your Idea</div></div>
+      <div class="flow-row"><div class="arr">↓</div></div>
+      <div class="flow-row"><div class="fbox hi">🤖 Prompt AI</div></div>
+      <div class="flow-row"><div class="arr">↓</div></div>
+      <div class="flow-row">
+        <div class="fbox">Code</div><div class="arr">+</div>
+        <div class="fbox">Tests</div><div class="arr">+</div>
+        <div class="fbox">Docs</div>
+      </div>
+      <div class="flow-row"><div class="arr">↓</div></div>
+      <div class="flow-row"><div class="fbox hi">✅ Review &amp; Ship</div></div>
+    </div>
+  </div>
+
+  <!-- S3: Basic — AI Code Gen -->
+  <div class="slide" id="s3">
+    <div class="stitle">Step 1 — Generate Code</div>
+    <div class="ssub">Describe what you want → done</div>
+    <div class="clabel">prompt → output</div>
+    <div class="cblock"><pre><span class="cm">// Prompt:</span>
+<span class="str">"create a fetch util with
+ retry logic and timeout"</span>
+
+<span class="cm">// AI writes this instantly ↓</span>
+<span class="kw">async function</span> <span class="fn">fetchRetry</span>(url, {
+  retries = <span class="num">3</span>, timeout = <span class="num">5000</span>
+} = {}) {
+  <span class="hl">for (let i = 0; i < retries; i++)</span>
+    <span class="kw">try</span> { <span class="kw">return await</span> <span class="fn">fetch</span>(url) }
+    <span class="kw">catch</span> (e) { <span class="kw">if</span> (i === retries-<span class="num">1</span>) <span class="kw">throw</span> e }
+}</pre></div>
+  </div>
+
+  <!-- S4: Intermediate — AI Tests -->
+  <div class="slide" id="s4">
+    <div class="stitle">Step 2 — Auto-Write Tests</div>
+    <div class="ssub">Paste your function → get full spec</div>
+    <div class="clabel">ai-generated test</div>
+    <div class="cblock"><pre><span class="cm">// AI prompt: "write tests for
+// fetchRetry" → instant spec:</span>
+
+<span class="fn">describe</span>(<span class="str">'fetchRetry'</span>, () => {
+  <span class="fn">it</span>(<span class="str">'retries on failure'</span>, <span class="kw">async</span> () => {
+    <span class="hl">fetchMock.mockRejectOnce();</span>
+    <span class="kw">await</span> <span class="fn">fetchRetry</span>(<span class="str">'/api'</span>);
+    <span class="fn">expect</span>(fetchMock).toBeCalledTimes(<span class="num">2</span>);
+  });
+});</pre></div>
+  </div>
+
+  <!-- S5: Intermediate — AI Debug -->
+  <div class="slide" id="s5">
+    <div class="stitle">Step 3 — AI Debugging</div>
+    <div class="ssub">Paste the error → get the fix</div>
+    <div class="clabel">before → after</div>
+    <div class="cblock"><pre><span class="cm">// ❌ Bug: infinite re-render</span>
+<span class="kw">useEffect</span>(() => {
+  <span class="fn">setData</span>(<span class="fn">processData</span>(data));
+}, [data]); <span class="cm">// ← data changes itself!</span>
+
+<span class="cm">// ✅ AI fix in 2 seconds:</span>
+<span class="kw">const</span> processed = <span class="hl"><span class="fn">useMemo</span>(
+  () => <span class="fn">processData</span>(data), [data]
+)</span>;</pre></div>
+  </div>
+
+  <!-- S6: Advanced — AI Architecture -->
+  <div class="slide" id="s6">
+    <div class="stitle">Step 4 — AI Architecture</div>
+    <div class="ssub">Design entire systems with prompts</div>
+    <div class="diagram">
+      <div class="flow-row">
+        <div class="fbox hi">Prompt AI: "design a scalable auth system"</div>
+      </div>
+      <div class="flow-row"><div class="arr">↓ generates ↓</div></div>
+      <div class="flow-row">
+        <div class="fbox">JWT Service</div><div class="arr">→</div><div class="fbox">Middleware</div>
+      </div>
+      <div class="flow-row">
+        <div class="fbox">Rate Limiter</div><div class="arr">→</div><div class="fbox">Token Store</div>
+      </div>
+      <div class="flow-row">
+        <div class="fbox hi">+ full code for each layer</div>
+      </div>
+    </div>
+  </div>
+
+  <!-- S7: Flash Summary -->
+  <div class="slide" id="s7">
+    <div class="sum-title">🧠 The Stack</div>
+    <div class="sum-row"><div class="sum-dot"></div><div class="sum-text"><span>Describe</span> → AI generates code instantly</div></div>
+    <div class="sum-row"><div class="sum-dot"></div><div class="sum-text"><span>Paste</span> → AI writes full test suite</div></div>
+    <div class="sum-row"><div class="sum-dot"></div><div class="sum-text"><span>Error</span> → AI explains &amp; fixes the bug</div></div>
+    <div class="sum-row"><div class="sum-dot"></div><div class="sum-text"><span>Prompt</span> → AI architects the system</div></div>
+    <div class="sum-row"><div class="sum-dot"></div><div class="sum-text">Same craft — <span>10× velocity</span></div></div>
+  </div>
+
+  <!-- S8: CTA -->
+  <div class="slide" id="s8">
+    <div class="hook-icon">⚡</div>
+    <div class="cta-h">Start shipping<br><span>smarter</span><br>today →</div>
+    <div class="cta-sub">Full prompt library in bio.<br>Follow for daily AI dev shorts.</div>
+    <button class="cta-btn" onclick="restart()">▶  Watch Again</button>
+  </div>
+
+  <div class="progress" id="pbar" style="width:0%"></div>
+  <div class="dots" id="dotrow"></div>
+</div>
+
+<script>
+  const TOTAL = 9, DUR = 5000;
+  let cur = 0, timer = null, going = false;
+
+  const pbar = document.getElementById('pbar');
+  const dotrow = document.getElementById('dotrow');
+  const snum = document.getElementById('snum');
+
+  for (let i = 0; i < TOTAL; i++) {
+    const d = document.createElement('div');
+    d.className = 'dot' + (i === 0 ? ' on' : '');
+    dotrow.appendChild(d);
+  }
+
+  function goTo(n) {
+    const prev = document.getElementById('s' + cur);
+    if (prev) { prev.classList.remove('active'); prev.classList.add('exit'); setTimeout(() => prev && prev.classList.remove('exit'), 200); }
+    cur = n;
+    const next = document.getElementById('s' + cur);
+    if (next) next.classList.add('active');
+    [...dotrow.children].forEach((d, i) => d.classList.toggle('on', i === cur));
+    snum.textContent = String(cur + 1).padStart(2, '0') + ' / ' + String(TOTAL).padStart(2, '0');
+    pbar.style.transition = 'none'; pbar.style.width = '0%';
+    void pbar.offsetWidth;
+    if (cur < TOTAL - 1) { pbar.style.transition = 'width ' + DUR + 'ms linear'; pbar.style.width = '100%'; }
+    else { pbar.style.transition = 'width .3s'; pbar.style.width = '100%'; }
+  }
+
+  function advance() { if (cur < TOTAL - 1) goTo(cur + 1); else clearInterval(timer); }
+
+  document.getElementById('app').addEventListener('click', () => {
+    if (!going) { going = true; timer = setInterval(advance, DUR); pbar.style.transition = 'width ' + DUR + 'ms linear'; pbar.style.width = '100%'; return; }
+    clearInterval(timer);
+    if (cur < TOTAL - 1) { goTo(cur + 1); if (cur < TOTAL - 1) timer = setInterval(advance, DUR); }
+  });
+
+  function restart() { clearInterval(timer); going = false; goTo(0); }
+</script>

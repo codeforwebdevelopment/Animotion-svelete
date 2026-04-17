@@ -1,0 +1,406 @@
+
+<style>
+@import url('https://fonts.googleapis.com/css2?family=JetBrains+Mono:ital,wght@0,400;0,700;1,400&family=Bebas+Neue&display=swap');
+*{box-sizing:border-box;margin:0;padding:0}
+.stage{display:flex;justify-content:center;padding:16px 0 28px}
+.phone{width:340px;height:640px;background:#0f172a;border-radius:28px;overflow:hidden;position:relative;border:2px solid #1e293b;font-family:'JetBrains Mono',monospace;}
+.slide{position:absolute;inset:0;display:flex;flex-direction:column;justify-content:center;align-items:center;padding:30px 22px 56px;opacity:0;pointer-events:none;}
+.slide.visible{opacity:1;pointer-events:all;}
+@keyframes punch{0%{opacity:0;transform:scale(.55);}58%{transform:scale(1.09);}80%{transform:scale(.97);}100%{opacity:1;transform:scale(1);}}
+@keyframes ein{0%{opacity:0;transform:scale(.84) translateY(32px);}65%{transform:scale(1.03) translateY(-2px);}100%{opacity:1;transform:scale(1) translateY(0);}}
+@keyframes eout{0%{opacity:1;transform:scale(1);}100%{opacity:0;transform:scale(1.1) translateY(-18px);}}
+.slide.entering{animation:ein .48s cubic-bezier(.22,1,.36,1) forwards;}
+.slide.exiting{animation:eout .27s ease forwards;}
+@keyframes nC{from{background:#22d3ee12;color:#a5f3fc;}to{background:#22d3ee38;color:#fff;}}
+@keyframes nG{from{background:#34d39910;color:#6ee7b7;}to{background:#34d39932;color:#fff;}}
+@keyframes nY{from{background:#fbbf2412;color:#fde68a;}to{background:#fbbf2430;color:#fff;}}
+@keyframes blink{50%{opacity:0;}}
+@keyframes modalPop{0%{opacity:0;transform:scale(.7) translateY(20px);}70%{transform:scale(1.04);}100%{opacity:1;transform:scale(1) translateY(0);}}
+@keyframes backdropFade{from{opacity:0;}to{opacity:1;}}
+@keyframes barFill{from{width:0%;}to{width:var(--w,80%);}}
+@keyframes stepIn{from{opacity:0;transform:translateX(-12px);}to{opacity:1;transform:translateX(0);}}
+
+.tag{font-size:9px;letter-spacing:.25em;text-transform:uppercase;color:#22d3ee;margin-bottom:10px;align-self:flex-start;}
+.hero{font-family:'Bebas Neue',sans-serif;font-size:3.1rem;line-height:1;letter-spacing:.03em;color:#f8fafc;text-align:center;margin-bottom:8px;}
+.hero .c{color:#22d3ee;}.hero .r{color:#f87171;}.hero .g{color:#34d399;}.hero .y{color:#fbbf24;}
+.sub{font-size:10px;color:#a5f3fc;text-align:center;line-height:1.6;}
+.zoom{animation:punch .72s cubic-bezier(.22,1,.36,1) both;}
+
+.cb{width:100%;background:#0a1628;border:1px solid #1e3a5f;border-radius:11px;padding:12px 14px;font-size:9.5px;line-height:1.88;color:#64748b;position:relative;text-align:left;}
+.file{position:absolute;top:7px;right:11px;font-size:7px;letter-spacing:.12em;color:#334155;}
+.ln2{display:block;}
+.fl{color:#1e3a5f;margin-right:7px;user-select:none;}
+.kw{color:#a78bfa;}.cl{color:#38bdf8;}.fn{color:#fbbf24;}.str{color:#34d399;}.cm{color:#475569;font-style:italic;}.dc{color:#22d3ee;}
+.hl-c{display:block;margin:0 -14px;padding:0 12px;border-left:2px solid #22d3ee;background:#22d3ee18;color:#22d3ee;animation:nC 1.3s ease-in-out infinite alternate;}
+.hl-g{display:block;margin:0 -14px;padding:0 12px;border-left:2px solid #34d399;background:#34d39918;color:#6ee7b7;animation:nG 1.3s ease-in-out infinite alternate;}
+.hl-y{display:block;margin:0 -14px;padding:0 12px;border-left:2px solid #fbbf24;background:#fbbf2418;color:#fde68a;animation:nY 1.3s ease-in-out infinite alternate;}
+.cursor{display:inline-block;width:2px;height:11px;background:#22d3ee;vertical-align:middle;margin-left:1px;animation:blink .65s step-end infinite;}
+
+.nx{width:100%;border-radius:8px;padding:8px 12px;font-size:9px;line-height:1.55;margin-top:8px;}
+.nx.ok{background:#022c22;border:1px solid #065f46;color:#34d399;}
+.nx.info{background:#0c1a3a;border:1px solid #1e3a8a;color:#93c5fd;}
+.nx.warn{background:#1c1007;border:1px solid #78350f;color:#fbbf24;}
+
+/* modal preview */
+.modal-scene{width:100%;position:relative;height:160px;margin-top:10px;border-radius:10px;overflow:hidden;}
+.modal-backdrop{position:absolute;inset:0;background:#00000099;display:flex;align-items:center;justify-content:center;animation:backdropFade .4s ease forwards;}
+.modal-box{background:#1e293b;border:1px solid #334155;border-radius:10px;padding:14px 18px;width:220px;animation:modalPop .5s cubic-bezier(.22,1,.36,1) forwards;}
+.modal-title{font-family:'Bebas Neue',sans-serif;font-size:1rem;color:#22d3ee;letter-spacing:.05em;margin-bottom:6px;}
+.modal-body{font-size:8.5px;color:#a5f3fc;line-height:1.5;margin-bottom:10px;}
+.modal-btns{display:flex;gap:6px;justify-content:flex-end;}
+.mbtn{font-size:8px;padding:5px 12px;border-radius:5px;border:none;cursor:pointer;font-family:'JetBrains Mono',monospace;letter-spacing:.05em;}
+.mbtn.cancel{background:#0f172a;color:#64748b;border:1px solid #334155;}
+.mbtn.confirm{background:#22d3ee;color:#0f172a;}
+
+/* step flow */
+.steps{width:100%;display:flex;flex-direction:column;gap:6px;margin-top:8px;}
+.step{display:flex;align-items:flex-start;gap:9px;opacity:0;}
+.step.show{animation:stepIn .35s ease forwards;}
+.step-num{width:18px;height:18px;border-radius:50%;background:#0a1628;border:1px solid #1e3a5f;display:flex;align-items:center;justify-content:center;font-size:8px;color:#22d3ee;flex-shrink:0;margin-top:1px;}
+.step-text{font-size:9px;color:#a5f3fc;line-height:1.4;}
+
+/* stat grid */
+.sg{display:grid;grid-template-columns:1fr 1fr;gap:8px;width:100%;margin-top:8px;}
+.sc{background:#0a1628;border:1px solid #1e3a5f;border-radius:9px;padding:10px;text-align:center;}
+.sn{font-family:'Bebas Neue',sans-serif;font-size:2rem;letter-spacing:.04em;display:block;}
+.sl{font-size:7.5px;letter-spacing:.09em;color:#475569;display:block;margin-top:3px;line-height:1.3;}
+
+/* timer bar */
+.bar-wrap{width:100%;background:#1e293b;height:3px;border-radius:2px;overflow:hidden;margin-top:8px;}
+.bar-fill{height:100%;border-radius:2px;--w:80%;}
+.bar-fill.go{animation:barFill 1.1s cubic-bezier(.22,1,.36,1) forwards;}
+
+/* badge */
+.badge{display:inline-flex;align-items:center;gap:6px;background:#0c1f38;border:1px solid #1e3a5f;border-radius:20px;padding:4px 12px;font-size:9px;color:#22d3ee;letter-spacing:.1em;margin-bottom:10px;align-self:flex-start;}
+.bdot{width:5px;height:5px;border-radius:50%;background:#22d3ee;animation:blink .9s step-end infinite;}
+
+/* chrome */
+.pbar{position:absolute;top:0;left:0;height:2px;background:#22d3ee;z-index:30;transition:width .4s ease;}
+.dots{position:absolute;right:10px;top:50%;transform:translateY(-50%);display:flex;flex-direction:column;gap:5px;z-index:30;}
+.dot{width:3px;height:3px;border-radius:2px;background:#1e293b;cursor:pointer;transition:height .3s,background .3s;}
+.dot.on{height:17px;background:#22d3ee;}
+.nav{position:absolute;bottom:13px;left:50%;transform:translateX(-50%);display:flex;gap:8px;z-index:30;}
+.nbtn{width:30px;height:30px;border-radius:50%;border:1px solid #1e3a5f;background:#0a1628;color:#475569;font-size:13px;cursor:pointer;display:flex;align-items:center;justify-content:center;transition:border-color .2s,color .2s;}
+.nbtn:hover{border-color:#22d3ee;color:#22d3ee;}
+.tfoot{position:absolute;bottom:0;left:0;width:100%;height:2px;background:#1e293b;z-index:30;}
+.tfill{height:100%;background:#22d3ee;}
+.cta-btn{margin-top:16px;background:#22d3ee;border:none;border-radius:7px;padding:11px 24px;font-family:'Bebas Neue',sans-serif;font-size:1rem;letter-spacing:.1em;color:#0f172a;cursor:pointer;transition:transform .15s;}
+.cta-btn:active{transform:scale(.95);}
+</style>
+
+<div class="stage">
+<div class="phone" id="ph">
+  <div class="pbar" id="pb"></div>
+
+  <!-- S0 HOOK -->
+  <div class="slide visible" id="s0" style="background:radial-gradient(ellipse 70% 55% at 50% 40%,#0c1e38 0%,#0f172a 100%)">
+    <div class="tag">Angular · 30 sec build</div>
+    <div class="hero zoom" style="font-size:3.5rem;">
+      Build an<br><span class="c">Angular</span><br>modal in<br><span class="g">30 seconds</span>
+    </div>
+    <div class="sub">CDK overlay · signals · OnPush<br>no third-party libs needed</div>
+  </div>
+
+  <!-- S1 WHAT WE BUILD -->
+  <div class="slide" id="s1">
+    <div class="tag">what we're building</div>
+    <div class="hero" style="font-size:2rem;align-self:flex-start;text-align:left;margin-bottom:10px;">
+      <span class="c">CDK overlay</span><br>modal system
+    </div>
+    <div class="steps" id="steps1">
+      <div class="step show" style="animation-delay:.1s"><div class="step-num">1</div><div class="step-text"><span style="color:#22d3ee">OverlayModule</span> — positions the panel</div></div>
+      <div class="step show" style="animation-delay:.25s"><div class="step-num">2</div><div class="step-text"><span style="color:#a78bfa">ModalService</span> — opens / closes via inject()</div></div>
+      <div class="step show" style="animation-delay:.4s"><div class="step-num">3</div><div class="step-text"><span style="color:#34d399">ModalComponent</span> — standalone + OnPush</div></div>
+      <div class="step show" style="animation-delay:.55s"><div class="step-num">4</div><div class="step-text"><span style="color:#fbbf24">Signal input</span> — data flows in reactively</div></div>
+    </div>
+  </div>
+
+  <!-- S2 LIVE PREVIEW -->
+  <div class="slide" id="s2">
+    <div class="tag">live preview</div>
+    <div class="hero" style="font-size:2rem;align-self:flex-start;text-align:left;margin-bottom:8px;">
+      this is what<br><span class="c">it looks like</span>
+    </div>
+    <div class="modal-scene" id="mscene">
+      <div class="modal-backdrop">
+        <div class="modal-box">
+          <div class="modal-title">Confirm action</div>
+          <div class="modal-body">Are you sure you want to delete this item? This action cannot be undone.</div>
+          <div class="modal-btns">
+            <button class="mbtn cancel">Cancel</button>
+            <button class="mbtn confirm">Delete</button>
+          </div>
+        </div>
+      </div>
+    </div>
+    <div class="nx info">built with pure Angular CDK · zero Material dependency</div>
+  </div>
+
+  <!-- S3 STEP 1 — install -->
+  <div class="slide" id="s3">
+    <div class="badge"><div class="bdot"></div>step 1 · install CDK</div>
+    <div class="hero" style="font-size:2rem;align-self:flex-start;text-align:left;margin-bottom:8px;">
+      <span class="c">one command</span><br>to start
+    </div>
+    <div class="cb">
+      <span class="file">terminal</span>
+      <span class="ln2"><span class="fl">$</span> <span id="tyCmd"></span><span class="cursor" id="tyCursor"></span></span>
+    </div>
+    <div class="cb" style="margin-top:8px;">
+      <span class="file">app.config.ts</span>
+      <span class="ln2"><span class="fl">1</span><span class="kw">export const</span> appConfig = {</span>
+      <span class="hl-c"><span class="fl">2</span>  providers: [<span class="fn">provideAnimations</span>()]</span>
+      <span class="ln2"><span class="fl">3</span>}</span>
+    </div>
+  </div>
+
+  <!-- S4 STEP 2 — modal service -->
+  <div class="slide" id="s4">
+    <div class="badge"><div class="bdot"></div>step 2 · modal service</div>
+    <div class="hero" style="font-size:2rem;align-self:flex-start;text-align:left;margin-bottom:8px;">
+      <span class="c">ModalService</span><br>with inject()
+    </div>
+    <div class="cb">
+      <span class="file">modal.service.ts</span>
+      <span class="ln2"><span class="fl">1</span><span class="kw">@Injectable</span>({ providedIn: <span class="str">'root'</span> })</span>
+      <span class="ln2"><span class="fl">2</span><span class="kw">export class</span> <span class="cl">ModalService</span> {</span>
+      <span class="hl-c"><span class="fl">3</span>  <span class="kw">private</span> overlay = <span class="fn">inject</span>(<span class="cl">Overlay</span>)</span>
+      <span class="hl-c"><span class="fl">4</span>  <span class="kw">private</span> ref: <span class="cl">OverlayRef</span> | <span class="kw">null</span> = <span class="kw">null</span></span>
+      <span class="ln2"><span class="fl">5</span></span>
+      <span class="hl-g"><span class="fl">6</span>  <span class="fn">open</span>&lt;T&gt;(component: <span class="cl">ComponentType</span>&lt;T&gt;) {</span>
+      <span class="hl-g"><span class="fl">7</span>    <span class="kw">this</span>.ref = <span class="kw">this</span>.overlay.<span class="fn">create</span>({ hasBackdrop: <span class="kw">true</span> })</span>
+      <span class="hl-g"><span class="fl">8</span>    <span class="kw">this</span>.ref.<span class="fn">attach</span>(<span class="kw">new</span> <span class="cl">ComponentPortal</span>(component))</span>
+      <span class="hl-g"><span class="fl">9</span>  }</span>
+      <span class="ln2"><span class="fl">10</span>  <span class="fn">close</span>() { <span class="kw">this</span>.ref?.<span class="fn">dispose</span>() }</span>
+      <span class="ln2"><span class="fl">11</span>}</span>
+    </div>
+  </div>
+
+  <!-- S5 STEP 3 — modal component -->
+  <div class="slide" id="s5">
+    <div class="badge"><div class="bdot"></div>step 3 · modal component</div>
+    <div class="hero" style="font-size:2rem;align-self:flex-start;text-align:left;margin-bottom:8px;">
+      standalone<br><span class="g">+ OnPush</span>
+    </div>
+    <div class="cb">
+      <span class="file">modal.component.ts</span>
+      <span class="ln2"><span class="fl">1</span><span class="kw">@Component</span>({</span>
+      <span class="hl-c"><span class="fl">2</span>  standalone: <span class="kw">true</span>,</span>
+      <span class="hl-c"><span class="fl">3</span>  changeDetection: <span class="cl">ChangeDetectionStrategy</span>.<span class="fn">OnPush</span>,</span>
+      <span class="ln2"><span class="fl">4</span>  template: <span class="str">`</span></span>
+      <span class="hl-g"><span class="fl">5</span>    &lt;<span class="cl">div</span> class="backdrop" (click)="<span class="fn">close</span>()"&gt;</span>
+      <span class="hl-g"><span class="fl">6</span>      &lt;<span class="cl">div</span> class="box" (click)="<span class="fn">$event.stopPropagation</span>()"&gt;</span>
+      <span class="hl-g"><span class="fl">7</span>        &lt;<span class="cl">ng-content</span> /&gt;</span>
+      <span class="hl-g"><span class="fl">8</span>      &lt;/<span class="cl">div</span>&gt;</span>
+      <span class="hl-g"><span class="fl">9</span>    &lt;/<span class="cl">div</span>&gt;</span>
+      <span class="ln2"><span class="fl">10</span>  <span class="str">`</span></span>
+      <span class="ln2"><span class="fl">11</span>})</span>
+    </div>
+  </div>
+
+  <!-- S6 STEP 4 — signal input + usage -->
+  <div class="slide" id="s6">
+    <div class="badge"><div class="bdot"></div>step 4 · signal input</div>
+    <div class="hero" style="font-size:2rem;align-self:flex-start;text-align:left;margin-bottom:8px;">
+      pass data<br><span class="y">reactively</span>
+    </div>
+    <div class="cb">
+      <span class="file">confirm-modal.component.ts</span>
+      <span class="ln2"><span class="fl">1</span><span class="kw">export class</span> <span class="cl">ConfirmModalComponent</span> {</span>
+      <span class="hl-y"><span class="fl">2</span>  title   = <span class="fn">input</span>&lt;<span class="cl">string</span>&gt;(<span class="str">'Confirm'</span>)</span>
+      <span class="hl-y"><span class="fl">3</span>  message = <span class="fn">input</span>&lt;<span class="cl">string</span>&gt;(<span class="str">''</span>)</span>
+      <span class="ln2"><span class="fl">4</span></span>
+      <span class="hl-c"><span class="fl">5</span>  <span class="kw">private</span> modal = <span class="fn">inject</span>(<span class="cl">ModalService</span>)</span>
+      <span class="ln2"><span class="fl">6</span></span>
+      <span class="hl-g"><span class="fl">7</span>  <span class="fn">confirm</span>() { <span class="cm">/* emit result */</span> <span class="kw">this</span>.modal.<span class="fn">close</span>() }</span>
+      <span class="hl-g"><span class="fl">8</span>  <span class="fn">dismiss</span>() { <span class="kw">this</span>.modal.<span class="fn">close</span>() }</span>
+      <span class="ln2"><span class="fl">9</span>}</span>
+    </div>
+  </div>
+
+  <!-- S7 USAGE — open modal -->
+  <div class="slide" id="s7">
+    <div class="badge"><div class="bdot"></div>step 5 · open it</div>
+    <div class="hero" style="font-size:2rem;align-self:flex-start;text-align:left;margin-bottom:8px;">
+      open from<br><span class="c">anywhere</span>
+    </div>
+    <div class="cb">
+      <span class="file">dashboard.component.ts</span>
+      <span class="ln2"><span class="fl">1</span><span class="kw">export class</span> <span class="cl">DashboardComponent</span> {</span>
+      <span class="hl-c"><span class="fl">2</span>  <span class="kw">private</span> modal = <span class="fn">inject</span>(<span class="cl">ModalService</span>)</span>
+      <span class="ln2"><span class="fl">3</span></span>
+      <span class="hl-g"><span class="fl">4</span>  <span class="fn">deleteItem</span>() {</span>
+      <span class="hl-g"><span class="fl">5</span>    <span class="kw">this</span>.modal.<span class="fn">open</span>(<span class="cl">ConfirmModalComponent</span>)</span>
+      <span class="hl-g"><span class="fl">6</span>  }</span>
+      <span class="ln2"><span class="fl">7</span>}</span>
+    </div>
+    <div class="nx ok">one line to open · any component · fully typed</div>
+  </div>
+
+  <!-- S8 ANIMATION bonus -->
+  <div class="slide" id="s8">
+    <div class="tag">bonus · animation</div>
+    <div class="hero" style="font-size:2rem;align-self:flex-start;text-align:left;margin-bottom:8px;">
+      add <span class="c">enter</span><br>animation
+    </div>
+    <div class="cb">
+      <span class="file">modal.component.ts</span>
+      <span class="ln2"><span class="fl">1</span><span class="kw">@Component</span>({</span>
+      <span class="ln2"><span class="fl">2</span>  animations: [</span>
+      <span class="hl-c"><span class="fl">3</span>    <span class="fn">trigger</span>(<span class="str">'modal'</span>, [</span>
+      <span class="hl-c"><span class="fl">4</span>      <span class="fn">transition</span>(<span class="str">':enter'</span>, [</span>
+      <span class="hl-c"><span class="fl">5</span>        <span class="fn">style</span>({ opacity: 0, transform: <span class="str">'scale(.85)'</span> }),</span>
+      <span class="hl-c"><span class="fl">6</span>        <span class="fn">animate</span>(<span class="str">'220ms ease'</span>,</span>
+      <span class="hl-c"><span class="fl">7</span>          <span class="fn">style</span>({ opacity: 1, transform: <span class="str">'scale(1)'</span> }))</span>
+      <span class="hl-c"><span class="fl">8</span>      ])</span>
+      <span class="ln2"><span class="fl">9</span>    ])</span>
+      <span class="ln2"><span class="fl">10</span>  ]</span>
+      <span class="ln2"><span class="fl">11</span>})</span>
+    </div>
+  </div>
+
+  <!-- S9 FLASH SUMMARY stats -->
+  <div class="slide" id="s9">
+    <div class="tag">flash summary</div>
+    <div class="hero" style="font-size:2.2rem;margin-bottom:8px;">by the <span class="c">numbers</span></div>
+    <div class="sg">
+      <div class="sc"><span class="sn" style="color:#34d399">5</span><span class="sl">steps to build</span></div>
+      <div class="sc"><span class="sn" style="color:#22d3ee">1</span><span class="sl">line to open modal</span></div>
+      <div class="sc"><span class="sn" style="color:#fbbf24">0</span><span class="sl">third-party libs</span></div>
+      <div class="sc"><span class="sn" style="color:#a78bfa">30s</span><span class="sl">to production ready</span></div>
+    </div>
+    <div class="bar-wrap" style="margin-top:10px">
+      <div class="bar-fill go" id="sbar" style="--w:100%;background:#22d3ee"></div>
+    </div>
+    <div style="font-size:8px;color:#475569;margin-top:4px">CDK overlay + inject() + OnPush + signals</div>
+  </div>
+
+  <!-- S10 CTA -->
+  <div class="slide" id="s10" style="background:radial-gradient(ellipse 70% 55% at 50% 40%,#0c1e38 0%,#0f172a 100%)">
+    <div class="hero zoom" style="font-size:3.8rem;color:#22d3ee;">ship it.</div>
+    <div class="hero" style="font-size:2.4rem;color:#f8fafc;margin-bottom:12px;">now.</div>
+    <div class="sub" style="font-size:10px;">follow for daily Angular<br>builds in 30 seconds</div>
+    <button class="cta-btn" onclick="sendPrompt('Show me more Angular CDK patterns I can build in 30 seconds')">more builds ↗</button>
+  </div>
+
+  <div class="dots" id="dots"></div>
+  <div class="nav">
+    <button class="nbtn" id="prevBtn">←</button>
+    <button class="nbtn" id="nextBtn">→</button>
+  </div>
+  <div class="tfoot"><div class="tfill" id="tf"></div></div>
+</div>
+</div>
+
+<script>
+const TOTAL = 11, DUR = 3200;
+let cur = 0, animating = false, paused = false, tStart = 0, raf = null;
+const slides = Array.from(document.querySelectorAll('.slide'));
+const dotsEl = document.getElementById('dots');
+const pb = document.getElementById('pb');
+const tf = document.getElementById('tf');
+
+for (let i = 0; i < TOTAL; i++) {
+  const d = document.createElement('div');
+  d.className = 'dot' + (i === 0 ? ' on' : '');
+  d.onclick = () => goTo(i);
+  dotsEl.appendChild(d);
+}
+
+function setMeta(i) {
+  document.querySelectorAll('.dot').forEach((d, j) => d.classList.toggle('on', j === i));
+  pb.style.width = ((i + 1) / TOTAL * 100) + '%';
+}
+
+function goTo(next) {
+  if (animating || next === cur || next < 0 || next >= TOTAL) return;
+  animating = true;
+  const prev = cur; cur = next;
+  slides[prev].classList.remove('visible','entering');
+  slides[prev].classList.add('exiting');
+  setTimeout(() => {
+    slides[prev].classList.remove('exiting');
+    const el = slides[cur];
+    el.classList.remove('exiting','visible');
+    el.classList.add('entering');
+    void el.offsetWidth;
+    setTimeout(() => {
+      el.classList.add('visible');
+      setMeta(cur);
+      onEnter(cur);
+      animating = false;
+      resetTimer();
+    }, 40);
+  }, 280);
+}
+
+function onEnter(i) {
+  if (i === 2) replayModal();
+  if (i === 3) typeCmd();
+  if (i === 9) replayBar();
+}
+
+function replayModal() {
+  const scene = document.getElementById('mscene');
+  if (!scene) return;
+  const clone = scene.cloneNode(true);
+  scene.parentNode.replaceChild(clone, scene);
+}
+
+function typeCmd() {
+  const el = document.getElementById('tyCmd');
+  const cur2 = document.getElementById('tyCursor');
+  if (!el) return;
+  el.textContent = '';
+  if (cur2) cur2.style.display = 'inline-block';
+  const cmd = 'ng add @angular/cdk';
+  let i = 0;
+  const iv = setInterval(() => {
+    el.textContent += cmd[i++];
+    if (i >= cmd.length) { clearInterval(iv); if (cur2) cur2.style.display = 'none'; }
+  }, 55);
+}
+
+function replayBar() {
+  const b = document.getElementById('sbar');
+  if (!b) return;
+  b.style.animation = 'none';
+  b.style.width = '0%';
+  void b.offsetWidth;
+  b.style.animation = 'barFill 1.2s cubic-bezier(.22,1,.36,1) forwards';
+}
+
+function resetTimer() {
+  cancelAnimationFrame(raf);
+  tStart = performance.now();
+  tf.style.width = '0%';
+  tick();
+}
+function tick() {
+  raf = requestAnimationFrame(() => {
+    if (paused) { tick(); return; }
+    const e = performance.now() - tStart;
+    tf.style.width = Math.min(e / DUR * 100, 100) + '%';
+    if (e >= DUR) goTo((cur + 1) % TOTAL);
+    else tick();
+  });
+}
+
+document.getElementById('prevBtn').onclick = () => goTo(Math.max(0, cur - 1));
+document.getElementById('nextBtn').onclick = () => goTo(Math.min(TOTAL - 1, cur + 1));
+
+const ph = document.getElementById('ph');
+let ty = 0;
+ph.addEventListener('touchstart', e => { ty = e.touches[0].clientY; paused = true; }, { passive: true });
+ph.addEventListener('touchend', e => {
+  const dy = ty - e.changedTouches[0].clientY;
+  paused = false;
+  if (Math.abs(dy) > 35) dy > 0 ? goTo(Math.min(TOTAL-1,cur+1)) : goTo(Math.max(0,cur-1));
+}, { passive: true });
+ph.addEventListener('mouseenter', () => paused = true);
+ph.addEventListener('mouseleave', () => paused = false);
+
+setMeta(0);
+typeCmd();
+resetTimer();
+</script>

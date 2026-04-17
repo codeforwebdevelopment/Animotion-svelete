@@ -1,0 +1,339 @@
+
+<style>
+@import url('https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;700&family=Bebas+Neue&display=swap');
+*{box-sizing:border-box;margin:0;padding:0}
+.wrap{display:flex;justify-content:center;padding:16px 0 28px}
+.phone{
+  width:340px;height:630px;background:#0f172a;
+  border-radius:28px;overflow:hidden;position:relative;
+  border:2px solid #1e293b;font-family:'JetBrains Mono',monospace;
+}
+.slide{
+  position:absolute;inset:0;display:flex;flex-direction:column;
+  justify-content:center;align-items:center;padding:28px 22px;
+  opacity:0;pointer-events:none;
+}
+.slide.active{opacity:1;pointer-events:all;}
+.tag{font-size:9px;letter-spacing:3px;text-transform:uppercase;
+  color:#22d3ee;margin-bottom:10px;align-self:flex-start;}
+.big{font-family:'Bebas Neue',sans-serif;font-size:2.8rem;color:#f8fafc;
+  line-height:1;text-align:center;margin-bottom:8px;}
+.big .r{color:#f87171}.big .c{color:#22d3ee}.big .g{color:#34d399}
+.sub{font-size:10px;color:#64748b;text-align:center;line-height:1.6;}
+.cb{width:100%;background:#0a1628;border:1px solid #1e3a5f;
+  border-radius:10px;padding:13px 15px;font-size:9.5px;line-height:1.85;
+  color:#64748b;position:relative;text-align:left;}
+.fl{color:#1e3a5f;margin-right:8px;user-select:none}
+.kw{color:#a78bfa}.cl{color:#38bdf8}.fn{color:#fbbf24}
+.str{color:#34d399}.cm{color:#475569;font-style:italic}
+.ln{display:block}
+.hw{display:block;margin:0 -15px;padding:0 13px;
+  border-left:2px solid #f87171;background:#450a0a33;color:#f87171;}
+.hg{display:block;margin:0 -15px;padding:0 13px;
+  border-left:2px solid #22d3ee;background:#22d3ee18;color:#22d3ee;}
+.nb{width:100%;border-radius:7px;padding:8px 12px;font-size:9px;
+  line-height:1.5;margin-top:8px;}
+.nb.bad{background:#450a0a;border:1px solid #991b1b;color:#f87171;}
+.nb.ok{background:#022c22;border:1px solid #065f46;color:#34d399;}
+.fl-label{position:absolute;top:8px;right:10px;font-size:7px;
+  letter-spacing:1px;color:#334155;}
+.sg{display:grid;grid-template-columns:1fr 1fr;gap:8px;width:100%;margin-top:8px;}
+.sc{background:#0a1628;border:1px solid #1e3a5f;border-radius:8px;
+  padding:10px;text-align:center;}
+.sn{font-family:'Bebas Neue',sans-serif;font-size:1.9rem;
+  letter-spacing:0.04em;display:block;}
+.sl{font-size:8px;letter-spacing:.08em;color:#475569;display:block;margin-top:2px;}
+.dbx{background:#1e293b;border:1px solid #334155;border-radius:7px;
+  padding:6px 10px;font-size:8px;color:#a5f3fc;text-align:center;flex:0 0 auto;}
+.dbx.on{border-color:#22d3ee;color:#22d3ee;}
+.dl{flex:1;height:2px;background:#1e293b;border-radius:1px;overflow:hidden;position:relative;}
+.dlf{position:absolute;inset:0 auto 0 0;background:#22d3ee;border-radius:1px;transition:width 0.6s ease;}
+.diag{width:100%;display:flex;align-items:center;gap:5px;margin-top:12px;}
+.sbw{width:100%;background:#1e293b;height:5px;border-radius:3px;overflow:hidden;margin-top:6px;}
+.sbf{height:100%;background:#22d3ee;border-radius:3px;transition:width 0.8s ease;}
+.hero{font-family:'Bebas Neue',sans-serif;font-size:4.2rem;line-height:1;letter-spacing:.03em;text-align:center;}
+.ctab{margin-top:16px;background:#22d3ee;border:none;border-radius:7px;
+  padding:10px 22px;font-family:'Bebas Neue',sans-serif;font-size:1rem;
+  letter-spacing:.1em;color:#0f172a;cursor:pointer;transition:transform .15s;}
+.ctab:active{transform:scale(.96);}
+
+.pbar{position:absolute;top:0;left:0;height:2px;background:#22d3ee;z-index:20;transition:width .3s;}
+.dots{position:absolute;right:10px;top:50%;transform:translateY(-50%);
+  display:flex;flex-direction:column;gap:5px;z-index:20;}
+.dot{width:3px;height:3px;border-radius:2px;background:#1e293b;cursor:pointer;
+  transition:height .3s,background .3s;}
+.dot.on{height:16px;background:#22d3ee;}
+.nav{position:absolute;bottom:14px;left:50%;transform:translateX(-50%);
+  display:flex;gap:8px;z-index:20;}
+.nb2{width:30px;height:30px;border-radius:50%;border:1px solid #1e3a5f;
+  background:#0a1628;color:#475569;font-size:13px;cursor:pointer;
+  display:flex;align-items:center;justify-content:center;
+  transition:border-color .2s,color .2s;}
+.nb2:hover{border-color:#22d3ee;color:#22d3ee;}
+.timer{position:absolute;bottom:0;left:0;width:100%;height:2px;background:#1e3a5f;z-index:20;}
+.tfill{height:100%;background:#22d3ee33;transition:none;}
+
+@keyframes entering{
+  from{opacity:0;transform:scale(.87) translateY(28px);}
+  to{opacity:1;transform:scale(1) translateY(0);}
+}
+@keyframes exiting{
+  from{opacity:1;transform:scale(1);}
+  to{opacity:0;transform:scale(1.07);}
+}
+.slide.entering{animation:entering .45s cubic-bezier(.22,1,.36,1) forwards;}
+.slide.exiting{animation:exiting .28s ease forwards;}
+@keyframes gp{
+  from{background:#22d3ee14;color:#a5f3fc;}
+  to{background:#22d3ee30;color:#fff;}
+}
+.hg{animation:gp 1.4s ease-in-out infinite alternate;}
+@keyframes zp{
+  0%{transform:scale(.7);opacity:0;}
+  65%{transform:scale(1.05);}
+  100%{transform:scale(1);opacity:1;}
+}
+.zoom{animation:zp .55s cubic-bezier(.22,1,.36,1) both;}
+</style>
+
+<div class="wrap">
+<div class="phone" id="ph">
+  <div class="pbar" id="pb" style="width:12.5%"></div>
+
+  <!-- s0: hook -->
+  <div class="slide active" id="s0">
+    <div class="tag">Angular HTTP · 60 sec</div>
+    <div class="big zoom" style="margin-bottom:10px">
+      Stop writing<br><span class="r">broken</span><br>HTTP calls
+    </div>
+    <div class="sub">// old subscribe() vs modern signals</div>
+  </div>
+
+  <!-- s1: old way code -->
+  <div class="slide" id="s1">
+    <div class="tag" style="color:#f87171">❌ old way</div>
+    <div class="big" style="font-size:1.8rem;text-align:left;align-self:flex-start;margin-bottom:8px">subscribe() pain</div>
+    <div class="cb">
+      <span class="fl-label">user.component.ts</span>
+      <span class="ln"><span class="fl">1</span><span class="kw">export class</span> <span class="cl">UserComponent</span> <span class="kw">implements</span> <span class="cl">OnDestroy</span> {</span>
+      <span class="ln"><span class="fl">2</span>  <span class="kw">private</span> destroy$ = <span class="kw">new</span> <span class="cl">Subject</span>&lt;<span class="cl">void</span>&gt;()</span>
+      <span class="ln"><span class="fl">3</span>  users: <span class="cl">User</span>[] = []</span>
+      <span class="hw"><span class="fl">4</span>  <span class="cm">// 3 manual state flags 😬</span></span>
+      <span class="hw"><span class="fl">5</span>  loading = <span class="kw">false</span>; error = <span class="kw">null</span></span>
+      <span class="ln"><span class="fl">6</span>  <span class="fn">ngOnInit</span>() {</span>
+      <span class="hw"><span class="fl">7</span>    <span class="kw">this</span>.http.<span class="fn">get</span>&lt;<span class="cl">User</span>[]&gt;(<span class="str">'/api/users'</span>)</span>
+      <span class="hw"><span class="fl">8</span>      .<span class="fn">pipe</span>(<span class="fn">takeUntil</span>(<span class="kw">this</span>.destroy$))</span>
+      <span class="hw"><span class="fl">9</span>      .<span class="fn">subscribe</span>(u =&gt; <span class="kw">this</span>.users = u)</span>
+      <span class="ln"><span class="fl">10</span>  }</span>
+      <span class="hw"><span class="fl">11</span>  <span class="fn">ngOnDestroy</span>() { <span class="kw">this</span>.destroy$.<span class="fn">next</span>() }</span>
+      <span class="ln"><span class="fl">12</span>}</span>
+    </div>
+    <div class="nb bad">17 lines · manual teardown · memory-leak risk</div>
+  </div>
+
+  <!-- s2: diagram -->
+  <div class="slide" id="s2">
+    <div class="tag" style="color:#f87171">why it breaks</div>
+    <div class="big" style="font-size:1.8rem;margin-bottom:10px">the lifecycle trap</div>
+    <div class="diag" id="diag">
+      <div class="dbx" id="d0">Component</div>
+      <div class="dl"><div class="dlf" id="dl0" style="width:0%"></div></div>
+      <div class="dbx" id="d1">HTTP</div>
+      <div class="dl"><div class="dlf" id="dl1" style="width:0%"></div></div>
+      <div class="dbx" id="d2">data</div>
+    </div>
+    <div class="nb bad" style="margin-top:12px">forget ngOnDestroy → leak → crash</div>
+    <div class="nb bad" style="margin-top:6px">subscribe outlives the component</div>
+  </div>
+
+  <!-- s3: toSignal fix -->
+  <div class="slide" id="s3">
+    <div class="tag" style="color:#34d399">✓ signals way</div>
+    <div class="big" style="font-size:1.8rem;text-align:left;align-self:flex-start;margin-bottom:8px">toSignal() · 4 lines</div>
+    <div class="cb">
+      <span class="fl-label">user.component.ts</span>
+      <span class="ln"><span class="fl">1</span><span class="kw">import</span> { <span class="cl">toSignal</span> } <span class="kw">from</span> <span class="str">'@angular/core/rxjs-interop'</span></span>
+      <span class="ln"><span class="fl">2</span></span>
+      <span class="ln"><span class="fl">3</span><span class="kw">export class</span> <span class="cl">UserComponent</span> {</span>
+      <span class="hg"><span class="fl">4</span>  <span class="kw">readonly</span> users = <span class="fn">toSignal</span>(</span>
+      <span class="hg"><span class="fl">5</span>    <span class="kw">this</span>.http.<span class="fn">get</span>&lt;<span class="cl">User</span>[]&gt;(<span class="str">'/api/users'</span>),</span>
+      <span class="hg"><span class="fl">6</span>    { initialValue: [] }</span>
+      <span class="hg"><span class="fl">7</span>  )</span>
+      <span class="ln"><span class="fl">8</span>}</span>
+    </div>
+    <div class="nb ok">auto-unsubscribes · no teardown · OnPush ready</div>
+  </div>
+
+  <!-- s4: httpResource Angular 19 -->
+  <div class="slide" id="s4">
+    <div class="tag">Angular 19+ · level up</div>
+    <div class="big" style="font-size:1.7rem;text-align:left;align-self:flex-start;margin-bottom:8px"><span class="c">httpResource</span></div>
+    <div class="cb">
+      <span class="fl-label">user.component.ts</span>
+      <span class="ln"><span class="fl">1</span><span class="kw">import</span> { <span class="cl">httpResource</span> } <span class="kw">from</span> <span class="str">'@angular/common/http'</span></span>
+      <span class="ln"><span class="fl">2</span></span>
+      <span class="ln"><span class="fl">3</span><span class="kw">export class</span> <span class="cl">UserComponent</span> {</span>
+      <span class="hg"><span class="fl">4</span>  usersResource = <span class="fn">httpResource</span>&lt;<span class="cl">User</span>[]&gt;(<span class="str">'/api/users'</span>)</span>
+      <span class="ln"><span class="fl">5</span></span>
+      <span class="ln"><span class="fl">6</span>  <span class="cm">// all built-in signals:</span></span>
+      <span class="hg"><span class="fl">7</span>  users   = <span class="kw">this</span>.usersResource.value</span>
+      <span class="hg"><span class="fl">8</span>  loading = <span class="kw">this</span>.usersResource.isLoading</span>
+      <span class="hg"><span class="fl">9</span>  error   = <span class="kw">this</span>.usersResource.error</span>
+      <span class="ln"><span class="fl">10</span>}</span>
+    </div>
+    <div class="nb ok">1 line · loading + error + value = reactive signals</div>
+  </div>
+
+  <!-- s5: signal stream viz -->
+  <div class="slide" id="s5">
+    <div class="tag">signal reactivity</div>
+    <div class="big" style="font-size:1.8rem;margin-bottom:10px">data <span class="c">streaming in</span></div>
+    <div class="cb">
+      <span class="fl-label">template</span>
+      <span class="ln"><span class="fl">1</span><span class="cm">&lt;!-- auto-tracks the signal --&gt;</span></span>
+      <span class="hg"><span class="fl">2</span>&lt;<span class="cl">li</span> <span class="kw">*ngFor</span>=<span class="str">"let u of users()"</span>&gt;</span>
+      <span class="hg"><span class="fl">3</span>  {{ '{{' }} u.name }}</span>
+      <span class="hg"><span class="fl">4</span>&lt;/<span class="cl">li</span>&gt;</span>
+    </div>
+    <div style="width:100%;margin-top:10px;">
+      <div style="font-size:8px;color:#475569;margin-bottom:4px;">signal value streaming →</div>
+      <div class="sbw"><div class="sbf" id="sfill" style="width:0%"></div></div>
+      <div style="font-size:8px;color:#22d3ee;margin-top:4px;" id="scount">users() = [0 items]</div>
+    </div>
+  </div>
+
+  <!-- s6: stats -->
+  <div class="slide" id="s6">
+    <div class="tag">flash summary</div>
+    <div class="big" style="font-size:2rem;margin-bottom:8px">by the <span class="c">numbers</span></div>
+    <div class="sg">
+      <div class="sc"><span class="sn" style="color:#f87171">17</span><span class="sl">lines — subscribe()</span></div>
+      <div class="sc"><span class="sn" style="color:#34d399">1</span><span class="sl">line — toSignal()</span></div>
+      <div class="sc"><span class="sn" style="color:#f87171">3</span><span class="sl">manual state flags</span></div>
+      <div class="sc"><span class="sn" style="color:#34d399">0</span><span class="sl">memory leaks</span></div>
+    </div>
+    <div class="nb ok" style="margin-top:8px">migrate today · ships faster · bugs fewer</div>
+  </div>
+
+  <!-- s7: cta -->
+  <div class="slide" id="s7">
+    <div class="hero" style="color:#22d3ee">write less.</div>
+    <div class="hero" style="color:#f8fafc">ship more.</div>
+    <div class="sub" style="margin-top:10px;font-size:9px">migrate subscribe() → toSignal() today</div>
+    <button class="ctab" onclick="sendPrompt('Show me more Angular signals migration tips')">more signals tips ↗</button>
+  </div>
+
+  <div class="dots" id="dots"></div>
+  <div class="nav">
+    <button class="nb2" id="pb2">←</button>
+    <button class="nb2" id="nb2">→</button>
+  </div>
+  <div class="timer"><div class="tfill" id="tf" style="width:0%"></div></div>
+</div>
+</div>
+
+<script>
+const TOTAL=8, DUR=3400;
+let cur=0, animating=false, paused=false;
+let tStart=0, raf=null;
+
+const slides=document.querySelectorAll('.slide');
+const dotsEl=document.getElementById('dots');
+const pbar=document.getElementById('pb');
+const tf=document.getElementById('tf');
+
+for(let i=0;i<TOTAL;i++){
+  const d=document.createElement('div');
+  d.className='dot'+(i===0?' on':'');
+  d.onclick=()=>goTo(i);
+  dotsEl.appendChild(d);
+}
+
+function setMeta(i){
+  document.querySelectorAll('.dot').forEach((d,j)=>d.classList.toggle('on',j===i));
+  pbar.style.width=((i+1)/TOTAL*100)+'%';
+}
+
+function goTo(next){
+  if(animating||next===cur||next<0||next>=TOTAL)return;
+  animating=true;
+  const prev=cur; cur=next;
+  slides[prev].classList.remove('active','entering');
+  slides[prev].classList.add('exiting');
+  setTimeout(()=>{
+    slides[prev].classList.remove('exiting');
+    const el=slides[cur];
+    el.classList.remove('exiting','active');
+    el.classList.add('entering');
+    void el.offsetWidth;
+    setTimeout(()=>{
+      el.classList.add('active');
+      setMeta(cur);
+      if(cur===2) runDiag();
+      if(cur===5) runSig();
+      animating=false;
+      resetTimer();
+    },50);
+  },290);
+}
+
+/* diagram animation */
+function runDiag(){
+  const d0=document.getElementById('d0');
+  const d1=document.getElementById('d1');
+  const d2=document.getElementById('d2');
+  const l0=document.getElementById('dl0');
+  const l1=document.getElementById('dl1');
+  d0.classList.add('on');
+  setTimeout(()=>{ l0.style.width='100%'; d1.classList.add('on'); },300);
+  setTimeout(()=>{ l1.style.width='100%'; d2.classList.add('on'); },1100);
+  setTimeout(()=>{ d0.classList.remove('on'); d1.classList.remove('on'); d2.classList.remove('on'); l0.style.width='0%'; l1.style.width='0%'; },2800);
+}
+
+/* signal bar animation */
+function runSig(){
+  const bar=document.getElementById('sfill');
+  const cnt=document.getElementById('scount');
+  let w=0;
+  const iv=setInterval(()=>{
+    w=Math.min(w+2,100);
+    bar.style.width=w+'%';
+    cnt.textContent='users() = ['+Math.round(w/10)+' items]';
+    if(w>=100)clearInterval(iv);
+  },20);
+}
+
+/* timer */
+function resetTimer(){
+  cancelAnimationFrame(raf);
+  tStart=performance.now();
+  tf.style.width='0%';
+  tick();
+}
+function tick(){
+  raf=requestAnimationFrame(()=>{
+    if(paused){tick();return;}
+    const e=performance.now()-tStart;
+    tf.style.width=Math.min(e/DUR*100,100)+'%';
+    if(e>=DUR) goTo((cur+1)%TOTAL);
+    else tick();
+  });
+}
+
+document.getElementById('pb2').onclick=()=>goTo(Math.max(0,cur-1));
+document.getElementById('nb2').onclick=()=>goTo(Math.min(TOTAL-1,cur+1));
+
+const ph=document.getElementById('ph');
+let ty=0;
+ph.addEventListener('touchstart',e=>{ty=e.touches[0].clientY;paused=true;},{passive:true});
+ph.addEventListener('touchend',e=>{
+  const dy=ty-e.changedTouches[0].clientY;
+  paused=false;
+  if(Math.abs(dy)>35) dy>0?goTo(Math.min(TOTAL-1,cur+1)):goTo(Math.max(0,cur-1));
+},{passive:true});
+ph.addEventListener('mouseenter',()=>paused=true);
+ph.addEventListener('mouseleave',()=>paused=false);
+
+setMeta(0);
+resetTimer();
+</script>

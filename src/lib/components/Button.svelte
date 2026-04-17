@@ -15,12 +15,12 @@
 }>();
 
   function handleClick() {
-    alert("Button clicked!");
+        goto('/demo');
   }
 </script>
 
 <button onclick={handleClick}>
-  {label}
+  {label} demo
 </button>
 
 <button onclick={navigate}>

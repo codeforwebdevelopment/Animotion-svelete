@@ -11,7 +11,7 @@
 </script>
 
 <Presentation options={{ history: true, transition: 'slide', controls: true, progress: true }}>
-	{#each snippets as snippet}
+	<!-- {#each snippets as snippet}
 		<Slide class="h-full place-content-center place-items-center">
 			<Transition>
 				<p class="text-6xl font-bold">{snippet.title}</p>
@@ -43,7 +43,7 @@
 				]}
 			/>
 		</Slide>
-	{/each}
+	{/each} -->
 
 	<Slide class="h-full place-content-center place-items-center">
 		<p class="text-7xl font-bold">Angular Cheat Sheet</p>

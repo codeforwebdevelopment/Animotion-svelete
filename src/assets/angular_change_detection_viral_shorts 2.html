@@ -1,0 +1,480 @@
+
+<style>
+@import url('https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;700&family=Inter:wght@900&display=swap');
+*{box-sizing:border-box;margin:0;padding:0}
+body{background:transparent}
+
+.phone-wrap{
+  display:flex;justify-content:center;align-items:flex-start;
+  padding:16px 0 24px;
+}
+.phone{
+  width:340px;height:620px;
+  background:#0f172a;border-radius:28px;
+  overflow:hidden;position:relative;
+  border:2px solid #1e293b;
+}
+
+.slide{
+  position:absolute;inset:0;
+  display:flex;flex-direction:column;
+  justify-content:center;align-items:center;
+  padding:28px 22px;
+  opacity:0;
+  transform:scale(0.92) translateY(24px);
+  transition:opacity 0s, transform 0s;
+  pointer-events:none;
+}
+.slide.entering{
+  animation:slideEnter 0.45s cubic-bezier(0.22,1,0.36,1) forwards;
+}
+.slide.exiting{
+  animation:slideExit 0.3s ease forwards;
+}
+.slide.visible{opacity:1;transform:scale(1) translateY(0);pointer-events:all;}
+
+@keyframes slideEnter{
+  from{opacity:0;transform:scale(0.88) translateY(32px);}
+  to{opacity:1;transform:scale(1) translateY(0);}
+}
+@keyframes slideExit{
+  from{opacity:1;transform:scale(1);}
+  to{opacity:0;transform:scale(1.08);}
+}
+
+.zoom-in{animation:zoomPunch 0.5s cubic-bezier(0.22,1,0.36,1) forwards!important;}
+@keyframes zoomPunch{
+  0%{transform:scale(0.7);opacity:0;}
+  60%{transform:scale(1.06);}
+  100%{transform:scale(1);opacity:1;}
+}
+
+.tag{
+  font-family:'JetBrains Mono',monospace;font-size:10px;letter-spacing:3px;
+  color:#22d3ee;text-transform:uppercase;margin-bottom:14px;
+  align-self:flex-start;
+}
+.big-title{
+  font-family:'Inter',sans-serif;font-weight:900;font-size:36px;
+  color:#ffffff;line-height:1.0;text-align:center;
+  margin-bottom:8px;
+}
+.big-title .accent{color:#22d3ee;}
+.big-title .danger{color:#f87171;}
+.sub{
+  font-family:'JetBrains Mono',monospace;font-size:11px;
+  color:#a5f3fc;text-align:center;line-height:1.5;
+  margin-bottom:18px;
+}
+
+.code-box{
+  width:100%;background:#0a1628;
+  border:1px solid #1e3a5f;border-radius:10px;
+  padding:14px 16px;
+  font-family:'JetBrains Mono',monospace;font-size:10.5px;
+  line-height:1.8;color:#64748b;
+  position:relative;
+}
+.code-box .ln{color:#1e3a5f;margin-right:8px;user-select:none;}
+.kw{color:#7c3aed;}
+.cl{color:#22d3ee;}
+.fn{color:#a5f3fc;}
+.str{color:#34d399;}
+.cm{color:#334155;font-style:italic;}
+.hl{
+  background:#22d3ee22;
+  border-left:2px solid #22d3ee;
+  display:block;
+  margin:0 -16px;
+  padding:0 14px;
+  color:#ffffff;
+  position:relative;
+}
+.hl-glow{
+  background:#22d3ee33;
+  border-left:2px solid #22d3ee;
+  display:block;
+  margin:0 -16px;
+  padding:0 14px;
+  color:#22d3ee;
+  animation:glowPulse 1.2s ease-in-out infinite alternate;
+}
+@keyframes glowPulse{
+  from{background:#22d3ee22;color:#a5f3fc;}
+  to{background:#22d3ee44;color:#ffffff;}
+}
+
+.code-label{
+  position:absolute;top:8px;right:10px;
+  font-family:'JetBrains Mono',monospace;font-size:9px;
+  color:#334155;letter-spacing:1px;
+}
+
+.warn-box{
+  width:100%;background:#450a0a;
+  border:1px solid #991b1b;border-radius:8px;
+  padding:10px 14px;margin-top:10px;
+  font-family:'JetBrains Mono',monospace;font-size:10px;
+  color:#f87171;line-height:1.5;
+}
+.ok-box{
+  width:100%;background:#022c22;
+  border:1px solid #065f46;border-radius:8px;
+  padding:10px 14px;margin-top:10px;
+  font-family:'JetBrains Mono',monospace;font-size:10px;
+  color:#34d399;line-height:1.5;
+}
+
+.stat-grid{width:100%;display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-top:8px;}
+.stat-card{
+  background:#0a1628;border:1px solid #1e3a5f;border-radius:10px;
+  padding:14px 12px;text-align:center;
+}
+.stat-num{
+  font-family:'Inter',sans-serif;font-weight:900;font-size:28px;
+  color:#22d3ee;display:block;
+}
+.stat-num.red{color:#f87171;}
+.stat-num.green{color:#34d399;}
+.stat-lab{
+  font-family:'JetBrains Mono',monospace;font-size:9px;
+  color:#475569;margin-top:4px;display:block;
+  line-height:1.3;
+}
+
+.flow-wrap{width:100%;margin-top:6px;}
+.flow-step{
+  display:flex;align-items:center;gap:10px;
+  margin-bottom:8px;
+}
+.flow-dot{
+  width:8px;height:8px;border-radius:50%;flex-shrink:0;
+}
+.flow-text{
+  font-family:'JetBrains Mono',monospace;font-size:10px;
+  color:#a5f3fc;line-height:1.3;
+}
+.flow-arrow{
+  font-size:12px;color:#334155;align-self:flex-start;margin-left:18px;
+  margin-bottom:4px;
+}
+
+.cta-ring{
+  width:60px;height:60px;border-radius:50%;
+  border:2px solid #22d3ee;
+  display:flex;align-items:center;justify-content:center;
+  margin-bottom:16px;
+}
+.cta-btn{
+  margin-top:20px;
+  background:#22d3ee;border:none;border-radius:8px;
+  padding:12px 24px;
+  font-family:'Inter',sans-serif;font-weight:900;font-size:13px;
+  color:#0f172a;cursor:pointer;
+  transition:transform 0.15s;
+}
+.cta-btn:active{transform:scale(0.95);}
+
+.flash-grid{width:100%;display:grid;grid-template-columns:1fr 1fr;gap:8px;margin-top:6px;}
+.flash-card{
+  background:#0a1628;border:1px solid #1e3a5f;border-radius:8px;
+  padding:10px;text-align:center;
+}
+.flash-title{font-family:'JetBrains Mono',monospace;font-size:9px;color:#22d3ee;margin-bottom:4px;}
+.flash-val{font-family:'Inter',sans-serif;font-weight:900;font-size:13px;color:#ffffff;}
+
+.progress-bar{
+  position:absolute;top:0;left:0;height:2px;
+  background:linear-gradient(90deg,#22d3ee,#a5f3fc);
+  transition:width 0.35s ease;z-index:20;
+}
+
+.dots{
+  position:absolute;right:12px;top:50%;transform:translateY(-50%);
+  display:flex;flex-direction:column;gap:6px;z-index:20;
+}
+.dot{
+  width:3px;height:3px;border-radius:2px;
+  background:#1e293b;cursor:pointer;
+  transition:height 0.3s,background 0.3s;
+}
+.dot.on{height:18px;background:#22d3ee;}
+
+.nav{
+  position:absolute;bottom:16px;left:50%;transform:translateX(-50%);
+  display:flex;gap:10px;z-index:20;
+}
+.nbtn{
+  width:32px;height:32px;border-radius:50%;
+  border:1px solid #1e3a5f;background:#0a1628;
+  color:#475569;font-size:14px;cursor:pointer;
+  display:flex;align-items:center;justify-content:center;
+  transition:border-color 0.2s,color 0.2s;
+}
+.nbtn:hover{border-color:#22d3ee;color:#22d3ee;}
+
+.timer-bar{
+  position:absolute;bottom:0;left:0;height:2px;
+  background:#22d3ee33;z-index:20;
+}
+.timer-fill{
+  height:100%;background:#22d3ee;
+  transition:none;
+}
+
+.typed{
+  font-family:'JetBrains Mono',monospace;font-size:10.5px;
+  color:#22d3ee;
+}
+.cursor{
+  display:inline-block;width:2px;height:12px;background:#22d3ee;
+  vertical-align:middle;animation:blink 0.7s step-end infinite;
+}
+@keyframes blink{50%{opacity:0;}}
+</style>
+
+<div class="phone-wrap">
+<div class="phone" id="phone">
+  <div class="progress-bar" id="pbar" style="width:14.2%"></div>
+
+  <!-- S0: Hook -->
+  <div class="slide visible" id="s0">
+    <div class="tag">Angular · 60 sec</div>
+    <div class="big-title zoom-in">You've been<br>using<br><span class="danger">CD wrong</span></div>
+    <div class="sub" style="margin-top:12px">Change Detection is<br>killing your app speed</div>
+    <div style="margin-top:16px;font-family:'JetBrains Mono',monospace;font-size:10px;color:#334155;">// the fix is 1 line</div>
+  </div>
+
+  <!-- S1: The Mistake -->
+  <div class="slide" id="s1">
+    <div class="tag">the mistake</div>
+    <div class="big-title" style="font-size:24px;text-align:left;align-self:flex-start;margin-bottom:12px">Default strategy<br><span class="danger">checks everything</span></div>
+    <div class="code-box">
+      <span class="code-label">component.ts</span>
+      <span style="display:block"><span class="ln">1</span><span class="kw">@Component</span>({</span>
+      <span style="display:block"><span class="ln">2</span>  selector: <span class="str">'app-list'</span>,</span>
+      <span class="hl"><span class="ln">3</span>  <span class="cm">// no changeDetection =</span></span>
+      <span class="hl"><span class="ln">4</span>  <span class="cm">// Default = EVERY event</span></span>
+      <span style="display:block"><span class="ln">5</span>  template: <span class="str">`...`</span></span>
+      <span style="display:block"><span class="ln">6</span>})</span>
+      <span style="display:block"><span class="ln">7</span><span class="kw">export class</span> <span class="cl">ListComponent</span> {}</span>
+    </div>
+    <div class="warn-box">Angular re-renders the ENTIRE tree<br>on every click, scroll, setTimeout</div>
+  </div>
+
+  <!-- S2: How CD works (diagram) -->
+  <div class="slide" id="s2">
+    <div class="tag">how it works</div>
+    <div class="big-title" style="font-size:22px;margin-bottom:14px">Default CD<br><span class="danger">tree walk</span></div>
+    <div class="flow-wrap">
+      <div class="flow-step">
+        <div class="flow-dot" style="background:#f87171"></div>
+        <div class="flow-text">Event fires (click / timer / XHR)</div>
+      </div>
+      <div class="flow-arrow">↓</div>
+      <div class="flow-step">
+        <div class="flow-dot" style="background:#f87171"></div>
+        <div class="flow-text">Zone.js patches async</div>
+      </div>
+      <div class="flow-arrow">↓</div>
+      <div class="flow-step">
+        <div class="flow-dot" style="background:#f87171"></div>
+        <div class="flow-text">Angular walks EVERY component</div>
+      </div>
+      <div class="flow-arrow">↓</div>
+      <div class="flow-step">
+        <div class="flow-dot" style="background:#f87171"></div>
+        <div class="flow-text">Dirty-checks all bindings</div>
+      </div>
+      <div class="flow-arrow">↓</div>
+      <div class="flow-step">
+        <div class="flow-dot" style="background:#34d399"></div>
+        <div class="flow-text">Re-renders changed views</div>
+      </div>
+    </div>
+    <div class="warn-box" style="margin-top:10px">O(n) on every event — brutal at scale</div>
+  </div>
+
+  <!-- S3: The Fix -->
+  <div class="slide" id="s3">
+    <div class="tag">the fix</div>
+    <div class="big-title" style="font-size:22px;text-align:left;align-self:flex-start;margin-bottom:12px"><span class="accent">OnPush</span><br>strategy</div>
+    <div class="code-box">
+      <span class="code-label">component.ts</span>
+      <span style="display:block"><span class="ln">1</span><span class="kw">import</span> { <span class="cl">ChangeDetectionStrategy</span> }</span>
+      <span style="display:block"><span class="ln">2</span>  <span class="kw">from</span> <span class="str">'@angular/core'</span>;</span>
+      <span style="display:block"><span class="ln">3</span> </span>
+      <span style="display:block"><span class="ln">4</span><span class="kw">@Component</span>({</span>
+      <span class="hl-glow"><span class="ln">5</span>  changeDetection:</span>
+      <span class="hl-glow"><span class="ln">6</span>    <span class="cl">ChangeDetectionStrategy</span>.<span class="fn">OnPush</span>,</span>
+      <span style="display:block"><span class="ln">7</span>  template: <span class="str">`...`</span></span>
+      <span style="display:block"><span class="ln">8</span>})</span>
+      <span style="display:block"><span class="ln">9</span><span class="kw">export class</span> <span class="cl">ListComponent</span> {}</span>
+    </div>
+  </div>
+
+  <!-- S4: OnPush rules -->
+  <div class="slide" id="s4">
+    <div class="tag">OnPush only runs when</div>
+    <div class="big-title" style="font-size:22px;text-align:left;align-self:flex-start;margin-bottom:14px"><span class="accent">3 rules</span><br>that matter</div>
+    <div class="flow-wrap">
+      <div class="flow-step">
+        <div class="flow-dot" style="background:#22d3ee"></div>
+        <div class="flow-text"><span style="color:#22d3ee">@Input()</span> reference changes</div>
+      </div>
+      <div class="flow-step">
+        <div class="flow-dot" style="background:#22d3ee"></div>
+        <div class="flow-text">An <span style="color:#22d3ee">Observable</span> via async pipe emits</div>
+      </div>
+      <div class="flow-step">
+        <div class="flow-dot" style="background:#22d3ee"></div>
+        <div class="flow-text"><span style="color:#22d3ee">markForCheck()</span> called manually</div>
+      </div>
+    </div>
+    <div class="ok-box">Skip rendering when nothing changed<br>— massive perf win on large lists</div>
+  </div>
+
+  <!-- S5: Async pipe combo -->
+  <div class="slide" id="s5">
+    <div class="tag">power combo</div>
+    <div class="big-title" style="font-size:22px;text-align:left;align-self:flex-start;margin-bottom:12px">OnPush +<br><span class="accent">async pipe</span></div>
+    <div class="code-box">
+      <span class="code-label">template</span>
+      <span style="display:block"><span class="ln">1</span><span class="cm">// component.ts</span></span>
+      <span style="display:block"><span class="ln">2</span><span class="kw">readonly</span> items$ = <span class="kw">this</span>.<span class="cl">svc</span></span>
+      <span style="display:block"><span class="ln">3</span>  .<span class="fn">getItems</span>()</span>
+      <span class="hl"><span class="ln">4</span>  .<span class="fn">pipe</span>(<span class="fn">shareReplay</span>(1));</span>
+      <span style="display:block"><span class="ln">5</span> </span>
+      <span style="display:block"><span class="ln">6</span><span class="cm">// template</span></span>
+      <span class="hl-glow"><span class="ln">7</span>&lt;<span class="cl">li</span> *<span class="fn">ngFor</span>=<span class="str">"let i of items$ | async"</span>&gt;</span>
+    </div>
+    <div class="ok-box">No subscribe, no leak, CD only on emit</div>
+  </div>
+
+  <!-- S6: Stats / Flash Summary -->
+  <div class="slide" id="s6">
+    <div class="tag">flash summary</div>
+    <div class="big-title" style="font-size:26px;margin-bottom:14px">By the<br><span class="accent">numbers</span></div>
+    <div class="stat-grid">
+      <div class="stat-card">
+        <span class="stat-num red">100%</span>
+        <span class="stat-lab">Default: checks every component</span>
+      </div>
+      <div class="stat-card">
+        <span class="stat-num green">~5%</span>
+        <span class="stat-lab">OnPush: only what changed</span>
+      </div>
+      <div class="stat-card">
+        <span class="stat-num green">1</span>
+        <span class="stat-lab">line to add OnPush</span>
+      </div>
+      <div class="stat-card">
+        <span class="stat-num red">0</span>
+        <span class="stat-lab">excuses to not use it</span>
+      </div>
+    </div>
+    <div class="flash-grid" style="margin-top:8px">
+      <div class="flash-card"><div class="flash-title">Default</div><div class="flash-val" style="color:#f87171">Slow</div></div>
+      <div class="flash-card"><div class="flash-title">OnPush</div><div class="flash-val" style="color:#34d399">Fast</div></div>
+    </div>
+  </div>
+
+  <!-- Dots -->
+  <div class="dots" id="dots"></div>
+  <div class="nav">
+    <button class="nbtn" id="pb">←</button>
+    <button class="nbtn" id="nb">→</button>
+  </div>
+  <div class="timer-bar" style="width:100%"><div class="timer-fill" id="tfill" style="width:0%"></div></div>
+</div>
+</div>
+
+<script>
+const TOTAL = 7;
+const DURATION = 3200;
+let cur = 0, animating = false, paused = false;
+let timerStart = 0, timerRAF = null;
+
+const slides = Array.from(document.querySelectorAll('.slide'));
+const dotsEl = document.getElementById('dots');
+const pbar = document.getElementById('pbar');
+const tfill = document.getElementById('tfill');
+
+for(let i=0;i<TOTAL;i++){
+  const d = document.createElement('div');
+  d.className='dot'+(i===0?' on':'');
+  d.onclick=()=>goTo(i,true);
+  dotsEl.appendChild(d);
+}
+
+function updateMeta(idx){
+  document.querySelectorAll('.dot').forEach((d,i)=>d.classList.toggle('on',i===idx));
+  pbar.style.width=((idx+1)/TOTAL*100)+'%';
+}
+
+function goTo(next, manual=false){
+  if(animating||next===cur) return;
+  if(next<0||next>=TOTAL) return;
+  animating=true;
+  const prev=cur; cur=next;
+
+  const leaving=slides[prev];
+  leaving.classList.remove('visible','entering');
+  leaving.classList.add('exiting');
+
+  setTimeout(()=>{
+    leaving.classList.remove('exiting');
+    const entering=slides[cur];
+    entering.classList.remove('exiting','visible');
+    entering.classList.add('entering');
+    void entering.offsetWidth;
+    setTimeout(()=>{
+      entering.classList.add('visible');
+      updateMeta(cur);
+      animating=false;
+      resetTimer();
+    },50);
+  },300);
+}
+
+function resetTimer(){
+  cancelAnimationFrame(timerRAF);
+  timerStart=performance.now();
+  tfill.style.transition='none';
+  tfill.style.width='0%';
+  void tfill.offsetWidth;
+  runTimer();
+}
+
+function runTimer(){
+  timerRAF=requestAnimationFrame(()=>{
+    if(paused){runTimer();return;}
+    const elapsed=performance.now()-timerStart;
+    const pct=Math.min(elapsed/DURATION*100,100);
+    tfill.style.width=pct+'%';
+    if(elapsed>=DURATION){
+      goTo((cur+1)%TOTAL);
+    } else {
+      runTimer();
+    }
+  });
+}
+
+document.getElementById('pb').onclick=()=>{goTo(Math.max(0,cur-1),true);};
+document.getElementById('nb').onclick=()=>{goTo(Math.min(TOTAL-1,cur+1),true);};
+
+const phone=document.getElementById('phone');
+let touchY=0;
+phone.addEventListener('touchstart',e=>{touchY=e.touches[0].clientY;paused=true;},{passive:true});
+phone.addEventListener('touchend',e=>{
+  const dy=touchY-e.changedTouches[0].clientY;
+  paused=false;
+  if(Math.abs(dy)>35) dy>0?goTo(Math.min(TOTAL-1,cur+1),true):goTo(Math.max(0,cur-1),true);
+},{passive:true});
+
+phone.addEventListener('mouseenter',()=>paused=true);
+phone.addEventListener('mouseleave',()=>paused=false);
+
+updateMeta(0);
+resetTimer();
+</script>
