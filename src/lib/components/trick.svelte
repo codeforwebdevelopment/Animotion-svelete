@@ -3,12 +3,14 @@
   let currentSlide = $state(0);
   import { onMount } from 'svelte';
   import { scale, fade, fly } from 'svelte/transition';
-  const duration = 1000;
+  const duration = 6000;
 
   const slides = [
     { type: 'hook', title: "Angular Feature You're NOT Using 😳" },
     { type: 'problem', code: `ngOnDestroy() {\n  this.sub.unsubscribe();\n}` },
-    { type: 'feature', code: `import { takeUntilDestroyed } from '@angular/core/rxjs-interop';` },
+    { type: 'feature', code: `import {\n 
+    takeUntilDestroyed } from \n 
+    '@angular/core/rxjs-interop';` },
     {
       type: 'basic',
       code: `this.http.get('/api')\n  .pipe(takeUntilDestroyed())\n  .subscribe();`,
@@ -113,14 +115,14 @@
       </pre>
 
     {:else if slides[currentSlide].type === 'feature'}
-      <pre in:fade class="glow">
+      <div in:fade class="glow">
 {slides[currentSlide].code}
-      </pre>
+      </div>
 
     {:else if slides[currentSlide].type === 'basic'}
-      <pre in:fade>
+      <div in:fade>
 {@html formatCode(slides[currentSlide].code, slides[currentSlide].highlight)}
-      </pre>
+      </div>
 
     {:else if slides[currentSlide].type === 'diagram'}
       <div in:fade>
@@ -130,26 +132,26 @@
       </div>
 
     {:else if slides[currentSlide].type === 'advanced'}
-      <pre in:fly={{ y: 100, duration: 300 }}>
+      <div in:fly={{ y: 100, duration: 300 }}>
 {slides[currentSlide].code}
-      </pre>
+      </div>
 
     {:else if slides[currentSlide].type === 'compare'}
       <div class="split" in:fade>
         <div class="box">
-          ❌ Old
-          <pre>this.sub = new Subscription()</pre>
+          <div>❌ Old</div>
+          <div>this.sub = new Subscription()</div>
         </div>
         <div class="box highlight">
-          ✅ New
-          <pre>.pipe(takeUntilDestroyed())</pre>
+          <div>✅ New</div>
+          <div>.pipe(takeUntilDestroyed())</div>
         </div>
       </div>
 
     {:else if slides[currentSlide].type === 'tip'}
-      <pre class="glow" in:scale>
+      <div class="glow" in:scale>
 {slides[currentSlide].code}
-      </pre>
+      </div>
 
     {:else if slides[currentSlide].type === 'summary'}
       <div in:fade>
