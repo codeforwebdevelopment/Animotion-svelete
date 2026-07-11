@@ -45,7 +45,7 @@
     <h1 class="text-9xl font-black italic tracking-tighter text-[#22d3ee] transform -skew-x-12 zoom-in neon-text">
       ANGULAR
     </h1>
-    <p class="text-5xl font-bold mt-4 text-[#a5f3fc]">In 60 Seconds ⏱️</p>
+    <p class="text-5xl font-bold mt-4 text-[#a5f3fc]"> ⏱️</p>
   </Slide>
 
   <Slide class="bg-[#0f172a] overflow-hidden flex items-center justify-center">

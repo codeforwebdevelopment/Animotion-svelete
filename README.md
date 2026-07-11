@@ -3,7 +3,7 @@
 This is an Animotion presentation.
 
 ## Setup
-
+Svelte for VS Code - extension
 Install dependencies:
 
 ```sh
@@ -28,7 +28,7 @@ http://localhost:5173/about
 http://localhost:5173/presentation
 http://localhost:5173/demo
 
-
+TIME	VOICEOVER (Say This)	ON-SCREEN TEXT	ACTION / VISUALS
 
 60-Second Viral Script (Angular Cheat Sheet)
  Timeline

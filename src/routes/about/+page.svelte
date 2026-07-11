@@ -27,7 +27,7 @@
       <h1 class="text-8xl font-black text-transparent bg-clip-text bg-gradient-to-r from-red-500 to-pink-500 zoom-in">
         Angular Signals
       </h1>
-      <p class="text-5xl font-bold mt-6">In 60 Seconds ⏱️</p>
+      <p class="text-5xl font-bold mt-6"> ⏱️</p>
     </div>
   </Slide>
 
