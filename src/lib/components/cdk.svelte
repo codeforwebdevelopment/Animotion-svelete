@@ -104,7 +104,7 @@ this.observer.observe('(max-width: 600px)');
         <span class="text-5xl">🔔</span>
       </div>
       <h1 class="text-7xl font-black mt-8">SUBSCRIBE</h1>
-      <p class="text-2xl text-yellow-400 mt-4 italic">Level up your Angular game</p>
+      <p class="text-s text-yellow-400 mt-4 italic">Level up your Angular game</p>
     </div>
   </Slide>
 </Presentation>

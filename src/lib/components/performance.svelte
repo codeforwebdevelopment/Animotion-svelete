@@ -55,7 +55,7 @@
       bind:this={code}
         lang="ts"
         theme="poimandres"
-        class="code-glow text-lg"
+        class="code-glow text-s"
         code={`
 // 1. Array Optimization
 @for (user of users; track user.id) { }

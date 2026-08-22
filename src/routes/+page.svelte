@@ -1,4 +1,5 @@
 <script lang="ts">
+	import AngularNewFeatures from '$lib/components/AngularNewFeatures.svelte';
 	import Button from '$lib/components/Button.svelte';
   	import Test from '$lib/components/Test.svelte';
 	import Sessions from '$lib/components/Sessions.svelte';
@@ -13,17 +14,5 @@
 	import Cli from '$lib/components/cli.svelte';
 	import Trick  from '$lib/components/trick.svelte';
 </script>
-<!-- <Button></Button> -->
-<!-- <Test/> -->
- <!-- <Sessions/> -->
 
- <!-- <Cdk/> -->
-  <!-- <Angular/> -->
- <!-- <Rxjs/> -->
-<!-- <Performance/> -->
- <!-- <Architecture/> -->
- <!-- <Tips/> -->
- <!-- <Signals/> -->
- <!-- <Directive/> -->
- <!-- <Cli/> -->
- <!-- <Trick/> -->
+<AngularNewFeatures />

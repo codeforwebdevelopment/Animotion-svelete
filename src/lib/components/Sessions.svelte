@@ -9,7 +9,7 @@
 </script>
 <Presentation options={{ history: true, transition: 'slide', controls: true, progress: true }}>
 <Slide class="h-full flex flex-col items-center justify-center relative">
-	<div class="absolute top-4 right-6 text-2xl font-bold text-cyan-400" id="slide-counter">1 / {totalSlides}</div>
+	<div class="absolute top-4 right-6 text-s font-bold text-cyan-400" id="slide-counter">1 / {totalSlides}</div>
 
 	<Transition entry="scale" duration={0.6}>
 		<p class="text-5xl font-bold text-cyan-400 drop-shadow-lg">
@@ -31,7 +31,7 @@
 		}}
 		delay={0.8}
 	>
-		<div class="mt-8 text-2xl">🚀</div>
+		<div class="mt-8 text-s">🚀</div>
 	</Transition>
 
 </Slide>
@@ -44,7 +44,7 @@
     <!-- Left content -->
     <div class="flex-1 flex flex-col justify-center px-10 py-8">
       <Transition entry="fade" duration={0.4}>
-        <p class="text-sm font-bold tracking-widest text-red-400 uppercase mb-3">
+        <p class="text-s font-bold tracking-widest text-red-400 uppercase mb-3">
           Angular Developer Community
         </p>
       </Transition>
@@ -79,7 +79,7 @@
 <Slide class="h-full flex flex-col justify-center overflow-hidden px-10 py-6">
 
   <Transition entry="fade" duration={0.3}>
-    <p class="text-xs font-bold tracking-widest text-red-400 uppercase mb-2">Why Angular?</p>
+    <p class="text-s font-bold tracking-widest text-red-400 uppercase mb-2">Why Angular?</p>
   </Transition>
   <Transition entry="slide-up" delay={0.1}>
     <p class="text-5xl font-bold text-white mb-8">Built for Scale. Backed by Google.</p>
@@ -94,8 +94,8 @@
       <Transition entry="slide-up" delay={0.2 + i * 0.15}>
         <div class="bg-slate-800 rounded-xl p-6 border border-slate-700 flex flex-col h-full">
           <p class="text-4xl font-black text-red-500 mb-3">{item.n}</p>
-          <p class="text-lg font-bold text-white mb-2">{item.label}</p>
-          <p class="text-slate-400 text-sm">{item.desc}</p>
+          <p class="text-s font-bold text-white mb-2">{item.label}</p>
+          <p class="text-slate-400 text-s">{item.desc}</p>
         </div>
       </Transition>
     {/each}
@@ -108,7 +108,7 @@
 <Slide class="h-full flex flex-col justify-center overflow-hidden px-10 py-6">
 
   <Transition entry="fade" duration={0.3}>
-    <p class="text-xs font-bold tracking-widest text-red-400 uppercase mb-2">Community Goals</p>
+    <p class="text-s font-bold tracking-widest text-red-400 uppercase mb-2">Community Goals</p>
   </Transition>
   <Transition entry="slide-up" delay={0.1}>
     <p class="text-5xl font-bold text-white mb-6">What We're Building Together</p>
@@ -121,10 +121,10 @@
     ] as card, i}
       <Transition entry="slide-up" delay={0.2 + i * 0.15}>
         <div class="bg-slate-800 rounded-xl p-6 border-t-4 border-red-500 h-full">
-          <p class="text-lg font-bold text-white mb-4">{card.title}</p>
+          <p class="text-s font-bold text-white mb-4">{card.title}</p>
           <ul class="space-y-2">
             {#each card.items as item}
-              <li class="text-slate-300 text-sm flex gap-2"><span class="text-red-400">•</span>{item}</li>
+              <li class="text-slate-300 text-s flex gap-2"><span class="text-red-400">•</span>{item}</li>
             {/each}
           </ul>
         </div>
@@ -135,7 +135,7 @@
   <!-- Banner -->
   <Transition entry="slide-up" delay={0.5}>
     <div class="mt-4 bg-red-600 rounded-lg px-6 py-3">
-      <p class="text-white font-bold text-base">🎤 Invite External Speakers — Angular GDEs & Community Leaders</p>
+      <p class="text-white font-bold text-s">🎤 Invite External Speakers — Angular GDEs & Community Leaders</p>
     </div>
   </Transition>
 
@@ -146,7 +146,7 @@
 <Slide class="h-full flex flex-col justify-center overflow-hidden px-10 py-6">
 
   <Transition entry="fade" duration={0.3}>
-    <p class="text-xs font-bold tracking-widest text-red-400 uppercase mb-2">What You Can Expect</p>
+    <p class="text-s font-bold tracking-widest text-red-400 uppercase mb-2">What You Can Expect</p>
   </Transition>
   <Transition entry="slide-up" delay={0.1}>
     <p class="text-5xl font-bold text-white mb-6">Regular. Practical. Community-Driven.</p>
@@ -163,8 +163,8 @@
         <div class="bg-slate-800 rounded-xl p-5 border-l-4 border-red-500 flex items-center gap-4 h-full">
           <span class="text-3xl">{item.icon}</span>
           <div>
-            <p class="text-white font-bold text-base">{item.label}</p>
-            <p class="text-slate-400 text-sm">{item.desc}</p>
+            <p class="text-white font-bold text-s">{item.label}</p>
+            <p class="text-slate-400 text-s">{item.desc}</p>
           </div>
         </div>
       </Transition>
@@ -178,7 +178,7 @@
 <Slide class="h-full flex flex-col justify-center overflow-hidden px-10 py-6">
 
   <Transition entry="fade" duration={0.3}>
-    <p class="text-xs font-bold tracking-widest text-red-400 uppercase mb-2">Who Should Join?</p>
+    <p class="text-s font-bold tracking-widest text-red-400 uppercase mb-2">Who Should Join?</p>
   </Transition>
   <Transition entry="slide-up" delay={0.1}>
     <p class="text-5xl font-bold text-white mb-6">This Community Is For You If…</p>
@@ -194,7 +194,7 @@
       <Transition entry="slide-up" delay={0.2 + i * 0.12}>
         <div class="bg-slate-800 rounded-xl px-6 py-4 flex items-center gap-5 border border-slate-700">
           <span class="text-3xl font-black text-red-500 w-8">0{i + 1}</span>
-          <p class="text-white text-lg">{item}</p>
+          <p class="text-white text-s">{item}</p>
         </div>
       </Transition>
     {/each}
@@ -207,7 +207,7 @@
 <Slide class="h-full flex flex-col justify-center overflow-hidden px-10 py-6">
 
   <Transition entry="fade" duration={0.3}>
-    <p class="text-xs font-bold tracking-widest text-red-400 uppercase mb-2">First Event Agenda</p>
+    <p class="text-s font-bold tracking-widest text-red-400 uppercase mb-2">First Event Agenda</p>
   </Transition>
   <Transition entry="slide-up" delay={0.1}>
     <p class="text-5xl font-bold text-white mb-6">Here's What's Happening</p>
@@ -224,8 +224,8 @@
         <div class="bg-slate-800 rounded-xl p-5 border border-slate-700 flex gap-4 items-start h-full">
           <p class="text-3xl font-black text-red-500">{step.n}</p>
           <div>
-            <p class="text-white font-bold text-base">{step.title}</p>
-            <p class="text-slate-400 text-sm mt-1">{step.desc}</p>
+            <p class="text-white font-bold text-s">{step.title}</p>
+            <p class="text-slate-400 text-s mt-1">{step.desc}</p>
           </div>
         </div>
       </Transition>
@@ -239,7 +239,7 @@
 <Slide class="h-full flex flex-col justify-center overflow-hidden px-10 py-6">
 
   <Transition entry="fade" duration={0.3}>
-    <p class="text-xs font-bold tracking-widest text-red-400 uppercase mb-2">How To Stay Connected</p>
+    <p class="text-s font-bold tracking-widest text-red-400 uppercase mb-2">How To Stay Connected</p>
   </Transition>
   <Transition entry="slide-up" delay={0.1}>
     <p class="text-5xl font-bold text-white mb-6">Find Us Where You Work</p>
@@ -257,7 +257,7 @@
           <span class="text-3xl">{ch.icon}</span>
           <div>
             <p class="text-white font-bold">{ch.label}</p>
-            <p class="text-slate-400 text-sm">{ch.desc}</p>
+            <p class="text-slate-400 text-s">{ch.desc}</p>
           </div>
         </div>
       </Transition>
@@ -306,7 +306,7 @@
 
 </Slide>
 <Slide class="h-full flex flex-col items-center justify-center relative">
-	<div class="absolute top-4 right-6 text-2xl font-bold text-cyan-400">2 / {totalSlides}</div>
+	<div class="absolute top-4 right-6 text-s font-bold text-cyan-400">2 / {totalSlides}</div>
 
 	<Transition entry="fade">
 		<p class="text-4xl font-bold text-cyan-400 mb-8">This Is Your Go-To Space For</p>
@@ -338,7 +338,7 @@ What’s In It For You?
 </Slide>
 
 <Slide class="h-full flex flex-col items-center justify-center relative">
-	<div class="absolute top-4 right-6 text-2xl font-bold text-cyan-400">3 / {totalSlides}</div>
+	<div class="absolute top-4 right-6 text-s font-bold text-cyan-400">3 / {totalSlides}</div>
 
 	<Transition entry="scale" duration={0.6}>
 		<p class="text-5xl font-bold text-cyan-400 mb-12">Plan</p>
@@ -381,7 +381,7 @@ Its your turn to contribute!
 </Slide>
 
 <Slide class="h-full flex flex-col items-center justify-center relative">
-	<div class="absolute top-4 right-6 text-2xl font-bold text-cyan-400">4 / {totalSlides}</div>
+	<div class="absolute top-4 right-6 text-s font-bold text-cyan-400">4 / {totalSlides}</div>
 
 	<Transition entry="scale" duration={0.5}>
 		<p class="text-6xl font-black text-cyan-400">
@@ -399,20 +399,20 @@ Its your turn to contribute!
 	</Transition>
 
 	<Transition entry="slide-up" delay={0.6} duration={0.4}>
-		<div class="mt-8 text-2xl font-mono text-cyan-200">
+		<div class="mt-8 text-s font-mono text-cyan-200">
 			#techstack-Name
-			<div class="ml-4 text-lg">├── #Questions</div>
-			<div class="ml-4 text-lg">├── #Resources</div>
-			<div class="ml-4 text-lg">├── #Showcase</div>
-			<div class="ml-4 text-lg">├── #Help-Wanted</div>
-			<div class="ml-4 text-lg">└── #Meetups</div>
+			<div class="ml-4 text-s">├── #Questions</div>
+			<div class="ml-4 text-s">├── #Resources</div>
+			<div class="ml-4 text-s">├── #Showcase</div>
+			<div class="ml-4 text-s">├── #Help-Wanted</div>
+			<div class="ml-4 text-s">└── #Meetups</div>
 		</div>
 	</Transition>
 
 </Slide>
 
 <Slide class="h-full flex flex-col items-center justify-center relative">
-	<div class="absolute top-4 right-6 text-2xl font-bold text-cyan-400">5 / {totalSlides}</div>
+	<div class="absolute top-4 right-6 text-s font-bold text-cyan-400">5 / {totalSlides}</div>
 
 	<Transition entry="scale">
 		<p class="text-5xl font-bold text-cyan-300">
@@ -458,7 +458,7 @@ For Docs: Github Wiki For Code
 </Slide>
 
 <Slide class="h-full flex flex-col items-center justify-center relative">
-	<div class="absolute top-4 right-6 text-2xl font-bold text-cyan-400">6 / {totalSlides}</div>
+	<div class="absolute top-4 right-6 text-s font-bold text-cyan-400">6 / {totalSlides}</div>
 
 	<Transition entry="scale" duration={0.5}>
 		<p class="text-4xl font-bold text-cyan-400 mb-6">
@@ -506,7 +506,7 @@ For Docs: Github Wiki For Code
 </Slide>
 
 <Slide class="h-full flex flex-col items-center justify-center relative">
-	<div class="absolute top-4 right-6 text-2xl font-bold text-cyan-400">7 / {totalSlides}</div>
+	<div class="absolute top-4 right-6 text-s font-bold text-cyan-400">7 / {totalSlides}</div>
 
 	<Transition entry="scale" duration={0.6}>
 		<p class="text-6xl font-bold text-cyan-400 mb-8">
@@ -519,7 +519,7 @@ For Docs: Github Wiki For Code
 	</Transition>
 
 	<Transition entry="slide-up" delay={0.6} duration={0.4}>
-		<div class="text-2xl text-white text-left space-y-3 max-w-3xl">
+		<div class="text-s text-white text-left space-y-3 max-w-3xl">
 			<p class="text-3xl font-bold text-cyan-300 mb-6">📅 Structure:</p>
 			<p><span class="text-cyan-300">•</span> Monthly: 30-45 Min Session</p>
 			<p><span class="text-cyan-300">•</span> 1 Or 2 Guest Presenters</p>
@@ -529,7 +529,7 @@ For Docs: Github Wiki For Code
 	</Transition>
 
 	<Transition entry="fade" delay={0.9} duration={0.4}>
-		<div class="mt-8 text-2xl text-left max-w-3xl">
+		<div class="mt-8 text-s text-left max-w-3xl">
 			<p class="font-bold text-cyan-300 mb-4">🔧 Tools Used:</p>
 			<p class="text-cyan-200">✨ Google Meet / Zoom</p>
 			<p class="text-cyan-200">✨ Calendar Invites</p>
@@ -540,7 +540,7 @@ For Docs: Github Wiki For Code
 </Slide>
 
 <Slide class="h-full flex flex-col items-center justify-center relative">
-	<div class="absolute top-4 right-6 text-2xl font-bold text-cyan-400">8 / {totalSlides}</div>
+	<div class="absolute top-4 right-6 text-s font-bold text-cyan-400">8 / {totalSlides}</div>
 
 	<Transition entry="scale" duration={0.6}>
 		<p class="text-7xl font-bold text-cyan-400 drop-shadow-lg">
@@ -563,7 +563,7 @@ For Docs: Github Wiki For Code
 	</Transition>
 
 	<Transition entry="fade" delay={1.0} duration={0.5}>
-		<div class="mt-12 text-2xl">
+		<div class="mt-12 text-s">
 			<p class="text-cyan-300 font-semibold">Let's code, learn, and grow together! 🎯</p>
 		</div>
 	</Transition>

@@ -59,7 +59,7 @@
 			</Transition>
 
 			<Transition entry="fade" delay={0.6} class="mt-6">
-				<p class="text-2xl text-cyan-200">
+				<p class="text-s text-cyan-200">
 					{snippet.desc}
 				</p>
 			</Transition>
