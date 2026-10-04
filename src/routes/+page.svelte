@@ -9,10 +9,10 @@
 	import Performance from '$lib/components/performance.svelte';
 	import Architecture from '$lib/components/architecture.svelte';
 	import Tips from '$lib/components/tips.svelte';
-	import Signals from '$lib/components/signals.svelte';
+	// import Signals from '$lib/components/signals.svelte';
 	import Directive from '$lib/components/directive.svelte';
 	import Cli from '$lib/components/cli.svelte';
 	import Trick  from '$lib/components/trick.svelte';
 </script>
 
-<AngularNewFeatures />
+<AngularNewFeatures />
