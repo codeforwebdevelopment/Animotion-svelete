@@ -1,0 +1,21 @@
+name: Deploy
+
+on:
+  push:
+    branches: [master]
+
+jobs:
+  deploy:
+    runs-on: self-hosted
+    steps:
+      - name: Checkout code
+        uses: actions/checkout@v4
+
+      - name: Install dependencies & build
+        run: |
+          pnpm install
+          pnpm run build
+
+      - name: Restart app
+        run: |
+          pm2 restart animotion || pm2 start build/index.js --name animotion
