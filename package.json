@@ -34,5 +34,6 @@
 		"@tailwindcss/vite": "^4.3.3",
 		"reveal.js": "^6.0.1",
 		"tailwindcss": "^4.3.3"
-	}
+	},
+	"packageManager": "pnpm@11.11.0"
 }
